@@ -213,13 +213,20 @@
           </article>
           <div class="module-table-wrap">
             <table class="module-table">
-              <caption>Module status checked 4 December 2026</caption>
+              <caption>Play Integrity modules by root manager · checked 4 December 2026</caption>
               <thead><tr><th>Project</th><th>Use and compatibility</th><th>Status</th></tr></thead>
               <tbody>
+                <tr><th colspan="3" scope="rowgroup">Magisk setup in this guide</th></tr>
                 <tr><td><a href="https://github.com/MeowDump/Integrity-Box" target="_blank" rel="noreferrer">IntegrityBox v50</a></td><td>Magisk-compatible Play Integrity toolkit with a bundled TrickyStoreOOS component. Its current upstream documents a separate stock Pixel ROM setup and a Zygisk provider requirement for its standard setup.</td><td><a href="https://github.com/MeowDump/Integrity-Box/releases/tag/v50">Upstream release notes</a></td></tr>
                 <tr><td><a href="https://github.com/5ec1cff/TrickyStore" target="_blank" rel="noreferrer">Tricky Store 1.4.1</a></td><td>Separate Android 10+ key-attestation module. IntegrityBox upstream says its bundled component disables itself when separate Tricky Store is enabled, so a second install is optional.</td><td><a href="https://github.com/5ec1cff/TrickyStore/releases/tag/1.4.1">Upstream release notes</a></td></tr>
               </tbody>
+              <tbody>
+                <tr><th colspan="3" scope="rowgroup">KernelSU Next setup in this guide</th></tr>
+                <tr><td><a href="https://github.com/PerformanC/ReZygisk">ReZygisk</a></td><td>The Zygisk provider for this setup. Check the project’s release notes for your Android build and use one Zygisk provider at a time.</td><td><a href="https://github.com/PerformanC/ReZygisk/releases">Upstream releases</a></td></tr>
+                <tr><td>AlwaysStrong</td><td>The Play Integrity module for this setup. Check the exact variant and its requirements against the maintainer’s release notes before installing.</td><td>Canonical release download unverified</td></tr>
+              </tbody>
             </table>
+            <p class="module-note">The rows show the setups covered by this guide. Upstream support for individual modules can include other root managers. Use the Play Store check to verify the verdict on your device.</p>
           </div>
         </div>
         <div class="warning danger"><span>!</span><div><strong>Never download or share random keyboxes.</strong><p>Private attestation keys can be compromised or revoked. A syntactically valid or self-signed file does not establish Strong Integrity, and modules do not make banking or wallet apps safe or compatible.</p></div></div>

@@ -4,3 +4,6 @@
 @media(max-width:620px){.shell{width:min(100% - 24px,1180px)}.site-header .button{display:none}.nav{height:64px}.hero{padding-block:56px}.hero-stats{grid-template-columns:1fr}.hero-stats div{padding:14px}.route,.guide,.sources,.troubleshooting,.integrity-section,.app-section{padding-block:78px}.route-card{min-height:230px}.guide-step{grid-template-columns:1fr;gap:8px}.step-number{font-size:1rem}.method-switch{grid-template-columns:1fr}.method-panel{padding:22px}.method-header{align-items:flex-start;flex-direction:column}.command{align-items:flex-start}.copy{position:sticky;right:0}.prep-grid{margin-bottom:50px}.fiveg-flow article{padding:22px}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.footer-legal{flex-direction:column}.hero h1{font-size:clamp(3rem,17vw,5rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 .hero{overflow:hidden}
+.module-table tbody th{background:rgba(255,255,255,.04);color:var(--text)}
+.module-table tbody+tbody{border-top:1px solid var(--line)}
+.module-note{padding:12px 20px;margin:0;color:var(--muted);font-size:.9rem}
