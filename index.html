@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A beginner-friendly, source-linked guide to Pixel IMS 5G, rooting Tensor Pixels, Play Integrity, and troubleshooting 5G outside supported markets.">
+  <meta name="theme-color" content="#07110f">
+  <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
+  <meta property="og:description" content="A practical guide for Tensor Pixel owners, with real app media and honest compatibility notes.">
+  <meta property="og:image" content="assets/v2.3-poster.jpg">
+  <title>Pixel IMS 5G — Root, configure, connect</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Pixel IMS 5G home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Pixel IMS <strong>5G</strong></span>
+      </a>
+      <div class="nav-links">
+        <a href="#app">The app</a>
+        <a href="#root">Root</a>
+        <a href="#integrity">Integrity</a>
+        <a href="#fiveg">5G guide</a>
+      </div>
+      <a class="button button-small button-ghost" href="https://github.com/barrylk/Pixel-IMS-5G" target="_blank" rel="noreferrer">View GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> Current release · v2.3</p>
+        <h1>Make your Pixel’s<br><span>radio state readable.</span></h1>
+        <p class="hero-lede">Root carefully. Configure IMS. Diagnose the difference between a 5G icon and a real NR connection—with plain-language steps and links to the original sources.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" target="_blank" rel="noreferrer">Download latest APK</a>
+          <a class="button button-quiet" href="#start">Start the guide</a>
+        </div>
+        <p class="fine-print">Unofficial community project. Results depend on model, firmware, carrier and coverage. No integrity or 5G outcome is guaranteed.</p>
+        <dl class="hero-stats" aria-label="Project facts">
+          <div><dt>Pixel 6–10</dt><dd>Tensor generations</dd></div>
+          <div><dt>Root + Shizuku</dt><dd>Two access paths</dd></div>
+          <div><dt>GPL-3.0</dt><dd>Open source</dd></div>
+        </dl>
+      </div>
+      <div class="hero-media">
+        <div class="orb orb-a"></div><div class="orb orb-b"></div>
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/ui-4.jpg" aria-label="Official Pixel IMS 5G version 2.3 promotional video">
+            <source src="assets/pixel-ims-v2.3-promo.mp4" type="video/mp4">
+            Your browser cannot play the video. <a href="assets/pixel-ims-v2.3-promo.mp4">Open it directly</a>.
+          </video>
+        </div>
+        <p class="media-caption"><span>Official v2.3 project media</span> · Actual interface and field result</p>
+      </div>
+    </section>
+
+    <section class="route shell" id="start" aria-labelledby="route-title">
+      <div class="section-heading compact">
+        <p class="eyebrow">Choose your route</p>
+        <h2 id="route-title">Start with the outcome you need.</h2>
+      </div>
+      <div class="route-grid">
+        <a class="route-card blue" href="#root"><span class="route-icon">01</span><h3>Root a Tensor Pixel</h3><p>Unlock once, use a matching image, and keep a recovery path.</p><span class="text-link">Open rooting guide</span></a>
+        <a class="route-card violet" href="#integrity"><span class="route-icon">02</span><h3>Understand Play Integrity</h3><p>Check the real verdict and avoid stale or unsafe module advice.</p><span class="text-link">Review integrity path</span></a>
+        <a class="route-card green" href="#fiveg"><span class="route-icon">03</span><h3>Diagnose missing 5G</h3><p>Configure IMS, apply only needed patches, and verify active NR.</p><span class="text-link">Open 5G guide</span></a>
+      </div>
+    </section>
+
+    <section class="app-section" id="app">
+      <div class="shell app-grid">
+        <div>
+          <p class="eyebrow">The app</p>
+          <h2>Controls plus evidence—not a magic switch.</h2>
+          <p class="section-lede">Pixel IMS 5G combines IMS controls, radio configuration and live diagnostics for Tensor Pixels. Its v2.3 “Fix 5G” flow checks the phone first, applies carrier settings, and—when root is available—offers only the modem patches the device needs.</p>
+          <div class="feature-list">
+            <article><span>◉</span><div><h3>See the live connection</h3><p>Separates LTE carrier aggregation, advertised NR, active NSA and active SA.</p></div></article>
+            <article><span>⌁</span><div><h3>Use the right backend</h3><p>Shizuku handles supported Android-side settings. Root is required for vendor modem database patches.</p></div></article>
+            <article><span>↶</span><div><h3>Keep a rollback path</h3><p>Undo radio settings, remove staged modules and revalidate after firmware changes.</p></div></article>
+          </div>
+          <div class="inline-actions">
+            <a class="button button-primary" href="https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.3" target="_blank" rel="noreferrer">Read v2.3 release notes</a>
+            <a class="text-link" href="https://github.com/barrylk/Pixel-IMS-5G/issues" target="_blank" rel="noreferrer">Report an issue</a>
+          </div>
+        </div>
+        <figure class="field-card">
+          <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G version 2.3 field result showing an n78 5G connection and a 535 Mbps speed test">
+          <figcaption><strong>One documented field result.</strong> Pixel 10 Pro XL on Dialog Sri Lanka, shown in the official v2.3 release media. It is not a speed or compatibility promise.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide shell" id="root">
+      <div class="section-heading">
+        <p class="eyebrow">Rooting guide</p>
+        <h2>Slow down before you flash.</h2>
+        <p class="section-lede">Unlocking erases the phone and lowers its security state. Use the newest platform tools, confirm the exact build, and never flash a patched image from another phone.</p>
+      </div>
+
+      <div class="warning danger"><span>!</span><div><strong>Bootloader unlock wipes all user data.</strong><p>Back up photos, authenticator accounts, passkeys, messages and app-specific data. Some carrier-locked models cannot enable OEM unlocking. Do not bypass that restriction.</p></div></div>
+
+      <div class="prep-grid">
+        <article><span>1</span><h3>Record your baseline</h3><p>Save the model, build number, Android version and kernel version. Download the factory image that exactly matches the installed build.</p></article>
+        <article><span>2</span><h3>Update safely</h3><p>Read Google’s factory-image warnings first. Some 2025–2026 Pixel bootloader updates include anti-rollback and dual-slot precautions.</p></article>
+        <article><span>3</span><h3>Prepare recovery files</h3><p>Keep the full matching factory image and the untouched partition image you will patch. A stock image is your fastest rollback.</p></article>
+      </div>
+
+      <div class="step-stack">
+        <article class="guide-step">
+          <div class="step-number">01</div>
+          <div class="step-body">
+            <h3>Install official platform tools</h3>
+            <p>Download <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform-Tools</a> from Google. Extract it and open a terminal in that folder. On the phone, open Settings → About phone and tap Build number seven times. Then enable USB debugging in Settings → System → Developer options, connect the phone and approve the computer.</p>
+            <div class="command"><code>adb devices</code><button class="copy" data-copy="adb devices" aria-label="Copy adb devices command">Copy</button></div>
+            <p class="micro">In Windows PowerShell, use <code>.\adb</code> and <code>.\fastboot</code> if the tools are only in the current folder. On macOS or Linux, use <code>./adb</code> and <code>./fastboot</code> in the same situation.</p>
+            <p class="micro">The serial should say <code>device</code>, not <code>unauthorized</code>.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="step-number">02</div>
+          <div class="step-body">
+            <h3>Unlock the bootloader</h3>
+            <p>Enable <strong>OEM unlocking</strong> and <strong>USB debugging</strong> in Developer options. Reboot to the bootloader, verify the connection, then start the unlock flow.</p>
+            <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
+            <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
+            <div class="command"><code>fastboot flashing unlock</code><button class="copy" data-copy="fastboot flashing unlock">Copy</button></div>
+            <p class="micro">Confirm on the phone with the volume and power keys. Finish Android setup after the wipe, enable USB debugging again and approve the computer. Recheck the installed build before choosing a factory image.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="step-number">03</div>
+          <div class="step-body">
+            <h3>Get the stock <code>init_boot.img</code> for your exact build</h3>
+            <ol>
+              <li>Open <strong>Settings → About phone → Build number</strong> and write down the entire value, including any suffix. Record your Pixel model. These read-only commands also show the codename and build.</li>
+              <li>Go to <a href="https://developers.google.com/android/images">Google’s Pixel Factory Images page</a>. Find your exact model and build entry, including the carrier variant if Google lists one. Download its <strong>factory image ZIP</strong>. For example, a Pixel 10 Pro XL uses the <code>mustang</code> section. If your installed build is a beta, use Google’s matching beta factory image. Stop if you cannot find an exact match.</li>
+              <li>Extract the outer <code>&lt;codename&gt;-&lt;build&gt;-factory-….zip</code>. Open the inner <code>image-&lt;codename&gt;-&lt;build&gt;.zip</code> and extract <strong><code>init_boot.img</code></strong>. Leave both archives and the untouched image on your computer for recovery. You only need to extract the files. Running the factory flash script would reinstall the firmware.</li>
+              <li>Copy that stock <code>init_boot.img</code> to <strong>Downloads</strong> on the same Pixel, then choose one root method below. Older layouts such as Pixel 6, 6 Pro and 6a normally use <code>boot.img</code>; use that partition only when the factory archive and your chosen manager confirm it.</li>
+            </ol>
+            <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
+            <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="method-switch" role="tablist" aria-label="Root method">
+        <button role="tab" aria-selected="true" aria-controls="magisk-panel" id="magisk-tab" data-tab="magisk-panel">Magisk <small>recommended for beginners</small></button>
+        <button role="tab" aria-selected="false" aria-controls="ksu-panel" id="ksu-tab" data-tab="ksu-panel">KernelSU Next <small>kernel-specific</small></button>
+      </div>
+
+      <div class="method-panel active" id="magisk-panel" role="tabpanel" aria-labelledby="magisk-tab">
+        <div class="method-header"><div><p class="eyebrow">Current checked release · 31.1</p><h3>Magisk: patch your own matching image</h3></div><a class="button button-ghost" href="https://github.com/topjohnwu/Magisk/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
+        <ol class="plain-steps">
+          <li><strong>Patch the stock image on your Pixel.</strong> In Magisk, tap <strong>Install → Patch firmware / image → Select from storage</strong>. Older Magisk versions may call this <strong>Select and Patch a File</strong>. Pick the stock <code>init_boot.img</code> from Downloads and start patching.</li>
+          <li><strong>Copy the generated image back to the computer.</strong> Find the <code>magisk_patched-….img</code> in Downloads. Transfer it over USB to the Platform-Tools folder and rename that copy <code>magisk-patched-init_boot.img</code>. Leave the original stock file untouched.</li>
+          <li><strong>Flash from the bootloader.</strong> Run the commands below in order. Continue past <code>fastboot devices</code> only if your Pixel’s serial appears. After reboot, reopen Magisk and confirm it shows an installed version.</li>
+        </ol>
+        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
+        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
+        <div class="command"><code>fastboot flash init_boot magisk-patched-init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot magisk-patched-init_boot.img">Copy</button></div>
+        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
+        <p>If your verified target is <code>boot.img</code>, patch that stock file, name the output <code>magisk-patched-boot.img</code> and use <code>fastboot flash boot magisk-patched-boot.img</code> in place of the <code>init_boot</code> flash command.</p>
+        <p class="source-note">Source: <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" target="_blank" rel="noreferrer">official Magisk installation guide</a>. It explicitly warns against using images patched on another device.</p>
+      </div>
+
+      <div class="method-panel" id="ksu-panel" role="tabpanel" aria-labelledby="ksu-tab" hidden>
+        <div class="method-header"><div><p class="eyebrow">Manager workflow checked in v3.4.2 source</p><h3>KernelSU Next LKM: patch the stock image in Next Manager</h3></div><a class="button button-ghost" href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
+        <ol class="plain-steps">
+          <li><strong>Check support in the official KernelSU Next Manager.</strong> Record the kernel using <code>adb shell uname -r</code>. Use this method only if your kernel is supported and the Manager offers file patching. If the Manager says Unsupported, or asks for a compatible LKM you cannot verify, stop and check the instructions for your exact kernel.</li>
+          <li><strong>Patch the original stock image.</strong> In Next Manager, open <strong>Install → Select a file</strong>, choose the matching stock <code>init_boot.img</code> from Downloads, keep the standard patch options and start. This is the <strong>LKM</strong> path. The separate <strong>GKI</strong> path uses a compatible kernel image and has its own install procedure.</li>
+          <li><strong>Transfer the result.</strong> Wait for the success message. Copy the generated patched image from Downloads to the Platform-Tools folder and rename the copy <code>ksun-patched-init_boot.img</code>. Start with a clean stock image when switching root managers. Restore the stock partition used by the old root method first.</li>
+          <li><strong>Flash, reboot and verify.</strong> Run the commands below only when the stock input was <code>init_boot.img</code>. After reboot, open Next Manager and confirm it reports an installed kernel module before granting Pixel IMS 5G Superuser access.</li>
+        </ol>
+        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
+        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
+        <div class="command"><code>fastboot flash init_boot ksun-patched-init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot ksun-patched-init_boot.img">Copy</button></div>
+        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
+        <p>If Next Manager confirms <code>boot</code> for your device, patch the matching stock <code>boot.img</code>, name the output <code>ksun-patched-boot.img</code> and use <code>fastboot flash boot ksun-patched-boot.img</code>.</p>
+        <p class="source-note"><a href="https://github.com/KernelSU-Next/KernelSU-Next/tree/v3.4.2/manager/app/src/main/java/com/rifsxd/ksunext/ui/screen">KernelSU Next Manager source</a> · <a href="https://github.com/KernelSU-Next/KernelSU-Next/issues/1227">Project notes on LKM and GKI</a></p>
+      </div>
+      <details class="method-panel"><summary><strong>Recover if the phone hangs at boot</strong></summary>
+        <p>Return to the bootloader. Put the original, exact-build stock image in the Platform-Tools folder and restore only the partition you changed. The command below applies to <code>init_boot</code>. If you changed <code>boot</code>, use <code>fastboot flash boot boot.img</code>. Reboot after Fastboot reports success. If recovery still fails, consult <a href="https://developers.google.com/android/images">Google’s model-specific recovery and anti-rollback notes</a> before flashing another build or relocking.</p>
+        <div class="command"><code>fastboot flash init_boot init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot init_boot.img">Copy</button></div>
+      </details>
+    </section>
+
+    <section class="integrity-section" id="integrity">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Play Integrity</p>
+          <h2>Read the verdict before trying to change it.</h2>
+          <p class="section-lede">Play Integrity is a server-side attestation system, not a one-time SafetyNet switch. Google and app developers can change enforcement, so a module combination that works today may stop later.</p>
+        </div>
+        <div class="verdict-row">
+          <article><span class="verdict basic">B</span><h3>Basic</h3><p>Weakest optional device label. An unlocked bootloader can still qualify in some cases.</p></article>
+          <article><span class="verdict device">D</span><h3>Device</h3><p>On Android 13+, Google documents hardware-backed proof of a locked bootloader and certified OS.</p></article>
+          <article><span class="verdict strong">S</span><h3>Strong</h3><p>Adds a recent security-update requirement on Android 13+. Do not treat it as guaranteed on a rooted phone.</p></article>
+        </div>
+        <div class="integrity-layout">
+          <article class="check-card">
+            <h3>Check the official result</h3>
+            <ol>
+              <li>Open Play Store → profile → Settings → About.</li>
+              <li>Tap <strong>Play Store version</strong> seven times.</li>
+              <li>Open General → Developer options → Play Integrity.</li>
+              <li>Tap <strong>Check integrity</strong> and save the exact labels.</li>
+            </ol>
+            <a class="text-link" href="https://developer.android.com/google/play/integrity/additional-tools#check-device" target="_blank" rel="noreferrer">Google’s official check instructions</a>
+          </article>
+          <div class="module-table-wrap">
+            <table class="module-table">
+              <caption>Module status checked 4 December 2026</caption>
+              <thead><tr><th>Project</th><th>Use and compatibility</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://github.com/MeowDump/Integrity-Box" target="_blank" rel="noreferrer">IntegrityBox v50</a></td><td>Magisk-compatible Play Integrity toolkit with a bundled TrickyStoreOOS component. Its current upstream documents a separate stock Pixel ROM setup and a Zygisk provider requirement for its standard setup.</td><td><a href="https://github.com/MeowDump/Integrity-Box/releases/tag/v50">Upstream release notes</a></td></tr>
+                <tr><td><a href="https://github.com/5ec1cff/TrickyStore" target="_blank" rel="noreferrer">Tricky Store 1.4.1</a></td><td>Separate Android 10+ key-attestation module. IntegrityBox upstream says its bundled component disables itself when separate Tricky Store is enabled, so a second install is optional.</td><td><a href="https://github.com/5ec1cff/TrickyStore/releases/tag/1.4.1">Upstream release notes</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="warning danger"><span>!</span><div><strong>Never download or share random keyboxes.</strong><p>Private attestation keys can be compromised or revoked. A syntactically valid or self-signed file does not establish Strong Integrity, and modules do not make banking or wallet apps safe or compatible.</p></div></div>
+      </div>
+    </section>
+
+    <section class="guide shell" id="fiveg">
+      <div class="section-heading">
+        <p class="eyebrow">5G outside supported markets</p>
+        <h2>Configure, patch only if needed, then prove the connection.</h2>
+        <p class="section-lede">Pixel IMS 5G can remove some device-side restrictions. It cannot create coverage, carrier provisioning, supported bands or network acceptance.</p>
+      </div>
+      <div class="fiveg-flow">
+        <article><span>01</span><div><h3>Install the current public APK</h3><p>Use the repository’s latest release. If Android rejects an update, the installed test build may use a different signing key.</p><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" target="_blank" rel="noreferrer">Latest release</a></div></article>
+        <article><span>02</span><div><h3>Choose access</h3><p><strong>Shizuku</strong> supports Android-side IMS/radio settings. <strong>Root</strong> also enables privileged diagnostics and reversible vendor modem patches.</p></div></article>
+        <article><span>03</span><div><h3>Return to a safe baseline</h3><p>Select the correct SIM, Automatic bands, and a normal LTE + NR preference. Avoid NR-only while testing; it can remove calls, SMS or data.</p></div></article>
+        <article><span>04</span><div><h3>Run “Fix 5G on this device”</h3><p>Review every proposed change. With root, install only the patch the app identifies, reboot when requested, and require the app to report the patch as active.</p></div></article>
+        <article><span>05</span><div><h3>Verify active NR</h3><p>Open Network or run Field Test during mobile data. Look for connected NR or a serving NR carrier. A 5G icon, “NR available,” a capability list or a mounted patch is not proof.</p></div></article>
+      </div>
+      <div class="proof-grid">
+        <article><p class="eyebrow">Not proof</p><h3>5G icon</h3><p>The status bar can reflect carrier configuration or availability while data remains on LTE.</p></article>
+        <article><p class="eyebrow">Not proof</p><h3>Patch active</h3><p>This confirms the file is mounted—not that the network accepted an NR leg.</p></article>
+        <article class="proof"><p class="eyebrow">Useful evidence</p><h3>Serving NR</h3><p>Connected NR state or matching current serving NR/physical-channel evidence during traffic.</p></article>
+      </div>
+      <div class="warning caution"><span>↶</span><div><strong>If service disappears</strong><p>Restore Automatic bands, use the app’s Undo/recovery controls, remove the staged patch if necessary, and reboot. After a firmware update, revalidate rather than assuming an old overlay is still correct.</p></div></div>
+    </section>
+
+    <section class="troubleshooting" id="troubleshooting">
+      <div class="shell">
+        <div class="section-heading compact"><p class="eyebrow">Troubleshooting</p><h2>Start with the simplest evidence.</h2></div>
+        <div class="faq-list">
+          <details><summary>Root access is not connecting <span>+</span></summary><div><p>Open Magisk or KernelSU Next and confirm Pixel IMS 5G has Superuser permission. Retry after the manager shows an allow rule. On KernelSU Next, confirm the kernel integration itself is active; installing only the manager app is not enough.</p></div></details>
+          <details><summary>The patch says installed but not active <span>+</span></summary><div><p>Read the app’s boot-mount status, reboot if installation requested it, and use “Revalidate for this firmware” after an OTA. An installed module entry does not prove that the vendor file is mounted in the modem process.</p></div></details>
+          <details><summary>I see 5G, but measurements are LTE <span>+</span></summary><div><p>Run Network/Field Test with active data. Check for connected NR or a serving NR carrier for the selected SIM. Keep bands automatic and compare at a known 5G location; do not borrow readings from another SIM.</p></div></details>
+          <details><summary>The APK will not update <span>+</span></summary><div><p>Android requires the same signing certificate. A locally signed test APK cannot be updated by the public release unless both use the same key. Preserve app data before considering an uninstall.</p></div></details>
+          <details><summary>Play Integrity changed after an update <span>+</span></summary><div><p>Record the exact official verdict, module versions, Android build and security patch. Check each project’s current upstream notes. Do not stack random modules or keyboxes; revert one change at a time.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources shell" id="sources">
+      <div class="section-heading compact"><p class="eyebrow">Primary sources</p><h2>Keep the guide current at the source.</h2></div>
+      <div class="source-grid">
+        <a href="https://github.com/barrylk/Pixel-IMS-5G" target="_blank" rel="noreferrer"><strong>Pixel IMS 5G</strong><span>App, releases and device notes</span></a>
+        <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noreferrer"><strong>Android Platform-Tools</strong><span>Official adb and fastboot</span></a>
+        <a href="https://developers.google.com/android/images" target="_blank" rel="noreferrer"><strong>Pixel factory images</strong><span>Matching images and warnings</span></a>
+        <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" target="_blank" rel="noreferrer"><strong>Magisk installation</strong><span>Official patch-and-flash guide</span></a>
+        <a href="https://kernelsu-next.github.io/webpage/pages/installation.html" target="_blank" rel="noreferrer"><strong>KernelSU Next</strong><span>Official installation documentation</span></a>
+        <a href="https://developer.android.com/google/play/integrity/verdicts" target="_blank" rel="noreferrer"><strong>Play Integrity verdicts</strong><span>Google’s current definitions</span></a>
+      </div>
+      <p class="checked">Versions and source availability checked 4 December 2026. Always re-check upstream before flashing.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-grid">
+      <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Pixel IMS <strong>5G</strong></span></a><p>Community guide for careful, evidence-led Pixel radio setup.</p></div>
+      <div><strong>Project</strong><a href="https://github.com/barrylk/Pixel-IMS-5G">Repository</a><a href="https://github.com/barrylk/Pixel-IMS-5G/releases">Releases</a><a href="https://github.com/barrylk/Pixel-IMS-5G/issues">Issues</a></div>
+      <div><strong>Guide</strong><a href="#root">Rooting</a><a href="#integrity">Play Integrity</a><a href="#fiveg">5G troubleshooting</a></div>
+    </div>
+    <div class="shell footer-legal"><span>Pixel is a trademark of Google LLC. This project is not affiliated with Google or any carrier.</span><span>Guide content does not promise compatibility, attestation or network service.</span></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite">Copied</div>
+</body>
+</html>
