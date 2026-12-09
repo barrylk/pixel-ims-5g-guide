@@ -172,6 +172,22 @@ if (pixelBuildInput && pixelBuildOutput && pixelModel) {
  * Google factory-image URL, complete build, codename, carrier variant and SHA-256.
  * The catalog is empty because current Google listings are not available for verification. */
 const VERIFIED_FIRMWARE = [];
+let firmwareCatalogState = 'loading';
+fetch('data/firmware.json', {cache: 'no-store'})
+  .then(response => {
+    if (!response.ok) throw new Error('Firmware catalog has not been published yet');
+    return response.json();
+  })
+  .then(payload => {
+    if (!Array.isArray(payload.entries)) throw new Error('Invalid catalog structure');
+    VERIFIED_FIRMWARE.splice(0, VERIFIED_FIRMWARE.length, ...payload.entries);
+    firmwareCatalogState = 'loaded';
+    document.dispatchEvent(new Event('pixel-firmware-catalog-updated'));
+  })
+  .catch(() => {
+    firmwareCatalogState = 'unavailable';
+    document.dispatchEvent(new Event('pixel-firmware-catalog-updated'));
+  });
 const firmwareStatus = document.getElementById('pixel-firmware-status');
 const firmwareLink = document.getElementById('pixel-firmware-link');
 const firmwareVariant = document.getElementById('pixel-firmware-variant');
@@ -205,9 +221,11 @@ if (firmwareStatus && firmwareLink && firmwareVariant && pixelModel && pixelBuil
       return;
     }
     if (!candidates.length) {
-      firmwareStatus.textContent = si
-        ? 'මේ device එකට සහ build එකට තහවුරු කළ Google download එකක් තවම නැහැ. Download link එකක් අනුමාන කරලා පෙන්වන්නේ නැහැ.'
-        : 'No independently verified Google download is cataloged for this exact device and build. No download link is guessed.';
+      firmwareStatus.textContent = firmwareCatalogState === 'loading'
+        ? (si ? 'Google firmware catalog එක load වෙනවා…' : 'Loading the official Google firmware index…')
+        : firmwareCatalogState === 'unavailable'
+        ? (si ? 'Firmware catalog එක තවම publish වෙලා නැහැ. GitHub Actions run වුණාට පස්සේ download links පෙන්වයි.' : 'Firmware catalog not published yet. Downloads appear after the GitHub Actions sync succeeds.')
+        : (si ? 'මේ model/build එකට verified Google download එකක් නැහැ.' : 'No verified Google firmware download currently listed for this model/build.');
       return;
     }
     const selected = candidates.filter(e => e.variant === firmwareVariant.value);
@@ -224,6 +242,7 @@ if (firmwareStatus && firmwareLink && firmwareVariant && pixelModel && pixelBuil
   pixelModel.addEventListener('change', updateVerifiedFirmware);
   pixelBuildInput.addEventListener('input', updateVerifiedFirmware);
   firmwareVariant.addEventListener('change', updateVerifiedFirmware);
+  document.addEventListener('pixel-firmware-catalog-updated', updateVerifiedFirmware);
   document.getElementById('site-language')?.addEventListener('change', updateVerifiedFirmware);
   updateVerifiedFirmware();
 }
