@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
   <link rel="stylesheet" href="styles.css?v=20261209-root">
-  <script defer src="script.js?v=20261209-i18n1"></script>
+  <script defer src="script.js?v=20261209-build1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to guide</a>
@@ -179,6 +179,12 @@
                 <option value="mustang">Pixel 10 Pro XL (mustang)</option>
                 <option value="rango">Pixel 10 Pro Fold (rango)</option>
               </select>
+              <div class="build-lookup" style="display:grid;gap:10px;margin:14px 0">
+                <label for="pixel-build"><strong>Installed Android build number / Android build number එක</strong></label>
+                <input id="pixel-build" type="text" autocomplete="off" spellcheck="false" placeholder="Example: AP4A.250205.002" style="width:100%;padding:12px;border-radius:9px;background:#10221f;color:#fff;border:1px solid #648079" aria-describedby="build-help">
+                <p class="micro" id="build-help">Settings → About phone → Build number. Enter the complete build including suffix. Build number alone is not a safe direct download URL; carrier, release channel and exact model also matter.<span lang="si"> / Settings → About phone → Build number එකේ සම්පූර්ණ අගය දාන්න. Model එක සහ firmware variant එකත් ගැළපෙන්න ඕනේ.</span></p>
+                <div id="pixel-build-result" role="status" aria-live="polite"></div>
+              </div>
               <p class="micro" id="pixel-model-hint">Confirm the codename shown by the command below. The picker changes Magisk instructions. KernelSU Next requires separate kernel and installation-method verification.</p>
               <div class="device-result" id="pixel-result" role="status" aria-live="polite">Choose your device to display its Magisk partition and exact flashing and recovery commands.</div>
             </div>
