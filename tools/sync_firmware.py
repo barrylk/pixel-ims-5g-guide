@@ -60,6 +60,14 @@ def main():
         html = response.read(20_000_000).decode("utf-8", "replace")
     entries = parse(html)
     if not entries:
+        soup = BeautifulSoup(html, "html.parser")
+        links = [a.get("href", "") for a in soup.select("a[href]")]
+        factory_links = [x for x in links if "factory" in x.lower() and ".zip" in x.lower()]
+        candidates = [x for x in links if "dl.google.com/dl/android/aosp/" in x]
+        print("Diagnostic: HTML length", len(html), "table rows", len(soup.select("tr")),
+              "links", len(links), "factory ZIP candidates", len(factory_links),
+              "Google AOSP links", len(candidates), flush=True)
+        print("Factory link examples:", factory_links[:3], flush=True)
         raise RuntimeError("No validated factory-image rows found: refusing to replace existing catalog")
     output = {
         "source": SOURCE,
