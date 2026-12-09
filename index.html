@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
   <link rel="stylesheet" href="styles.css?v=20261209-root">
-  <script defer src="script.js?v=20261209-firmware3"></script>
+  <script defer src="script.js?v=20261209-ksumatrix"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to guide</a>
@@ -220,7 +220,19 @@
             <details class="device-table-details" id="kernelsu-compatibility-matrix">
         <summary>KernelSU Next compatibility status — Pixel 6 to Pixel 10 / Kernel compatibility බලන්න</summary>
         <p><strong>Important:</strong> Device model alone does not confirm KernelSU Next support. The current kernel, Android build, KernelSU Next release, installation method (LKM/GKI/custom kernel), and target partition must all be checked. An entry marked "Needs verification" is <em>not</em> a supported installation.</p>
-        <div class="device-table-scroll"><table class="device-table"><thead><tr><th>Model</th><th>Codename</th><th>Magisk image</th><th>KernelSU Next status</th></tr></thead><tbody id="kernelsu-matrix-body"></tbody></table></div>
+        <div style="display:grid;gap:8px;margin:14px 0">
+          <label for="ksu-kernel-version">Installed kernel version / Kernel version එක</label>
+          <input id="ksu-kernel-version" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 5.10.198-android..." style="width:100%;padding:10px;border:1px solid #648079;border-radius:9px;background:#10221f;color:#fff">
+          <label for="ksu-install-method">KernelSU Next installation method / Install කරන විදිහ</label>
+          <select id="ksu-install-method" style="padding:10px;border:1px solid #648079;border-radius:9px;background:#10221f;color:#fff">
+            <option value="">Not determined / තවම දන්නේ නැහැ</option>
+            <option value="lkm">LKM — only when Manager confirms support</option>
+            <option value="gki">GKI — verified compatible kernel required</option>
+            <option value="custom">Custom kernel — exact release/build required</option>
+          </select>
+          <p id="ksu-audit-result" class="micro" role="status" aria-live="polite">Select your model and enter kernel version to assess what must be verified before flashing.</p>
+        </div>
+        <div class="device-table-scroll"><table class="device-table"><thead><tr><th>Model</th><th>Codename</th><th>Magisk image (not KernelSU target)</th><th>KernelSU Next status</th></tr></thead><tbody id="kernelsu-matrix-body"></tbody></table></div>
         <p class="micro">This table is a coverage and audit checklist, not a promise that every release supports every device. An installer-specific match is required before showing any KernelSU Next flashing command. / හැම device එකටම KernelSU Next වැඩ කරනවා කියලා මෙතැනින් තහවුරු කරන්නේ නැහැ.</p>
       </details>
       <details class="device-table-details"><summary>View Tensor Pixel image compatibility table</summary>
