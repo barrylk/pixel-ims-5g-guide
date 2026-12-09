@@ -168,42 +168,74 @@ if (pixelBuildInput && pixelBuildOutput && pixelModel) {
 }
 
 
-/* Verified firmware catalog: deliberately empty until individual Google packages are checked.
- * Format: {codename, build, variant, url, sha256}; only allow Google's HTTPS downloads.
- * Never infer a Google download URL from a build number. */
+/* Verified-firmware catalog. Do not populate without independently confirmed
+ * Google factory-image URL, complete build, codename, carrier variant and SHA-256.
+ * The catalog is empty because current Google listings are not available for verification. */
 const VERIFIED_FIRMWARE = [];
 const firmwareStatus = document.getElementById('pixel-firmware-status');
 const firmwareLink = document.getElementById('pixel-firmware-link');
-if (firmwareStatus && firmwareLink && pixelModel && pixelBuildInput) {
+const firmwareVariant = document.getElementById('pixel-firmware-variant');
+if (firmwareStatus && firmwareLink && firmwareVariant && pixelModel && pixelBuildInput) {
   const updateVerifiedFirmware = () => {
     const codename = pixelModel.value;
     const build = pixelBuildInput.value.trim();
     const si = document.getElementById('site-language')?.value === 'si';
+    const previouslySelected = firmwareVariant.value;
     firmwareLink.hidden = true;
     firmwareLink.removeAttribute('href');
-    if (!codename || !build) {
-      firmwareStatus.textContent = si ? 'මුලින් Pixel model එක සහ සම්පූර්ණ build number එක දාන්න.' : 'Select a Pixel model and enter its full installed build number.';
-      return;
-    }
-    const matches = VERIFIED_FIRMWARE.filter(entry =>
-      entry.codename === codename && entry.build.toLowerCase() === build.toLowerCase() &&
+    firmwareVariant.replaceChildren(new Option(si ? 'Verified variant තෝරන්න' : 'Choose a verified variant', ''));
+    const candidates = VERIFIED_FIRMWARE.filter(entry =>
+      entry.codename === codename &&
+      entry.build.toLowerCase() === build.toLowerCase() &&
+      typeof entry.variant === 'string' && entry.variant.length > 0 &&
       /^https:\/\/dl\.google\.com\/dl\/android\/aosp\//.test(entry.url) &&
       /^[a-f0-9]{64}$/i.test(entry.sha256)
     );
-    if (matches.length !== 1) {
-      firmwareStatus.textContent = si
-        ? 'මේ model එක සහ build එකට verified direct download එකක් තවම catalog එකේ නැහැ. වැරදි firmware එකක් download කරන්න දෙන්නේ නැහැ. Official Google Factory Images page එකේ exact model, build සහ variant එක පරීක්ෂා කරන්න.'
-        : 'No uniquely verified direct download is currently cataloged for this model and build. The site will not guess a firmware URL. Confirm the exact model, build and variant in the official Google Factory Images catalog.';
+    for (const entry of candidates) {
+      if (!Array.from(firmwareVariant.options).some(o => o.value === entry.variant)) {
+        firmwareVariant.add(new Option(entry.variant, entry.variant));
+      }
+    }
+    firmwareVariant.disabled = candidates.length === 0;
+    if (Array.from(firmwareVariant.options).some(o => o.value === previouslySelected)) {
+      firmwareVariant.value = previouslySelected;
+    }
+    if (!codename || !build) {
+      firmwareStatus.textContent = si ? 'මුලින් Pixel model එක සහ සම්පූර්ණ build number එක දාන්න.' : 'Select a Pixel model and enter its complete installed build number.';
       return;
     }
-    const entry = matches[0];
-    firmwareStatus.textContent = (si ? 'Verified firmware: ' : 'Verified factory firmware: ') + entry.codename + ' / ' + entry.build + ' / ' + entry.variant + '. SHA-256: ' + entry.sha256;
+    if (!candidates.length) {
+      firmwareStatus.textContent = si
+        ? 'මේ device එකට සහ build එකට තහවුරු කළ Google download එකක් තවම නැහැ. Download link එකක් අනුමාන කරලා පෙන්වන්නේ නැහැ.'
+        : 'No independently verified Google download is cataloged for this exact device and build. No download link is guessed.';
+      return;
+    }
+    const selected = candidates.filter(e => e.variant === firmwareVariant.value);
+    if (selected.length !== 1) {
+      firmwareStatus.textContent = si ? 'ඔයාගේ carrier/region එකට ගැළපෙන verified firmware variant එක තෝරන්න.' : 'Choose the exact verified carrier/region variant. Do not select an uncertain variant.';
+      return;
+    }
+    const entry = selected[0];
+    firmwareStatus.textContent = 'Google factory image: ' + entry.codename + ' / ' + entry.build + ' / ' + entry.variant + ' | Published SHA-256: ' + entry.sha256 + '. Verify downloaded file hash before flashing.';
     firmwareLink.href = entry.url;
     firmwareLink.hidden = false;
-    firmwareLink.textContent = si ? 'Verified firmware download කරන්න' : 'Download verified factory image';
+    firmwareLink.textContent = si ? 'Google firmware එක download කරන්න' : 'Download verified Google factory image';
   };
   pixelModel.addEventListener('change', updateVerifiedFirmware);
   pixelBuildInput.addEventListener('input', updateVerifiedFirmware);
+  firmwareVariant.addEventListener('change', updateVerifiedFirmware);
   document.getElementById('site-language')?.addEventListener('change', updateVerifiedFirmware);
   updateVerifiedFirmware();
+}
+
+/* Explicitly unverified coverage matrix: model/boot target is NOT KernelSU support. */
+const ksuMatrixBody = document.getElementById('kernelsu-matrix-body');
+if (ksuMatrixBody && pixelModel) {
+  const bootModels = new Set(['oriole','raven','bluejay']);
+  for (const option of Array.from(pixelModel.options).filter(o => o.value)) {
+    const tr = document.createElement('tr');
+    const fields = [option.text.split(' (')[0], option.value, bootModels.has(option.value) ? 'boot.img' : 'init_boot.img', 'Needs build + kernel + installer verification'];
+    for (const field of fields) { const td = document.createElement('td'); td.textContent = field; tr.append(td); }
+    ksuMatrixBody.append(tr);
+  }
 }
