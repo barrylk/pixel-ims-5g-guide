@@ -101,6 +101,19 @@
         <p class="section-lede">Unlocking erases the phone and lowers its security state. Use the newest platform tools, confirm the exact build, and never flash a patched image from another phone.</p>
       </div>
 
+      <details class="device-table-details" lang="si">
+        <summary>සිංහලෙන් කියවන්න — Root කරනකොට දැනගන්න ඕන වැදගත් දේවල්</summary>
+        <div class="warning caution"><span>!</span><div><strong>මුලින්ම phone එකේ data backup කරගන්න.</strong><p>Bootloader unlock කරනකොට phone එකේ data මැකෙනවා. වැරදි image එකක් flash කළොත් phone එක boot නොවෙන්න පුළුවන්.</p></div></div>
+        <ol>
+          <li>Settings වලින් phone model එක, Android build number එක සහ kernel version එක බලන්න. පහළ තියෙන device selector එකෙන් ඔයාගේ Pixel model එක තෝරන්න.</li>
+          <li>Google Factory Images site එකෙන් <strong>ඔයාගේ phone එකට සහ දැනට install කරලා තියෙන build එකට හරියටම ගැළපෙන</strong> firmware එක download කරන්න.</li>
+          <li><strong>Magisk:</strong> Pixel 6, 6 Pro, 6a නම් <code>boot.img</code> patch කරන්න. Pixel 7 ඉඳන් 10 series එක දක්වා සාමාන්‍යයෙන් <code>init_boot.img</code> patch කරන්න. පහළ device selector එකෙන් දෙන command එක හොඳට බලලා විතරක් flash කරන්න.</li>
+          <li><strong>KernelSU Next:</strong> Magisk වල image එකම හැම වෙලාවෙම use කරන්න එපා. Manager එකෙන් kernel compatibility සහ install method එක බලන්න. LKM හෝ GKI/custom kernel එකට අවශ්‍ය image එක සහ partition එක වෙනස් වෙන්න පුළුවන්.</li>
+          <li>Flash කරන්න කලින් original image එක save කරගන්න. Root install වුණාට පස්සේ Magisk හෝ KernelSU Next Manager එකෙන් status එක check කරන්න.</li>
+          <li>Phone එක boot නොවුණොත්, වෙන image එකක් අනුමාන කරලා flash කරන්න එපා. වෙනස් කරපු partition එකටම, ඔයාගේ build එකට ගැළපෙන original image එක restore කරන්න. Modified phone එකක bootloader එක lock කරන්න එපා.</li>
+        </ol>
+        <p>පහළ English guide එකේ commands සහ වැඩි විස්තර තියෙනවා. මේ Sinhala summary එක සම්පූර්ණ installation instructions වෙනුවට භාවිත කරන්න එපා.</p>
+      </details>
       <div class="warning danger"><span>!</span><div><strong>Bootloader unlock wipes all user data.</strong><p>Back up photos, authenticator accounts, passkeys, messages and app-specific data. Some carrier-locked models cannot enable OEM unlocking. Do not bypass that restriction.</p></div></div>
 
       <div class="prep-grid">
