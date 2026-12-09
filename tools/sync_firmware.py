@@ -67,6 +67,11 @@ def main():
         print("Diagnostic: HTML length", len(html), "table rows", len(soup.select("tr")),
               "links", len(links), "factory ZIP candidates", len(factory_links),
               "Google AOSP links", len(candidates), flush=True)
+        print("Source response URL:", source, flush=True)
+        print("Page title:", soup.title.get_text(" ", strip=True) if soup.title else "no title", flush=True)
+        print("Canonical:", [(x.get("rel"), x.get("href")) for x in soup.select('link[rel="canonical"]')][:2], flush=True)
+        print("Body sample:", soup.get_text(" ", strip=True)[:1600], flush=True)
+        print("Link samples:", links[:20], flush=True)
         print("Factory link examples:", factory_links[:3], flush=True)
         raise RuntimeError("No validated factory-image rows found: refusing to replace existing catalog")
     output = {
