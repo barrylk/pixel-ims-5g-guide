@@ -232,6 +232,29 @@
         <p><strong>Pixel 6-series recovery (if you modified only boot):</strong> restore the untouched <code>boot.img</code> from the exact installed build. Do not relock the bootloader while modified.</p>
         <div class="command"><code>fastboot flash boot boot.img</code><button class="copy" data-copy="fastboot flash boot boot.img">Copy</button></div>
         <div class="warning caution"><span>!</span><div><strong>Do not treat this as universal KernelSU Next compatibility.</strong><p>Pixel 6-family support and LKM availability vary by Android build, kernel and KernelSU Next release. If Manager reports unsupported or does not identify a valid installation target, stop rather than guessing. Pixel 7 and newer require their own verified kernel-specific procedure. Switching from Magisk requires returning modified boot components to stock first.</p></div></div>
+        <h4>Pixel 7, 8, 9 and 10 series — KernelSU Next installation</h4>
+        <p>These generations normally use <code>init_boot.img</code> for <strong>Magisk</strong>. However, <strong>KernelSU Next does not automatically install to <code>init_boot</code></strong>: its LKM, GKI or custom-kernel method may modify <code>boot</code> or another explicitly specified target. Never infer a KernelSU Next flash partition from Magisk's instructions.</p>
+        <ol class="plain-steps">
+          <li><strong>Prepare:</strong> back up the phone, unlock its bootloader, enable USB debugging, and install current Android Platform-Tools. Unlocking erases user data.</li>
+          <li><strong>Identify the exact phone and kernel:</strong> run the commands below and record the codename, full build number and kernel version. Match the selected model in the device selector above.</li>
+          <li><strong>Save matching firmware images:</strong> download Google's factory image for that exact model and installed build. Extract and retain untouched copies of <code>boot.img</code> and <code>init_boot.img</code> where supplied. Do not flash an image from a different build.</li>
+          <li><strong>Check KernelSU Next support:</strong> install the official KernelSU Next Manager APK, open it and check whether the installed kernel supports LKM or requires a compatible GKI/custom kernel. Stop if the manager reports unsupported and no verified device-specific kernel exists.</li>
+          <li><strong>For a supported LKM path:</strong> follow the Manager's install/patch-image workflow. Select the <em>specific stock image requested by that workflow</em>; do not automatically select <code>init_boot.img</code>. Save the resulting patched image and note its explicit destination partition.</li>
+          <li><strong>For a GKI/custom-kernel path:</strong> obtain a kernel built for the exact device, kernel compatibility requirements and Android build. Follow that kernel's documented image/partition requirements. Do not substitute a generic kernel image.</li>
+          <li><strong>Flash only after confirming the target:</strong> reboot to bootloader and check <code>fastboot devices</code>. Use the conditional command examples below <em>only if the installer explicitly identifies that partition and the corresponding output image</em>. Do not run both commands.</li>
+          <li><strong>Verify and recover:</strong> reboot, open KernelSU Next Manager, confirm the working status and test a root request. If boot fails, restore the untouched image to the <em>same partition you modified</em> using the exact matching firmware. Never relock while modified.</li>
+        </ol>
+        <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
+        <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
+        <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
+        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
+        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
+        <p><strong>Example A — only when KernelSU Next explicitly outputs a patched boot image for the boot partition:</strong></p>
+        <div class="command"><code>fastboot flash boot ksun-patched-boot.img</code><button class="copy" data-copy="fastboot flash boot ksun-patched-boot.img">Copy</button></div>
+        <p><strong>Example B — only when KernelSU Next explicitly outputs a patched init_boot image for the init_boot partition:</strong></p>
+        <div class="command"><code>fastboot flash init_boot ksun-patched-init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot ksun-patched-init_boot.img">Copy</button></div>
+        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
+        <div class="warning caution"><span>!</span><div><strong>Critical distinction:</strong><p>Pixel 7–10 <code>init_boot.img</code> is the usual Magisk patch target, <em>not a universal KernelSU Next target</em>. The correct KernelSU Next image and partition must be confirmed by the selected installer or kernel release. Flashing to the wrong partition can cause a bootloop.</p></div></div>
         <p class="source-note"><a href="https://github.com/KernelSU-Next/KernelSU-Next" target="_blank" rel="noreferrer">KernelSU Next project</a> · <a href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Current releases</a></p>
       </div>
 
