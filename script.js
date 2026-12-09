@@ -81,3 +81,48 @@ if (pixelModel) {
     });
   });
 }
+
+
+/* Bilingual UI: preserve code, filenames, model names and command syntax. */
+const languagePicker = document.getElementById('site-language');
+if (languagePicker) {
+  const translations = {
+    'Skip to guide':'Guide එකට යන්න','The app':'App එක','Root':'Root කිරීම','Integrity':'Integrity','5G guide':'5G මාර්ගෝපදේශය',
+    'View GitHub':'GitHub බලන්න','Download latest APK':'අලුත්ම APK එක Download කරන්න','Start the guide':'Guide එක පටන් ගන්න',
+    'Rooting guide':'Root කරන විදිහ','Slow down before you flash.':'Flash කරන්න කලින් හොඳට පරීක්ෂා කරන්න.',
+    'Install official platform tools':'Platform-Tools install කරන්න','Unlock the bootloader':'Bootloader unlock කරන්න',
+    'Select your Pixel before downloading the rooting image':'Root image එක download කරන්න කලින් Pixel model එක තෝරන්න',
+    'Your Pixel model':'ඔයාගේ Pixel model එක','Choose your Pixel model…':'ඔයාගේ Pixel model එක තෝරන්න…',
+    'View Tensor Pixel image compatibility table':'Tensor Pixel image compatibility වගුව බලන්න',
+    'Device family':'Device කාණ්ඩය','Examples / codenames':'උදාහරණ / codenames','Magisk image':'Magisk image',
+    'Official download':'Official download','Copy':'Copy කරන්න','Command copied':'Command එක copy කළා',
+    'Recover if the phone hangs at boot':'Phone එක boot නොවුණොත් restore කරන විදිහ',
+    'Pixel 7, 8, 9 and 10 series — KernelSU Next installation':'Pixel 7, 8, 9 සහ 10 — KernelSU Next install කිරීම',
+    'Play Integrity':'Play Integrity','Check the official result':'Official result එක බලන්න',
+    'Troubleshooting':'ගැටලු විසඳීම','Root + Shizuku':'Root + Shizuku',
+    'Read the verdict before trying to change it.':'වෙනස් කරන්න කලින් Integrity result එක බලන්න.',
+    'Make your Pixel’s':'ඔයාගේ Pixel එකේ','Root carefully.':'පරිස්සමෙන් Root කරන්න.',
+    'Preparation':'සූදානම් වීම','Magisk':'Magisk','KernelSU Next':'KernelSU Next'
+  };
+  const translatedNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest('code,pre,script,style,option[value]:not([value=""]),[data-copy], [data-si-guide]')) continue;
+    const original = node.nodeValue;
+    const trimmed = original.trim();
+    if (translations[trimmed]) translatedNodes.push({node, original, translated: original.replace(trimmed, translations[trimmed])});
+  }
+  function applyLanguage(lang) {
+    document.documentElement.lang = lang;
+    translatedNodes.forEach(({node,original,translated}) => {node.nodeValue = lang === 'si' ? translated : original;});
+    const siGuide = document.querySelector('[data-si-guide]');
+    if (siGuide) siGuide.open = lang === 'si';
+    languagePicker.value = lang;
+    try { localStorage.setItem('pixel-ims-language',lang); } catch {}
+  }
+  languagePicker.addEventListener('change', () => applyLanguage(languagePicker.value));
+  let saved = 'en';
+  try { saved = localStorage.getItem('pixel-ims-language') || 'en'; } catch {}
+  applyLanguage(saved === 'si' ? 'si' : 'en');
+}
