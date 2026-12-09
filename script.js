@@ -247,14 +247,60 @@ if (firmwareStatus && firmwareLink && firmwareVariant && pixelModel && pixelBuil
   updateVerifiedFirmware();
 }
 
-/* Explicitly unverified coverage matrix: model/boot target is NOT KernelSU support. */
+/* Model coverage is verified from the UI; KernelSU compatibility is NOT verified.
+ * Never infer a KernelSU patch target from Magisk's boot/init_boot field. */
 const ksuMatrixBody = document.getElementById('kernelsu-matrix-body');
+const ksuKernelInput = document.getElementById('ksu-kernel-version');
+const ksuInstallMethod = document.getElementById('ksu-install-method');
+const ksuAuditResult = document.getElementById('ksu-audit-result');
+const ksuBootModels = new Set(['oriole','raven','bluejay']);
 if (ksuMatrixBody && pixelModel) {
-  const bootModels = new Set(['oriole','raven','bluejay']);
-  for (const option of Array.from(pixelModel.options).filter(o => o.value)) {
-    const tr = document.createElement('tr');
-    const fields = [option.text.split(' (')[0], option.value, bootModels.has(option.value) ? 'boot.img' : 'init_boot.img', 'Needs build + kernel + installer verification'];
-    for (const field of fields) { const td = document.createElement('td'); td.textContent = field; tr.append(td); }
-    ksuMatrixBody.append(tr);
-  }
+  const languages = () => document.getElementById('site-language')?.value === 'si';
+  const renderKsuMatrix = () => {
+    const si = languages();
+    const selected = pixelModel.value;
+    ksuMatrixBody.replaceChildren();
+    for (const option of Array.from(pixelModel.options).filter(o => o.value)) {
+      const tr = document.createElement('tr');
+      if (option.value === selected) tr.style.background = 'rgba(92,174,141,.16)';
+      const status = si
+        ? 'තවම verify කරලා නැහැ — Android build, kernel සහ KernelSU Next installer release එක ගැළපෙන්න ඕනේ.'
+        : 'Not yet verified — requires matching Android build, kernel and KernelSU Next installer release.';
+      const fields = [
+        option.text.split(' (')[0],
+        option.value,
+        ksuBootModels.has(option.value) ? 'boot.img' : 'init_boot.img',
+        status
+      ];
+      for (const field of fields) {
+        const td = document.createElement('td');
+        td.textContent = field;
+        tr.append(td);
+      }
+      ksuMatrixBody.append(tr);
+    }
+    if (!ksuAuditResult) return;
+    const build = document.getElementById('pixel-build')?.value.trim() || '';
+    const kernel = ksuKernelInput?.value.trim() || '';
+    const method = ksuInstallMethod?.value || '';
+    if (!selected) {
+      ksuAuditResult.textContent = si ? 'මුලින් Pixel model එක තෝරන්න.' : 'Select your Pixel model before checking KernelSU Next compatibility.';
+      return;
+    }
+    if (!build || !kernel || !method) {
+      ksuAuditResult.textContent = si
+        ? 'KernelSU Next support කියන්න model එක විතරක් මදි. Installed build number එක, kernel version එක සහ Manager එකෙන් confirm කරපු LKM/GKI/custom method එකත් අවශ්‍යයි.'
+        : 'KernelSU Next is not confirmed by model alone. Enter the installed build, kernel version and the LKM/GKI/custom method established by the Manager or a matching kernel release.';
+      return;
+    }
+    ksuAuditResult.textContent = si
+      ? 'ඔයා ඇතුළත් කළ දේ: ' + selected + ' / ' + build + ' / ' + kernel + ' / ' + method + '. මේ combination එක verified compatibility database එකකින් තවම check කරලා නැහැ. Image එකක් flash කරන්න එපා; Manager compatibility සහ exact installer target එක මුලින් තහවුරු කරන්න.'
+      : 'Entered combination: ' + selected + ' / ' + build + ' / ' + kernel + ' / ' + method + '. This combination has NOT been verified against a device/build-specific KernelSU release database. Do not flash until Manager compatibility and exact image/partition targets are confirmed.';
+  };
+  pixelModel.addEventListener('change', renderKsuMatrix);
+  document.getElementById('pixel-build')?.addEventListener('input', renderKsuMatrix);
+  ksuKernelInput?.addEventListener('input', renderKsuMatrix);
+  ksuInstallMethod?.addEventListener('change', renderKsuMatrix);
+  document.getElementById('site-language')?.addEventListener('change', renderKsuMatrix);
+  renderKsuMatrix();
 }
