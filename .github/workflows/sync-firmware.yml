@@ -1,5 +1,10 @@
 name: Sync official Google Pixel factory image catalog
 on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/sync_firmware.py"
+      - ".github/workflows/sync-firmware.yml"
   workflow_dispatch:
   schedule:
     - cron: "23 4 * * *"
