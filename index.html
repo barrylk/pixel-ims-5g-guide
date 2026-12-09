@@ -134,12 +134,54 @@
         <article class="guide-step">
           <div class="step-number">03</div>
           <div class="step-body">
-            <h3>Get the stock <code>init_boot.img</code> for your exact build</h3>
+            <h3>Select your Pixel before downloading the rooting image</h3>
+            <p><strong>Pixel 6, Pixel 6 Pro, and Pixel 6a use <code>boot.img</code> for Magisk.</strong> Pixel 7-series and later Tensor Pixels generally use <code>init_boot.img</code> for Magisk. Selecting the wrong image or flashing the wrong partition can prevent your phone from booting.</p>
+            <div class="device-picker">
+              <label for="pixel-model">Your Pixel model</label>
+              <select id="pixel-model" aria-describedby="pixel-model-hint">
+                <option value="">Choose your Pixel model…</option>
+                <option value="oriole">Pixel 6 (oriole)</option>
+                <option value="raven">Pixel 6 Pro (raven)</option>
+                <option value="bluejay">Pixel 6a (bluejay)</option>
+                <option value="panther">Pixel 7 (panther)</option>
+                <option value="cheetah">Pixel 7 Pro (cheetah)</option>
+                <option value="lynx">Pixel 7a (lynx)</option>
+                <option value="felix">Pixel Fold (felix)</option>
+                <option value="tangorpro">Pixel Tablet (tangorpro)</option>
+                <option value="shiba">Pixel 8 (shiba)</option>
+                <option value="husky">Pixel 8 Pro (husky)</option>
+                <option value="akita">Pixel 8a (akita)</option>
+                <option value="tokay">Pixel 9 (tokay)</option>
+                <option value="caiman">Pixel 9 Pro (caiman)</option>
+                <option value="komodo">Pixel 9 Pro XL (komodo)</option>
+                <option value="comet">Pixel 9 Pro Fold (comet)</option>
+                <option value="tegu">Pixel 9a (tegu)</option>
+                <option value="frankel">Pixel 10 (frankel)</option>
+                <option value="blazer">Pixel 10 Pro (blazer)</option>
+                <option value="mustang">Pixel 10 Pro XL (mustang)</option>
+                <option value="rango">Pixel 10 Pro Fold (rango)</option>
+              </select>
+              <p class="micro" id="pixel-model-hint">Confirm the codename shown by the command below. The picker changes Magisk instructions, and only shows a possible LKM flash command for KernelSU Next after compatibility is confirmed.</p>
+              <div class="device-result" id="pixel-result" role="status" aria-live="polite">Choose your device to display its Magisk partition and exact flashing and recovery commands.</div>
+            </div>
+            <details class="device-table-details"><summary>View Tensor Pixel image compatibility table</summary>
+              <div class="device-table-scroll"><table class="device-table">
+                <thead><tr><th>Device family</th><th>Examples / codenames</th><th>Magisk image</th></tr></thead>
+                <tbody>
+                  <tr><td>Pixel 6 / 6 Pro / 6a</td><td>oriole / raven / bluejay</td><td><code>boot.img</code></td></tr>
+                  <tr><td>Pixel 7 / 7 Pro / 7a</td><td>panther / cheetah / lynx</td><td><code>init_boot.img</code></td></tr>
+                  <tr><td>Pixel Fold / Pixel Tablet</td><td>felix / tangorpro</td><td><code>init_boot.img</code></td></tr>
+                  <tr><td>Pixel 8 / 8 Pro / 8a</td><td>shiba / husky / akita</td><td><code>init_boot.img</code></td></tr>
+                  <tr><td>Pixel 9 family</td><td>tokay / caiman / komodo / comet / tegu</td><td><code>init_boot.img</code></td></tr>
+                  <tr><td>Pixel 10 family</td><td>frankel / blazer / mustang / rango</td><td><code>init_boot.img</code></td></tr>
+                </tbody>
+              </table></div>
+            </details>
             <ol>
-              <li>Open <strong>Settings → About phone → Build number</strong> and write down the entire value, including any suffix. Record your Pixel model. These read-only commands also show the codename and build.</li>
-              <li>Go to <a href="https://developers.google.com/android/images">Google’s Pixel Factory Images page</a>. Find your exact model and build entry, including the carrier variant if Google lists one. Download its <strong>factory image ZIP</strong>. For example, a Pixel 10 Pro XL uses the <code>mustang</code> section. If your installed build is a beta, use Google’s matching beta factory image. Stop if you cannot find an exact match.</li>
-              <li>Extract the outer <code>&lt;codename&gt;-&lt;build&gt;-factory-….zip</code>. Open the inner <code>image-&lt;codename&gt;-&lt;build&gt;.zip</code> and extract <strong><code>init_boot.img</code></strong>. Leave both archives and the untouched image on your computer for recovery. You only need to extract the files. Running the factory flash script would reinstall the firmware.</li>
-              <li>Copy that stock <code>init_boot.img</code> to <strong>Downloads</strong> on the same Pixel, then choose one root method below. Older layouts such as Pixel 6, 6 Pro and 6a normally use <code>boot.img</code>; use that partition only when the factory archive and your chosen manager confirm it.</li>
+              <li>Open <strong>Settings → About phone → Build number</strong> and write down the <strong>entire</strong> installed build, including any suffix. Confirm your Pixel model and codename with the read-only commands below.</li>
+              <li>Open <a href="https://developers.google.com/android/images">Google’s official Pixel Factory Images</a>. Find the factory image for <strong>your exact device AND installed build</strong>, including the carrier variant or beta build where applicable. Stop if you cannot find an exact match.</li>
+              <li>Extract the outer factory ZIP, then the inner <code>image-&lt;codename&gt;-&lt;build&gt;.zip</code>. For <strong>Pixel 6, 6 Pro and 6a</strong>, extract <code>boot.img</code>. For <strong>Pixel 7 and newer</strong>, extract <code>init_boot.img</code>. Keep an untouched copy on your computer; do <strong>not</strong> run the factory flashing script.</li>
+              <li>Copy only the <strong>matching stock image for your device</strong> into the phone's Downloads folder. Continue with the Magisk or KernelSU Next section below. The KernelSU Next method additionally requires kernel and manager compatibility; do not assume its flash target is identical to Magisk's.</li>
             </ol>
             <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
             <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
@@ -153,38 +195,36 @@
       </div>
 
       <div class="method-panel active" id="magisk-panel" role="tabpanel" aria-labelledby="magisk-tab">
-        <div class="method-header"><div><p class="eyebrow">Current checked release · 31.1</p><h3>Magisk: patch your own matching image</h3></div><a class="button button-ghost" href="https://github.com/topjohnwu/Magisk/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
+        <div class="method-header"><div><p class="eyebrow">Patch the exact matching stock image</p><h3>Magisk rooting — device-specific commands</h3></div><a class="button button-ghost" href="https://github.com/topjohnwu/Magisk/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
         <ol class="plain-steps">
-          <li><strong>Patch the stock image on your Pixel.</strong> In Magisk, tap <strong>Install → Patch firmware / image → Select from storage</strong>. Older Magisk versions may call this <strong>Select and Patch a File</strong>. Pick the stock <code>init_boot.img</code> from Downloads and start patching.</li>
-          <li><strong>Copy the generated image back to the computer.</strong> Find the <code>magisk_patched-….img</code> in Downloads. Transfer it over USB to the Platform-Tools folder and rename that copy <code>magisk-patched-init_boot.img</code>. Leave the original stock file untouched.</li>
-          <li><strong>Flash from the bootloader.</strong> Run the commands below in order. Continue past <code>fastboot devices</code> only if your Pixel’s serial appears. After reboot, reopen Magisk and confirm it shows an installed version.</li>
+          <li>In Magisk choose <strong>Install → Select and Patch a File</strong> (wording may vary with version). Select <strong><code class="target-image">the appropriate stock image</code></strong> from Downloads. Do not use an image patched on another device.</li>
+          <li>Copy the generated <code>magisk_patched-….img</code> back to your Platform-Tools folder. Name that copy <code class="magisk-name">magisk-patched.img</code> and preserve the stock file.</li>
+          <li>Reboot into Fastboot. Check that your device serial appears before flashing. <strong>The flash command below changes with the selected Pixel model.</strong> After reboot, open Magisk to verify root.</li>
         </ol>
         <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
         <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
-        <div class="command"><code>fastboot flash init_boot magisk-patched-init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot magisk-patched-init_boot.img">Copy</button></div>
+        <div class="command"><code id="magisk-flash-command">Select your Pixel model above to reveal the correct flash command.</code><button class="copy" id="magisk-flash-copy" disabled>Copy</button></div>
         <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
-        <p>If your verified target is <code>boot.img</code>, patch that stock file, name the output <code>magisk-patched-boot.img</code> and use <code>fastboot flash boot magisk-patched-boot.img</code> in place of the <code>init_boot</code> flash command.</p>
-        <p class="source-note">Source: <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" target="_blank" rel="noreferrer">official Magisk installation guide</a>. It explicitly warns against using images patched on another device.</p>
+        <p class="micro">If the model is not listed or the installed factory image layout differs, stop and verify the official Magisk guide first. Never try the other partition as a guess.</p>
+        <p class="source-note">Source: <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" target="_blank" rel="noreferrer">Official Magisk installation guide</a>.</p>
       </div>
 
       <div class="method-panel" id="ksu-panel" role="tabpanel" aria-labelledby="ksu-tab" hidden>
-        <div class="method-header"><div><p class="eyebrow">Manager workflow checked in v3.4.2 source</p><h3>KernelSU Next LKM: patch the stock image in Next Manager</h3></div><a class="button button-ghost" href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
+        <div class="method-header"><div><p class="eyebrow">Kernel-specific procedure — not interchangeable with Magisk</p><h3>KernelSU Next: confirm your LKM or GKI installation method</h3></div><a class="button button-ghost" href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
         <ol class="plain-steps">
-          <li><strong>Check support in the official KernelSU Next Manager.</strong> Record the kernel using <code>adb shell uname -r</code>. Use this method only if your kernel is supported and the Manager offers file patching. If the Manager says Unsupported, or asks for a compatible LKM you cannot verify, stop and check the instructions for your exact kernel.</li>
-          <li><strong>Patch the original stock image.</strong> In Next Manager, open <strong>Install → Select a file</strong>, choose the matching stock <code>init_boot.img</code> from Downloads, keep the standard patch options and start. This is the <strong>LKM</strong> path. The separate <strong>GKI</strong> path uses a compatible kernel image and has its own install procedure.</li>
-          <li><strong>Transfer the result.</strong> Wait for the success message. Copy the generated patched image from Downloads to the Platform-Tools folder and rename the copy <code>ksun-patched-init_boot.img</code>. Start with a clean stock image when switching root managers. Restore the stock partition used by the old root method first.</li>
-          <li><strong>Flash, reboot and verify.</strong> Run the commands below only when the stock input was <code>init_boot.img</code>. After reboot, open Next Manager and confirm it reports an installed kernel module before granting Pixel IMS 5G Superuser access.</li>
+          <li>Install KernelSU Next Manager and check support for the current kernel (<code>adb shell uname -r</code>). If the device is unsupported, stop. An LKM installation and a GKI/custom-kernel installation are not interchangeable.</li>
+          <li>If Next Manager explicitly supports <strong>LKM → Select a file</strong>, follow its partition and image instructions. A device's Magisk <code>init_boot</code>/<code>boot</code> convention does not by itself establish which partition a KernelSU Next installer should use.</li>
+          <li>Patch the <strong>matching, untouched stock image</strong> with Next Manager; transfer the generated file to your computer. Restore the previously modified stock partition first if switching from Magisk.</li>
+          <li><strong>Do not flash until Next Manager confirms both the output image and target partition.</strong> The conditional command below is only an example of a boot-partition LKM flash and must not be used unless the manager's instructions specifically call for that target.</li>
         </ol>
-        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
-        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
-        <div class="command"><code>fastboot flash init_boot ksun-patched-init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot ksun-patched-init_boot.img">Copy</button></div>
-        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
-        <p>If Next Manager confirms <code>boot</code> for your device, patch the matching stock <code>boot.img</code>, name the output <code>ksun-patched-boot.img</code> and use <code>fastboot flash boot ksun-patched-boot.img</code>.</p>
-        <p class="source-note"><a href="https://github.com/KernelSU-Next/KernelSU-Next/tree/v3.4.2/manager/app/src/main/java/com/rifsxd/ksunext/ui/screen">KernelSU Next Manager source</a> · <a href="https://github.com/KernelSU-Next/KernelSU-Next/issues/1227">Project notes on LKM and GKI</a></p>
+        <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
+        <div class="warning caution"><span>!</span><div><strong>KernelSU Next is not a one-command universal install.</strong><p>Use the exact official device/kernel-specific instructions. Never copy a Magisk flashing command for KernelSU Next without checking its actual installation requirements.</p></div></div>
+        <p class="source-note"><a href="https://github.com/KernelSU-Next/KernelSU-Next" target="_blank" rel="noreferrer">KernelSU Next project</a> · <a href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Current releases</a></p>
       </div>
+
       <details class="method-panel"><summary><strong>Recover if the phone hangs at boot</strong></summary>
-        <p>Return to the bootloader. Put the original, exact-build stock image in the Platform-Tools folder and restore only the partition you changed. The command below applies to <code>init_boot</code>. If you changed <code>boot</code>, use <code>fastboot flash boot boot.img</code>. Reboot after Fastboot reports success. If recovery still fails, consult <a href="https://developers.google.com/android/images">Google’s model-specific recovery and anti-rollback notes</a> before flashing another build or relocking.</p>
-        <div class="command"><code>fastboot flash init_boot init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot init_boot.img">Copy</button></div>
+        <p>Return to the bootloader and restore <strong>only the partition you actually modified</strong> using the <strong>original stock image from the exact installed build</strong>. The recovery command below follows your selected device's <em>Magisk</em> partition convention; a KernelSU Next GKI/custom-kernel installation may require a different restore procedure. Review Google's <a href="https://developers.google.com/android/images">model-specific recovery and anti-rollback instructions</a> before attempting full firmware restoration. Do not relock a modified device.</p>
+        <div class="command"><code id="root-restore-command">Select your Pixel model above to reveal its Magisk image restore command.</code><button class="copy" id="root-restore-copy" disabled>Copy</button></div>
       </details>
     </section>
 
