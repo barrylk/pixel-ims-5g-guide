@@ -166,3 +166,44 @@ if (pixelBuildInput && pixelBuildOutput && pixelModel) {
   document.getElementById('site-language')?.addEventListener('change', renderBuild);
   renderBuild();
 }
+
+
+/* Verified firmware catalog: deliberately empty until individual Google packages are checked.
+ * Format: {codename, build, variant, url, sha256}; only allow Google's HTTPS downloads.
+ * Never infer a Google download URL from a build number. */
+const VERIFIED_FIRMWARE = [];
+const firmwareStatus = document.getElementById('pixel-firmware-status');
+const firmwareLink = document.getElementById('pixel-firmware-link');
+if (firmwareStatus && firmwareLink && pixelModel && pixelBuildInput) {
+  const updateVerifiedFirmware = () => {
+    const codename = pixelModel.value;
+    const build = pixelBuildInput.value.trim();
+    const si = document.getElementById('site-language')?.value === 'si';
+    firmwareLink.hidden = true;
+    firmwareLink.removeAttribute('href');
+    if (!codename || !build) {
+      firmwareStatus.textContent = si ? 'මුලින් Pixel model එක සහ සම්පූර්ණ build number එක දාන්න.' : 'Select a Pixel model and enter its full installed build number.';
+      return;
+    }
+    const matches = VERIFIED_FIRMWARE.filter(entry =>
+      entry.codename === codename && entry.build.toLowerCase() === build.toLowerCase() &&
+      /^https:\/\/dl\.google\.com\/dl\/android\/aosp\//.test(entry.url) &&
+      /^[a-f0-9]{64}$/i.test(entry.sha256)
+    );
+    if (matches.length !== 1) {
+      firmwareStatus.textContent = si
+        ? 'මේ model එක සහ build එකට verified direct download එකක් තවම catalog එකේ නැහැ. වැරදි firmware එකක් download කරන්න දෙන්නේ නැහැ. Official Google Factory Images page එකේ exact model, build සහ variant එක පරීක්ෂා කරන්න.'
+        : 'No uniquely verified direct download is currently cataloged for this model and build. The site will not guess a firmware URL. Confirm the exact model, build and variant in the official Google Factory Images catalog.';
+      return;
+    }
+    const entry = matches[0];
+    firmwareStatus.textContent = (si ? 'Verified firmware: ' : 'Verified factory firmware: ') + entry.codename + ' / ' + entry.build + ' / ' + entry.variant + '. SHA-256: ' + entry.sha256;
+    firmwareLink.href = entry.url;
+    firmwareLink.hidden = false;
+    firmwareLink.textContent = si ? 'Verified firmware download කරන්න' : 'Download verified factory image';
+  };
+  pixelModel.addEventListener('change', updateVerifiedFirmware);
+  pixelBuildInput.addEventListener('input', updateVerifiedFirmware);
+  document.getElementById('site-language')?.addEventListener('change', updateVerifiedFirmware);
+  updateVerifiedFirmware();
+}
