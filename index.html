@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
   <link rel="stylesheet" href="styles.css?v=20261209-root">
-  <script defer src="script.js?v=20261209-firmware2"></script>
+  <script defer src="script.js?v=20261209-firmware3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to guide</a>
@@ -184,6 +184,24 @@
                 <input id="pixel-build" type="text" autocomplete="off" spellcheck="false" placeholder="Example: AP4A.250205.002" style="width:100%;padding:12px;border-radius:9px;background:#10221f;color:#fff;border:1px solid #648079" aria-describedby="build-help">
                 <p class="micro" id="build-help">Settings → About phone → Build number. Enter the complete build including suffix. Build number alone is not a safe direct download URL; carrier, release channel and exact model also matter.<span lang="si"> / Settings → About phone → Build number එකේ සම්පූර්ණ අගය දාන්න. Model එක සහ firmware variant එකත් ගැළපෙන්න ඕනේ.</span></p>
                 <div id="pixel-build-result" role="status" aria-live="polite"></div>
+                <details class="device-table-details" id="firmware-verification-help">
+                  <summary>Verify phone build and downloaded firmware / Build එක සහ firmware එක verify කරන විදිහ</summary>
+                  <p><strong>1. Read device information before downloading.</strong> Open a terminal in the official Platform-Tools directory and run these commands while USB debugging is enabled. / Download කිරීමට කලින් phone එකේ නිවැරදි තොරතුරු බලන්න.</p>
+                  <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
+                  <div class="command"><code>adb shell getprop ro.build.fingerprint</code><button class="copy" data-copy="adb shell getprop ro.build.fingerprint">Copy</button></div>
+                  <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
+                  <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
+                  <p><strong>2. Verify the full build and release variant.</strong> The short <code>ro.build.id</code> output is not always enough to distinguish a firmware variant. Compare the full build number shown in Settings, the device codename, release channel, and Google catalog entry. / Settings වල තියෙන සම්පූර්ණ build number එකත් carrier/region variant එකත් ගැළපෙන්න ඕනේ.</p>
+                  <p><strong>3. Verify the downloaded ZIP checksum.</strong> Compare the resulting SHA-256 to the SHA-256 published for that <em>exact</em> Google factory ZIP. Never use a hash from another model, build, or variant. / ZIP එක download කළාට පස්සේ SHA-256 අගය Google දක්වා තියෙන අගයට ගැළපෙනවාද බලන්න.</p>
+                  <p>Windows PowerShell:</p>
+                  <div class="command"><code>Get-FileHash -Algorithm SHA256 .\factory-image.zip</code><button class="copy" data-copy="Get-FileHash -Algorithm SHA256 .\factory-image.zip">Copy</button></div>
+                  <p>macOS:</p>
+                  <div class="command"><code>shasum -a 256 factory-image.zip</code><button class="copy" data-copy="shasum -a 256 factory-image.zip">Copy</button></div>
+                  <p>Linux:</p>
+                  <div class="command"><code>sha256sum factory-image.zip</code><button class="copy" data-copy="sha256sum factory-image.zip">Copy</button></div>
+                  <p class="micro">Replace <code>factory-image.zip</code> with your actual downloaded filename. These commands only calculate a hash; they do not authenticate a file unless you compare it to a trusted published checksum. / Filename එක වෙනස් කරලා official checksum එකත් එක්ක සසඳන්න.</p>
+                  <p><strong>4. Extract without flashing.</strong> Factory ZIP එක extract කරලා, ඇතුළේ image ZIP එකෙන් Magisk සඳහා අවශ්‍ය <code>boot.img</code> හෝ <code>init_boot.img</code> ලබාගන්න. <code>flash-all</code> run කරන්න එපා. Original files save කරගන්න.</p>
+                </details>
                 <div id="pixel-firmware-download" style="padding:14px;border:1px solid #607c75;border-radius:12px">
                   <strong>Firmware download / Firmware download කිරීම</strong>
                   <p class="micro">Choose the exact model and installed build above. Direct downloads are shown only for verified catalog entries. No estimated URLs or cross-device images.</p>
