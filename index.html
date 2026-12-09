@@ -9,8 +9,8 @@
   <meta property="og:description" content="A practical guide for Tensor Pixel owners, with real app media and honest compatibility notes.">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261209-root">
+  <script defer src="script.js?v=20261209-root"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to guide</a>
@@ -161,7 +161,7 @@
                 <option value="mustang">Pixel 10 Pro XL (mustang)</option>
                 <option value="rango">Pixel 10 Pro Fold (rango)</option>
               </select>
-              <p class="micro" id="pixel-model-hint">Confirm the codename shown by the command below. The picker changes Magisk instructions, and only shows a possible LKM flash command for KernelSU Next after compatibility is confirmed.</p>
+              <p class="micro" id="pixel-model-hint">Confirm the codename shown by the command below. The picker changes Magisk instructions. KernelSU Next requires separate kernel and installation-method verification.</p>
               <div class="device-result" id="pixel-result" role="status" aria-live="polite">Choose your device to display its Magisk partition and exact flashing and recovery commands.</div>
             </div>
             <details class="device-table-details"><summary>View Tensor Pixel image compatibility table</summary>
@@ -215,7 +215,7 @@
           <li>Install KernelSU Next Manager and check support for the current kernel (<code>adb shell uname -r</code>). If the device is unsupported, stop. An LKM installation and a GKI/custom-kernel installation are not interchangeable.</li>
           <li>If Next Manager explicitly supports <strong>LKM → Select a file</strong>, follow its partition and image instructions. A device's Magisk <code>init_boot</code>/<code>boot</code> convention does not by itself establish which partition a KernelSU Next installer should use.</li>
           <li>Patch the <strong>matching, untouched stock image</strong> with Next Manager; transfer the generated file to your computer. Restore the previously modified stock partition first if switching from Magisk.</li>
-          <li><strong>Do not flash until Next Manager confirms both the output image and target partition.</strong> The conditional command below is only an example of a boot-partition LKM flash and must not be used unless the manager's instructions specifically call for that target.</li>
+          <li><strong>Do not flash until Next Manager confirms both the output image and target partition.</strong> Use the official installation instructions for that confirmed target.</li>
         </ol>
         <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
         <div class="warning caution"><span>!</span><div><strong>KernelSU Next is not a one-command universal install.</strong><p>Use the exact official device/kernel-specific instructions. Never copy a Magisk flashing command for KernelSU Next without checking its actual installation requirements.</p></div></div>
