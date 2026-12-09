@@ -7,3 +7,19 @@
 .module-table tbody th{background:rgba(255,255,255,.04);color:var(--text)}
 .module-table tbody+tbody{border-top:1px solid var(--line)}
 .module-note{padding:12px 20px;margin:0;color:var(--muted);font-size:.9rem}
+
+/* Root guide device selector */
+.device-picker{margin:22px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.device-picker label{display:block;font-weight:800;margin-bottom:8px}
+.device-picker select{display:block;width:100%;max-width:100%;padding:12px 14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;font:inherit;color-scheme:dark}
+.device-picker .micro{margin:10px 0}
+.device-result{padding:14px;border:1px solid rgba(78,226,166,.25);border-radius:12px;color:var(--green);overflow-wrap:anywhere}
+.device-table-details{margin:18px 0 24px}
+.device-table-details summary{cursor:pointer;font-weight:750;color:var(--green)}
+.device-table-scroll{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px}
+.device-table{border-collapse:collapse;width:100%;min-width:440px}
+.device-table th,.device-table td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.device-table th{color:var(--muted);font-size:.85rem}
+.device-table td code{color:var(--green)}
+.copy:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:620px){.device-picker{padding:15px}.device-table th,.device-table td{padding:9px}}
