@@ -126,3 +126,43 @@ if (languagePicker) {
   try { saved = localStorage.getItem('pixel-ims-language') || 'en'; } catch {}
   applyLanguage(saved === 'si' ? 'si' : 'en');
 }
+
+
+/* Build-aware image preparation. No unverified firmware URLs are synthesized. */
+const pixelBuildInput = document.getElementById('pixel-build');
+const pixelBuildOutput = document.getElementById('pixel-build-result');
+if (pixelBuildInput && pixelBuildOutput && pixelModel) {
+  const magiskBootModels = new Set(['oriole','raven','bluejay']);
+  const officialImagesUrl = 'https://developers.google.com/android/images';
+  const renderBuild = () => {
+    const codename = pixelModel.value;
+    const raw = pixelBuildInput.value.trim();
+    const si = document.getElementById('site-language')?.value === 'si';
+    pixelBuildOutput.replaceChildren();
+    const line = (message) => { const p = document.createElement('p'); p.textContent = message; pixelBuildOutput.append(p); };
+    if (!codename) { line(si ? 'මුලින් Pixel model එක තෝරන්න.' : 'Choose your Pixel model first.'); return; }
+    const model = pixelModel.options[pixelModel.selectedIndex].text;
+    const partition = magiskBootModels.has(codename) ? 'boot' : 'init_boot';
+    const imageName = partition + '.img';
+    if (!raw) {
+      line(si ? 'Installed build number එක සම්පූර්ණයෙන් දාන්න. එතකොට අවශ්‍ය Magisk image එක සහ download instructions පෙන්වනවා.' : 'Enter the full installed build number to see the required Magisk image and firmware matching instructions.');
+      return;
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{4,79}$/.test(raw)) {
+      line(si ? 'Build number එක වැරදි format එකක තියෙනවා. Settings වලින් සම්පූර්ණ build එක copy කරන්න.' : 'That build number format looks invalid. Copy the complete value from Android Settings.');
+      return;
+    }
+    line((si ? 'Device: ' : 'Selected device: ') + model + ' | ' + (si ? 'Build: ' : 'Installed build: ') + raw);
+    line((si ? 'Magisk සඳහා අවශ්‍ය stock image: ' : 'Stock image to extract for Magisk: ') + imageName + '.');
+    line(si ? 'වැදගත්: මේ build එක Google server එකෙන් verify කරලා නැහැ. Factory Images page එකේ මේ model එකට සහ build එකට හරියටම ගැළපෙන entry එක තෝරන්න. ඒක නැත්නම් flash කරන්න එපා.' : 'Not yet verified against the Google firmware catalog. On the official Factory Images page, locate the exact model, complete build, and matching carrier/release variant. If no exact match exists, do not flash.');
+    const a = document.createElement('a');
+    a.href = officialImagesUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = si ? 'Google official Factory Images බලන්න' : 'Open Google official Factory Images';
+    pixelBuildOutput.append(a);
+    line(si ? 'Download කරපු factory ZIP එක extract කරලා ඇතුළේ image ZIP එකෙන් ' + imageName + ' ගන්න. KernelSU Next සඳහා partition එක වෙනම verify කරන්න.' : 'Extract the factory ZIP and inner image ZIP to obtain ' + imageName + '. KernelSU Next requires a separately verified installation target.');
+  };
+  pixelBuildInput.addEventListener('input', renderBuild);
+  pixelModel.addEventListener('change', renderBuild);
+  document.getElementById('site-language')?.addEventListener('change', renderBuild);
+  renderBuild();
+}
