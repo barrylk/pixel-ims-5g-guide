@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
   <link rel="stylesheet" href="styles.css?v=20261209-root">
-  <script defer src="script.js?v=20261209-root"></script>
+  <script defer src="script.js?v=20261209-i18n1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to guide</a>
@@ -26,6 +26,11 @@
         <a href="#integrity">Integrity</a>
         <a href="#fiveg">5G guide</a>
       </div>
+      <label for="site-language" style="color:inherit;font-size:.85rem">Language / භාෂාව</label>
+      <select id="site-language" aria-label="Choose website language" style="background:#182a28;color:#fff;border:1px solid #607c75;border-radius:9px;padding:8px">
+        <option value="en">English</option>
+        <option value="si">සිංහල</option>
+      </select>
       <a class="button button-small button-ghost" href="https://github.com/barrylk/Pixel-IMS-5G" target="_blank" rel="noreferrer">View GitHub</a>
     </nav>
   </header>
@@ -101,7 +106,7 @@
         <p class="section-lede">Unlocking erases the phone and lowers its security state. Use the newest platform tools, confirm the exact build, and never flash a patched image from another phone.</p>
       </div>
 
-      <details class="device-table-details" lang="si">
+      <details class="device-table-details" lang="si" data-si-guide>
         <summary>සිංහලෙන් කියවන්න — Root කරනකොට දැනගන්න ඕන වැදගත් දේවල්</summary>
         <div class="warning caution"><span>!</span><div><strong>මුලින්ම phone එකේ data backup කරගන්න.</strong><p>Bootloader unlock කරනකොට phone එකේ data මැකෙනවා. වැරදි image එකක් flash කළොත් phone එක boot නොවෙන්න පුළුවන්.</p></div></div>
         <ol>
