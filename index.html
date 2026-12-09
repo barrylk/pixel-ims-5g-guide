@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
   <link rel="stylesheet" href="styles.css?v=20261209-root">
-  <script defer src="script.js?v=20261209-firmware1"></script>
+  <script defer src="script.js?v=20261209-firmware2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to guide</a>
@@ -187,6 +187,11 @@
                 <div id="pixel-firmware-download" style="padding:14px;border:1px solid #607c75;border-radius:12px">
                   <strong>Firmware download / Firmware download කිරීම</strong>
                   <p class="micro">Choose the exact model and installed build above. Direct downloads are shown only for verified catalog entries. No estimated URLs or cross-device images.</p>
+                  <label for="pixel-firmware-variant" style="display:block;margin-top:10px">Firmware variant / Firmware වර්ගය</label>
+                  <select id="pixel-firmware-variant" style="width:100%;padding:10px;background:#10221f;color:white;border:1px solid #648079;border-radius:9px">
+                    <option value="">Select verified variant after entering model + build</option>
+                  </select>
+                  <p class="micro">Variants appear only after a Google firmware entry is individually verified. Do not guess carrier or region.</p>
                   <div id="pixel-firmware-status" role="status" aria-live="polite">Choose model and build to check verified firmware availability.</div>
                   <a id="pixel-firmware-link" class="button button-primary" hidden target="_blank" rel="noopener noreferrer">Download verified factory image</a>
                 </div>
@@ -194,7 +199,13 @@
               <p class="micro" id="pixel-model-hint">Confirm the codename shown by the command below. The picker changes Magisk instructions. KernelSU Next requires separate kernel and installation-method verification.</p>
               <div class="device-result" id="pixel-result" role="status" aria-live="polite">Choose your device to display its Magisk partition and exact flashing and recovery commands.</div>
             </div>
-            <details class="device-table-details"><summary>View Tensor Pixel image compatibility table</summary>
+            <details class="device-table-details" id="kernelsu-compatibility-matrix">
+        <summary>KernelSU Next compatibility status — Pixel 6 to Pixel 10 / Kernel compatibility බලන්න</summary>
+        <p><strong>Important:</strong> Device model alone does not confirm KernelSU Next support. The current kernel, Android build, KernelSU Next release, installation method (LKM/GKI/custom kernel), and target partition must all be checked. An entry marked "Needs verification" is <em>not</em> a supported installation.</p>
+        <div class="device-table-scroll"><table class="device-table"><thead><tr><th>Model</th><th>Codename</th><th>Magisk image</th><th>KernelSU Next status</th></tr></thead><tbody id="kernelsu-matrix-body"></tbody></table></div>
+        <p class="micro">This table is a coverage and audit checklist, not a promise that every release supports every device. An installer-specific match is required before showing any KernelSU Next flashing command. / හැම device එකටම KernelSU Next වැඩ කරනවා කියලා මෙතැනින් තහවුරු කරන්නේ නැහැ.</p>
+      </details>
+      <details class="device-table-details"><summary>View Tensor Pixel image compatibility table</summary>
               <div class="device-table-scroll"><table class="device-table">
                 <thead><tr><th>Device family</th><th>Examples / codenames</th><th>Magisk image</th></tr></thead>
                 <tbody>
