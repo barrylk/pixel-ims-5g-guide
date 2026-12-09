@@ -62,18 +62,17 @@ def main():
     if not entries:
         soup = BeautifulSoup(html, "html.parser")
         links = [a.get("href", "") for a in soup.select("a[href]")]
-        factory_links = [x for x in links if "factory" in x.lower() and ".zip" in x.lower()]
-        candidates = [x for x in links if "dl.google.com/dl/android/aosp/" in x]
-        print("Diagnostic: HTML length", len(html), "table rows", len(soup.select("tr")),
-              "links", len(links), "factory ZIP candidates", len(factory_links),
-              "Google AOSP links", len(candidates), flush=True)
-        print("Source response URL:", source, flush=True)
-        print("Page title:", soup.title.get_text(" ", strip=True) if soup.title else "no title", flush=True)
-        print("Canonical:", [(x.get("rel"), x.get("href")) for x in soup.select('link[rel="canonical"]')][:2], flush=True)
-        print("Body sample:", soup.get_text(" ", strip=True)[:1600], flush=True)
-        print("Link samples:", links[:20], flush=True)
-        print("Factory link examples:", factory_links[:3], flush=True)
-        raise RuntimeError("No validated factory-image rows found: refusing to replace existing catalog")
+        actual_downloads = [x for x in links if "dl.google.com/dl/android/aosp/" in x]
+        # Google can render a terms/acknowledgement page without ZIP entries
+        # to noninteractive clients. A missing table is NOT a valid empty catalog.
+        raise RuntimeError(
+            "Google page was fetched but exposed no independently verifiable "
+            "factory-image download entries "
+            f"(rows={len(soup.select('tr'))}, download_links={len(actual_downloads)}). "
+            "The listing may require interactive agreement or use a different "
+            "data delivery format. Preserve any previously published catalog; "
+            "do not synthesize URLs or hashes."
+        )
     output = {
         "source": SOURCE,
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
