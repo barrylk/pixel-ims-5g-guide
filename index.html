@@ -17,8 +17,8 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210-glass">
-  <script defer src="script.js?v=20261210-glass"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-motion">
+  <script defer src="script.js?v=20261210-motion"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -145,17 +145,17 @@
     </section>
     <section class="route shell" id="start">
       <div class="route-grid">
-        <a class="route-card blue" href="#root">
+        <a class="route-card blue" href="#root" data-reveal>
           <span class="route-card-icons" aria-hidden="true"><span class="feature-icon"><span class="ui-icon icon-terminal"></span></span><span class="ui-icon icon-arrow"></span></span>
           <h3 data-si="Tensor Pixel එක Root කරන්න">Root a Tensor Pixel</h3>
           <p data-si="දැනට තියෙන firmware එකට ගැළපෙන image එක patch කරන්න. Recovery සඳහා stock copy එක තියාගන්න.">Match the installed firmware, patch the right image, and keep a stock copy for recovery.</p>
         </a>
-        <a class="route-card violet" href="#integrity">
+        <a class="route-card violet" href="#integrity" data-reveal>
           <span class="route-card-icons" aria-hidden="true"><span class="feature-icon"><span class="ui-icon icon-integrity"></span></span><span class="ui-icon icon-arrow"></span></span>
           <h3 data-si="Play Integrity පරීක්ෂා කරන්න">Check Play Integrity</h3>
           <p data-si="Phone එකේ verdict එක බලලා module compatibility පරීක්ෂා කරන්න.">Read the verdict on your phone and check module compatibility.</p>
         </a>
-        <a class="route-card green" href="#fiveg">
+        <a class="route-card green" href="#fiveg" data-reveal>
           <span class="route-card-icons" aria-hidden="true"><span class="feature-icon"><span class="ui-icon icon-radio"></span></span><span class="ui-icon icon-arrow"></span></span>
           <h3 data-si="5G නැත්තේ ඇයි කියලා බලන්න">Diagnose missing 5G</h3>
           <p data-si="IMS settings සකස් කරලා NR සම්බන්ධතාවය ක්‍රියාත්මකද බලන්න.">Configure IMS and check for an active NR connection.</p>
@@ -163,7 +163,7 @@
       </div>
     </section>
     <section class="app-section" id="app" aria-labelledby="app-title">
-      <div class="shell app-grid"><div>
+      <div class="shell app-grid" data-reveal><div>
         <div class="section-heading">
           <div class="app-release">
             <div class="app-release-identity">
@@ -186,23 +186,23 @@
         <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G v2.3 field test showing n78 and 535 Mbps" data-si-alt="Pixel IMS 5G v2.3 field test එකේ n78 සහ 535 Mbps පෙන්වයි">
         <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>
       </figure></div>
-      <details class="promo shell">
+      <details class="promo shell" data-reveal>
         <summary><span class="ui-icon icon-app" aria-hidden="true"></span><span data-si="Pixel IMS 5G වීඩියෝව බලන්න">Watch the Pixel IMS 5G demo</span></summary>
         <video controls playsinline preload="none" poster="assets/ui-4.jpg" aria-label="Pixel IMS 5G v2.3 promotional video" data-si-aria-label="Pixel IMS 5G v2.3 හඳුන්වාදීමේ වීඩියෝව"><source src="assets/pixel-ims-v2.3-promo.mp4" type="video/mp4"></video>
       </details>
     </section>
     <section class="guide shell" id="root">
-      <div class="section-heading"><p class="eyebrow" data-si="Root මාර්ගෝපදේශය">Rooting guide</p><h2 data-si="Tensor Pixel එක Root කරන්න">Root your Tensor Pixel</h2><p class="section-lede" data-si="Root ක්‍රම දෙකටම unlocked Bootloader එකක් සහ phone එකේ දැනට තියෙන build එකට ගැළපෙන stock firmware අවශ්‍යයි.">Both root methods start with an unlocked bootloader and the stock firmware that matches the device’s current build.</p></div>
+      <div class="section-heading" data-reveal><p class="eyebrow" data-si="Root මාර්ගෝපදේශය">Rooting guide</p><h2 data-si="Tensor Pixel එක Root කරන්න">Root your Tensor Pixel</h2><p class="section-lede" data-si="Root ක්‍රම දෙකටම unlocked Bootloader එකක් සහ phone එකේ දැනට තියෙන build එකට ගැළපෙන stock firmware අවශ්‍යයි.">Both root methods start with an unlocked bootloader and the stock firmware that matches the device’s current build.</p></div>
       <div class="warning danger"><span aria-hidden="true">!</span><div><strong data-si="Bootloader unlock කරද්දී phone එකේ data මැකෙනවා">Unlocking the bootloader wipes all user data</strong><p data-si="Photos, messages, passkeys සහ authenticator accounts backup කරගන්න. සමහර carrier models වල OEM unlocking අක්‍රියයි. ඉදිරියට යන්න කලින් ඒක පරීක්ෂා කරන්න.">Back up photos, messages, passkeys and authenticator accounts. Some carrier models disable OEM unlocking. Check eligibility before continuing.</p></div></div>
       <div class="step-stack">
-        <article class="guide-step"><div class="step-number">01</div><div class="step-body">
+        <article class="guide-step" data-reveal><div class="step-number">01</div><div class="step-body">
           <h3 data-si="ADB සහ Fastboot සූදානම් කරන්න">Prepare ADB and Fastboot</h3>
           <a href="https://developer.android.com/tools/releases/platform-tools" class="text-link" data-si="Android SDK Platform-Tools ගන්න">Download Android SDK Platform-Tools</a>
           <p data-si="Platform-Tools extract කරලා ඒ folder එකේ terminal එකක් අරින්න. Phone එකේ Settings → About phone → Build number හත් වතාවක් tap කරන්න. Settings → System → Developer options යටතේ USB debugging on කරලා, phone එක සම්බන්ධ කර prompt එක අනුමත කරන්න.">Extract Platform-Tools and open a terminal in that folder. On the phone, tap Settings → About phone → Build number seven times. In Settings → System → Developer options enable USB debugging. Connect the phone and approve the prompt.</p>
           <div class="command"><code>adb devices</code><button type="button" class="copy" data-copy="adb devices" data-si="Copy කරන්න">Copy</button></div>
           <p class="micro" data-si="Tools තියෙන්නේ මේ folder එකේ විතරක් නම් PowerShell වල .\adb සහ .\fastboot, macOS/Linux වල ./adb සහ ./fastboot භාවිත කරන්න. Phone එක device ලෙස පෙන්වන්න ඕන. unauthorized නම් phone එකේ prompt එක අනුමත කරන්න.">Use .\adb and .\fastboot in PowerShell, or ./adb and ./fastboot on macOS/Linux if the tools are in the current folder only. The phone should appear as device. If it shows unauthorized, approve the phone prompt.</p>
         </div></article>
-        <article class="guide-step"><div class="step-number">02</div><div class="step-body">
+        <article class="guide-step" data-reveal><div class="step-number">02</div><div class="step-body">
           <h3 data-si="Bootloader එක unlock කරන්න">Unlock the bootloader</h3>
           <p data-si="Developer options වල OEM unlocking on කරන්න. Commands පිළිවෙළට run කර unlock කරන්න කලින් Fastboot ලැයිස්තුවේ phone එක තියෙනවද බලන්න. Volume buttons වලින් Unlock the bootloader තෝරලා Power button එකෙන් confirm කරන්න. Data මැකුණාට පස්සේ setup කරලා USB debugging ආයෙත් on කරන්න.">Turn on OEM unlocking in Developer options. Run the commands in order and check that Fastboot lists your phone before unlocking. Use the phone’s volume buttons to select Unlock the bootloader and the power button to confirm. After the wipe, finish setup and re-enable USB debugging.</p>
           <div class="command"><code>adb reboot bootloader</code><button type="button" class="copy" data-copy="adb reboot bootloader" data-si="Copy කරන්න">Copy</button></div>
@@ -210,7 +210,7 @@
 <div class="command"><code>fastboot flashing unlock</code><button type="button" class="copy" data-copy="fastboot flashing unlock" data-si="Copy කරන්න">Copy</button></div>
 <div class="command"><code>fastboot reboot</code><button type="button" class="copy" data-copy="fastboot reboot" data-si="Copy කරන්න">Copy</button></div>
         </div></article>
-        <article class="guide-step"><div class="step-number">03</div><div class="step-body">
+        <article class="guide-step" data-reveal><div class="step-number">03</div><div class="step-body">
           <h3 data-si="Stock Image එක ZIP එකෙන් ගන්න">Extract the stock image</h3>
           <p data-si="ඉහළ Factory Image selector එකෙන් දැනට තියෙන build එකට හරියටම ගැළපෙන ZIP එක ගන්න. ZIP එක extract කරන්න කලින් Google දක්වා ඇති SHA-256 අගයත් එක්ක සසඳන්න.">Download the ZIP for your exact installed build, then compare its checksum with Google’s SHA-256 before extracting it.</p>
           <a class="text-link" href="#factory-image" data-si="හරියටම ගැළපෙන ZIP එක හොයන්න">Find the matching ZIP</a>
@@ -307,13 +307,13 @@
       </details>
     </section>
     <section class="integrity-section" id="integrity"><div class="shell">
-      <div class="section-heading"><p class="eyebrow" data-si="Play Integrity">Play Integrity</p><h2 data-si="Phone එකේ Play Integrity verdict එක බලන්න">Check the verdict on your phone</h2><p class="section-lede" data-si="Google server එකෙන් Integrity තීරණය කරනවා. Configuration එක අනුව rooted phones වල verdict වෙනස් වෙන්න පුළුවන්. එක් එක් app එකේ අවශ්‍යතාත් වෙනස්.">Google evaluates integrity on its servers. Rooted phones can return different verdicts depending on their configuration, and individual apps can enforce different requirements.</p></div>
+      <div class="section-heading" data-reveal><p class="eyebrow" data-si="Play Integrity">Play Integrity</p><h2 data-si="Phone එකේ Play Integrity verdict එක බලන්න">Check the verdict on your phone</h2><p class="section-lede" data-si="Google server එකෙන් Integrity තීරණය කරනවා. Configuration එක අනුව rooted phones වල verdict වෙනස් වෙන්න පුළුවන්. එක් එක් app එකේ අවශ්‍යතාත් වෙනස්.">Google evaluates integrity on its servers. Rooted phones can return different verdicts depending on their configuration, and individual apps can enforce different requirements.</p></div>
       <div class="verdict-row">
         <article><h3 data-si="Basic">Basic</h3><p data-si="අඩුම optional device integrity label එක. සමහර unlocked devices මේකට සුදුසු වෙනවා.">The lowest optional device integrity label. An unlocked device can sometimes qualify.</p></article>
         <article><h3 data-si="Device">Device</h3><p data-si="Android 13 ඉඳන් Google කියන්නේ locked Bootloader එකක් සහ certified OS එකක් සඳහා hardware-backed proof අවශ්‍ය බවයි.">On Android 13 and later, Google documents hardware-backed proof of a locked bootloader and certified OS.</p></article>
         <article><h3 data-si="Strong">Strong</h3><p data-si="Android 13 ඉඳන් Strong සඳහා මෑත security updates ද අවශ්‍යයි.">On Android 13 and later, Strong also requires recent security updates.</p></article>
       </div>
-      <div class="integrity-layout">
+      <div class="integrity-layout" data-reveal>
         <article class="check-card"><h3 data-si="නිල check එක කරන්න">Run the official check</h3>
           <ol class="plain-steps"><li data-si="Play Store → profile → Settings → About අරින්න.">Open Play Store → profile → Settings → About.</li>
 <li data-si="Play Store version හත් වතාවක් tap කරන්න.">Tap Play Store version seven times.</li>
@@ -336,7 +336,7 @@
       <div class="warning caution"><span aria-hidden="true">!</span><div><strong data-si="කරපු වෙනස්කම් ලියා තියාගන්න">Keep a record of each change</strong><p data-si="Android build, security patch, module versions සහ verdict එක ලියා තියාගන්න. Maintainer releases භාවිත කරන්න. නාඳුනන හෝ share කරපු attestation keys භාවිත කරන්න එපා. ඔයාට අවශ්‍ය app එක වෙනම පරීක්ෂා කරන්න.">Record the Android build, security patch, module versions and verdict. Use maintainer releases and avoid unknown or shared attestation keys. Check the specific app you rely on separately.</p></div></div>
     </div></section>
     <section class="guide shell" id="fiveg">
-      <div class="section-heading"><p class="eyebrow" data-si="5G නිල වශයෙන් සහාය නැති රටවල">5G outside supported markets</p><h2 data-si="5G සකස් කර active NR තහවුරු කරන්න">Configure 5G and verify active NR</h2><p class="section-lede" data-si="Pixel IMS 5G app එකට phone එකේ support කරන settings වෙනස් කරන්න පුළුවන්. සම්බන්ධතාවය සඳහා ගැළපෙන bands, carrier provisioning, coverage සහ network එකේ සහායත් අවශ්‍යයි.">Pixel IMS 5G can change supported settings on the device. A working connection also requires compatible bands, carrier provisioning, coverage and network acceptance.</p></div>
+      <div class="section-heading" data-reveal><p class="eyebrow" data-si="5G නිල වශයෙන් සහාය නැති රටවල">5G outside supported markets</p><h2 data-si="5G සකස් කර active NR තහවුරු කරන්න">Configure 5G and verify active NR</h2><p class="section-lede" data-si="Pixel IMS 5G app එකට phone එකේ support කරන settings වෙනස් කරන්න පුළුවන්. සම්බන්ධතාවය සඳහා ගැළපෙන bands, carrier provisioning, coverage සහ network එකේ සහායත් අවශ්‍යයි.">Pixel IMS 5G can change supported settings on the device. A working connection also requires compatible bands, carrier provisioning, coverage and network acceptance.</p></div>
       <div class="fiveg-flow">
         <article><h3 data-si="Public APK එක install කරන්න">Install the public APK</h3><p data-si="අලුත්ම නිල release එක ගන්න. වෙන key එකකින් sign කරපු test build එකක් public release එකෙන් කෙළින්ම update කරන්න බැහැ.">Get the latest official release. A test build signed with a different key cannot be updated in place by the public release.</p><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release එක">Latest release</a></article>
         <article><h3 data-si="Shizuku හෝ Root තෝරන්න">Choose Shizuku or root</h3><p data-si="Android-side settings සඳහා Shizuku පටන් අරන් app එකට access දෙන්න. Vendor patches සඳහා root manager එකෙන් Pixel IMS 5G app එකට Superuser access දෙන්න.">Start Shizuku and grant the app access for supported Android-side controls. For vendor patches, grant Pixel IMS 5G Superuser access in your root manager.</p></article>
@@ -347,8 +347,8 @@
       <div class="warning caution"><span aria-hidden="true">!</span><div><strong data-si="Service එක නැති වුණොත්">If service disappears</strong><p data-si="Automatic bands ආපසු දාන්න. App එකේ Undo භාවිත කරන්න. අවශ්‍ය නම් staged patch එක ඉවත් කර reboot කරන්න. OTA එකකට පස්සේ settings සහ patch එක ආයෙත් පරීක්ෂා කරන්න.">Restore Automatic bands, use Undo in the app, remove a staged patch if needed, and reboot. After an OTA, revalidate the configuration and any patch.</p></div></div>
     </section>
     <section class="troubleshooting" id="troubleshooting"><div class="shell">
-      <div class="section-heading"><p class="eyebrow" data-si="ගැටලු විසඳීම">Troubleshooting</p><h2 data-si="පොදු ගැටලු">Common problems</h2></div>
-      <div class="faq-list">
+      <div class="section-heading" data-reveal><p class="eyebrow" data-si="ගැටලු විසඳීම">Troubleshooting</p><h2 data-si="පොදු ගැටලු">Common problems</h2></div>
+      <div class="faq-list" data-reveal>
           <details id="zygisk-required"><summary data-si="ReZygisk install කළාට පස්සෙත් “Zygisk Required” පෙන්වනවා">“Zygisk Required” still appears after installing ReZygisk</summary><div>
             <p data-si="KernelSU Next Manager එකේ Modules යටතේ ReZygisk enable වෙලාද බලලා phone එක reboot කරන්න. අලුත් Android build එකක තවමත් “Zygisk Required” පෙන්වනවා නම් ReZygisk disable කර reboot කරන්න. ඊට පස්සේ නිල Zygisk Next v1.5.3 release එක try කරන්න. එක වෙලාවකට Zygisk provider එකක් විතරක් enable කරලා, ආයෙත් reboot කර warning එක නැති වෙලාද බලන්න.">In KernelSU Next Manager → Modules, check that ReZygisk is enabled and reboot. If the warning persists on a newer Android build, disable ReZygisk, reboot, and try the official Zygisk Next v1.5.3 release. Keep one provider enabled at a time. Reboot again and check whether the warning clears.</p>
             <p data-si="Pixel 7 Pro එකේ Android 18 Beta 1 (DP21.261120.006) සඳහා Zygisk Next v1.5.3 නිර්දේශ කරනවා. මේ build එකේ වැඩ කළ බව Pixel 7 Pro හිමිකරුවෙක් තහවුරු කළා. වෙනත් builds වල ReZygisk වැඩ කරනවා නම් ඒකත් භාවිත කරන්න පුළුවන්.">Use Zygisk Next v1.5.3 on Pixel 7 Pro running Android 18 Beta 1 (DP21.261120.006). A Pixel 7 Pro owner confirmed it works on this build. ReZygisk remains an option on builds where it works.</p>
@@ -364,7 +364,7 @@
       </div>
     </div></section>
     <section class="sources shell" id="sources">
-      <div class="section-heading"><p class="eyebrow" data-si="මූලාශ්‍ර">References</p><h2 data-si="නිල මූලාශ්‍ර">Official sources</h2></div>
+      <div class="section-heading" data-reveal><p class="eyebrow" data-si="මූලාශ්‍ර">References</p><h2 data-si="නිල මූලාශ්‍ර">Official sources</h2></div>
       <div class="source-grid"><a href="https://github.com/barrylk/Pixel-IMS-5G" data-si="Pixel IMS 5G">Pixel IMS 5G</a>
 <a href="https://developers.google.cn/android/images?hl=en" data-si="Google Factory Image ලැයිස්තුව">Google factory image catalog</a>
 <a href="https://developer.android.com/tools/releases/platform-tools" data-si="Android Platform-Tools">Android Platform-Tools</a>
@@ -375,7 +375,7 @@
   </main>
   <footer class="footer" id="creator">
     <div class="shell">
-      <div class="footer-main">
+      <div class="footer-main" data-reveal>
         <div class="footer-author">
           <img class="footer-monogram" src="assets/nadeeja-nirmala-transparent.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
           <span><span class="footer-label" data-si="නිර්මාණය කළේ">Built by</span> <strong>Nadeeja Nirmala</strong></span>

@@ -469,3 +469,37 @@ async function loadAppRelease() {
   }
 }
 loadAppRelease();
+
+function setupScrollReveals() {
+  if (!('IntersectionObserver' in window) || !('animate' in Element.prototype)) return;
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(pointer: coarse)');
+  const activeReveals = new Set();
+  const revealMargin = 16;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.matches(':focus-within')) continue;
+
+      const distance = touch.matches ? 7 : 12;
+      const animation = target.animate([
+        {opacity: .8, transform: `translateY(${distance}px)`},
+        {opacity: 1, transform: 'translateY(0)'},
+      ], {duration: touch.matches ? 300 : 420, easing: 'cubic-bezier(.22, .61, .36, 1)'});
+      activeReveals.add(animation);
+      animation.onfinish = animation.oncancel = () => activeReveals.delete(animation);
+    }
+  }, {rootMargin: `0px 0px ${revealMargin}px 0px`});
+
+  const initialBoundary = document.documentElement.clientHeight + revealMargin;
+  for (const target of document.querySelectorAll('[data-reveal]')) {
+    if (target.getBoundingClientRect().top > initialBoundary) observer.observe(target);
+  }
+
+  reducedMotion.addEventListener('change', ({matches}) => {
+    if (matches) activeReveals.forEach(animation => animation.cancel());
+  });
+}
+setupScrollReveals();

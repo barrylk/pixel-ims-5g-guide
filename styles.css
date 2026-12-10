@@ -18,6 +18,9 @@
   --glass-fill: rgba(250, 252, 255, .62);
   --glass-edge: rgba(255, 255, 255, .84);
   --glass-inset: inset 0 1px 0 rgba(255, 255, 255, .86);
+  --glass-hover-edge: #bccff0;
+  --glass-hover-shadow: 0 14px 38px rgba(35, 61, 108, .14), 0 4px 12px rgba(35, 61, 108, .05);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
   --wash-blue: rgba(140, 184, 249, .47);
   --wash-lilac: rgba(184, 176, 248, .51);
   --wash-mint: rgba(134, 221, 231, .31);
@@ -54,6 +57,8 @@
   --glass-fill: rgba(26, 32, 50, .70);
   --glass-edge: rgba(223, 233, 255, .20);
   --glass-inset: inset 0 1px 0 rgba(239, 244, 255, .12);
+  --glass-hover-edge: #60759e;
+  --glass-hover-shadow: 0 14px 34px rgba(0, 0, 0, .32), 0 0 20px rgba(109, 151, 245, .09);
   --wash-blue: rgba(54, 105, 206, .38);
   --wash-lilac: rgba(92, 68, 179, .33);
   --wash-mint: rgba(25, 124, 142, .28);
@@ -90,6 +95,7 @@ button, input, select { font: inherit; }
 button, select, summary { cursor: pointer; }
 button:disabled, select:disabled { cursor: default; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+[data-reveal]:focus-within { opacity: 1 !important; transform: none !important; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 h1, h2, h3 { margin: 0; line-height: 1.16; text-wrap: balance; }
@@ -292,14 +298,34 @@ section[id], details[id] { scroll-margin-top: 110px; }
   border-radius: 22px;
   color: var(--ink);
   text-decoration: none;
-  transition: translate .18s ease, box-shadow .18s ease;
 }
 .route-card-icons { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; color: var(--accent-dark); }
 .route-card-icons > .ui-icon { width: 17px; height: 17px; }
 .route-card.violet .feature-icon { background: var(--violet-fill); color: var(--violet-ink); }
 .route-card.green .feature-icon { background: var(--mint); color: var(--mint-ink); }
 .route-card p { margin-top: .45rem; font-size: .94rem; color: var(--muted); }
-@media (hover: hover) { .route-card:hover { translate: 0 -3px; box-shadow: var(--glass-inset), var(--shadow); } }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.firmware-panel, .route-card, .app-grid, .promo) {
+    transition: border-color .22s var(--ease-out), box-shadow .28s var(--ease-out), translate .28s var(--ease-out);
+  }
+  :is(.route-card, .app-grid, .promo):hover {
+    border-color: var(--glass-hover-edge);
+    box-shadow: var(--glass-inset), var(--glass-hover-shadow);
+  }
+  .firmware-panel:hover {
+    border-color: var(--glass-hover-edge);
+    box-shadow: var(--glass-inset), var(--shadow), 0 0 22px var(--wash-blue);
+  }
+  .route-card-icons > .ui-icon { transition: translate .25s var(--ease-out); }
+  @media (prefers-reduced-motion: no-preference) {
+    .route-card:hover { translate: 0 -4px; }
+    .route-card:hover .route-card-icons > .ui-icon { translate: 2px -2px; }
+  }
+}
+@media (hover: none) {
+  .route-card:active { border-color: var(--glass-hover-edge); }
+}
 
 .guide, .sources, .app-section, .integrity-section, .troubleshooting { padding-block: clamp(42px, 7vw, 82px); }
 .section-heading { margin-bottom: 1.25rem; }
@@ -458,7 +484,6 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .route-card:hover { translate: none; }
 }
 @media (forced-colors: active) {
   .hero-art { display: none; }
