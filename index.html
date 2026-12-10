@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A guide to Pixel IMS 5G, rooting Tensor Pixels, Play Integrity, and troubleshooting 5G.">
-  <meta name="theme-color" id="site-theme-color" content="#f5f6f8">
+  <meta name="theme-color" id="site-theme-color" content="#f5f6fa">
   <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
@@ -17,8 +17,8 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210-creator">
-  <script defer src="script.js?v=20261210-creator"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-glass">
+  <script defer src="script.js?v=20261210-glass"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -35,14 +35,15 @@
         <a href="#factory-image" data-si="Firmware">Firmware</a>
         <a href="#root" data-si="Root කිරීම">Rooting</a>
         <a href="#integrity" data-si="Play Integrity">Play Integrity</a>
-        <a href="#fiveg" data-si="5G මාර්ගෝපදේශය">5G guide</a>
+        <a href="#fiveg" aria-label="5G guide" data-si="5G" data-si-aria-label="5G මාර්ගෝපදේශය">5G guide</a>
+        <a href="#app" aria-label="App showcase" data-si-aria-label="App විස්තර සහ APK download">App</a>
       </div>
       <div class="nav-controls">
         <label class="language-picker"><span class="sr-only">English / සිංහල</span>
           <select id="site-language"><option value="en" lang="en">English</option><option value="si" lang="si">සිංහල</option></select>
         </label>
         <button id="site-theme" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-          <span class="theme-symbol" aria-hidden="true"></span>
+          <span class="ui-icon theme-symbol" aria-hidden="true"></span>
         </button>
         <a href="https://github.com/barrylk/Pixel-IMS-5G" class="nav-repo button button-small button-ghost" data-si="Project GitHub">Project GitHub</a>
       </div>
@@ -50,17 +51,23 @@
   </header>
   <main id="main">
     <section class="hero shell" id="top" aria-labelledby="page-title">
+      <div class="hero-art" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1 id="page-title" data-si="ඔයාගේ Pixel එකට ගැළපෙන firmware එක හොයාගන්න.">Find the right firmware for your Pixel.</h1>
         <p class="hero-lede" data-si="Phone එකේ දැනට තියෙන build එකට හරියටම ගැළපෙන Google Factory Image එක ගන්න. ඊට පස්සේ Root කිරීම, Play Integrity පරීක්ෂාව හෝ 5G සකස් කිරීම සඳහා අදාළ guide එක තෝරන්න.">Find the Google factory image that matches your installed build. Then follow the steps for rooting, checking Play Integrity, or setting up 5G.</p>
         <div class="hero-actions">
-          <a href="#root" class="button button-primary" data-si="Root කරන පියවර බලන්න">See rooting steps</a>
-          <a href="#fiveg" class="button button-quiet" data-si="5G සකස් කරන්න">Set up 5G</a>
+          <a href="#root" class="button button-primary"><span class="ui-icon icon-terminal" aria-hidden="true"></span><span data-si="Root කරන පියවර බලන්න">See rooting steps</span></a>
+          <a href="#fiveg" class="button button-quiet"><span class="ui-icon icon-radio" aria-hidden="true"></span><span data-si="5G සකස් කරන්න">Set up 5G</span></a>
         </div>
       </div>
       <section class="firmware-panel" id="factory-image" aria-labelledby="finder-title">
-        <h2 id="finder-title" data-si="Factory Image එක හොයන්න">Find a factory image</h2>
-        <p class="finder-intro" data-si="Public සහ Beta builds සඳහා Google ZIP සහ SHA-256.">Google ZIPs and SHA-256 checksums for public and beta builds.</p>
+        <div class="finder-heading">
+          <span class="feature-icon"><span class="ui-icon icon-firmware" aria-hidden="true"></span></span>
+          <div>
+            <h2 id="finder-title" data-si="Factory Image එක හොයන්න">Find a factory image</h2>
+            <p class="finder-intro" data-si="Public සහ Beta builds සඳහා Google ZIP සහ SHA-256.">Google ZIPs and SHA-256 checksums for stable and beta builds.</p>
+          </div>
+        </div>
         <div class="lookup-fields">
             <label for="pixel-model" data-si="Pixel model එක">Pixel model</label>
             <select id="pixel-model">
@@ -138,9 +145,21 @@
     </section>
     <section class="route shell" id="start">
       <div class="route-grid">
-        <a class="route-card blue" href="#root"><h3 data-si="Tensor Pixel එක Root කරන්න">Root a Tensor Pixel</h3><p data-si="දැනට තියෙන firmware එකට ගැළපෙන image එක patch කරන්න. Recovery සඳහා stock copy එක තියාගන්න.">Match the installed firmware, patch the right image, and keep a stock copy for recovery.</p></a>
-        <a class="route-card violet" href="#integrity"><h3 data-si="Play Integrity පරීක්ෂා කරන්න">Check Play Integrity</h3><p data-si="Phone එකේ verdict එක බලලා module compatibility පරීක්ෂා කරන්න.">Read the verdict on your phone and check module compatibility.</p></a>
-        <a class="route-card green" href="#fiveg"><h3 data-si="5G නැත්තේ ඇයි කියලා බලන්න">Diagnose missing 5G</h3><p data-si="IMS settings සකස් කරලා NR සම්බන්ධතාවය ක්‍රියාත්මකද බලන්න.">Configure IMS and check for an active NR connection.</p></a>
+        <a class="route-card blue" href="#root">
+          <span class="route-card-icons" aria-hidden="true"><span class="feature-icon"><span class="ui-icon icon-terminal"></span></span><span class="ui-icon icon-arrow"></span></span>
+          <h3 data-si="Tensor Pixel එක Root කරන්න">Root a Tensor Pixel</h3>
+          <p data-si="දැනට තියෙන firmware එකට ගැළපෙන image එක patch කරන්න. Recovery සඳහා stock copy එක තියාගන්න.">Match the installed firmware, patch the right image, and keep a stock copy for recovery.</p>
+        </a>
+        <a class="route-card violet" href="#integrity">
+          <span class="route-card-icons" aria-hidden="true"><span class="feature-icon"><span class="ui-icon icon-integrity"></span></span><span class="ui-icon icon-arrow"></span></span>
+          <h3 data-si="Play Integrity පරීක්ෂා කරන්න">Check Play Integrity</h3>
+          <p data-si="Phone එකේ verdict එක බලලා module compatibility පරීක්ෂා කරන්න.">Read the verdict on your phone and check module compatibility.</p>
+        </a>
+        <a class="route-card green" href="#fiveg">
+          <span class="route-card-icons" aria-hidden="true"><span class="feature-icon"><span class="ui-icon icon-radio"></span></span><span class="ui-icon icon-arrow"></span></span>
+          <h3 data-si="5G නැත්තේ ඇයි කියලා බලන්න">Diagnose missing 5G</h3>
+          <p data-si="IMS settings සකස් කරලා NR සම්බන්ධතාවය ක්‍රියාත්මකද බලන්න.">Configure IMS and check for an active NR connection.</p>
+        </a>
       </div>
     </section>
     <section class="app-section" id="app" aria-labelledby="app-title">
@@ -154,7 +173,7 @@
                 <p id="app-version" class="app-version" hidden><span data-si="අලුත්ම version එක">Latest version</span> <strong id="app-version-value"></strong></p>
               </div>
             </div>
-            <a id="app-apk-download" href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="button button-primary" data-si="APK එක ගන්න">Download APK</a>
+            <a id="app-apk-download" href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="button button-primary"><span class="ui-icon icon-download" aria-hidden="true"></span><span data-si="APK එක ගන්න">Download APK</span></a>
           </div>
           <p class="section-lede" data-si="Android-side settings සඳහා Shizuku භාවිත කරන්න. Vendor modem database patches සහ වැඩිපුර diagnostics සඳහා Root අවශ්‍යයි.">Use Shizuku for supported Android-side settings. Root also enables vendor modem database patches and additional diagnostics.</p>
         </div>
@@ -168,7 +187,7 @@
         <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>
       </figure></div>
       <details class="promo shell">
-        <summary data-si="Pixel IMS 5G වීඩියෝව බලන්න">Watch the Pixel IMS 5G demo</summary>
+        <summary><span class="ui-icon icon-app" aria-hidden="true"></span><span data-si="Pixel IMS 5G වීඩියෝව බලන්න">Watch the Pixel IMS 5G demo</span></summary>
         <video controls playsinline preload="none" poster="assets/ui-4.jpg" aria-label="Pixel IMS 5G v2.3 promotional video" data-si-aria-label="Pixel IMS 5G v2.3 හඳුන්වාදීමේ වීඩියෝව"><source src="assets/pixel-ims-v2.3-promo.mp4" type="video/mp4"></video>
       </details>
     </section>

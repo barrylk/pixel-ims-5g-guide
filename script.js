@@ -24,7 +24,7 @@ function updateTheme() {
   themeToggle.title = dark
     ? translate('Switch to light mode', 'Light mode එකට මාරු වෙන්න')
     : translate('Switch to dark mode', 'Dark mode එකට මාරු වෙන්න');
-  byId('site-theme-color').content = dark ? '#111217' : '#f5f6f8';
+  byId('site-theme-color').content = dark ? '#10131d' : '#f5f6fa';
 }
 
 themeToggle.addEventListener('click', () => {
