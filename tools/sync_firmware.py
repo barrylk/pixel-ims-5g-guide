@@ -138,6 +138,9 @@ def parse(html):
                 continue
             code, build, digest = match.groups()
             code, build = code.lower(), build.upper()
+            # The catalog is read from Google's China mirror; both hosts serve the same file, and
+            # dl.google.com is the address most networks and download managers expect.
+            url = parsed._replace(netloc="dl.google.com").geturl()
             if code not in PIXELS or not checksum.startswith(digest.lower()):
                 continue
             if not re.search(r"(?<![\w.])" + re.escape(build) + r"(?![\w.])", variant, re.I):

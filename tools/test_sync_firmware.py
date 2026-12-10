@@ -55,11 +55,11 @@ class FirmwareParserTests(unittest.TestCase):
         self.assertEqual(parse(listing(checksum="a" * 64)), [])
         self.assertEqual(parse(listing(label="SQ3A.220705.003.A1")), [])
 
-    def test_keeps_google_china_host_and_build_suffix(self):
+    def test_maps_google_china_host_to_dl_google_and_keeps_build_suffix(self):
         url = GOOD.replace("dl.google.com", "googledownloads.cn").replace(".003-", ".003.a1-")
         [item] = parse(listing(url=url, label="SQ3A.220705.003.A1, Japan"))
         self.assertEqual(item["build"], "SQ3A.220705.003.A1")
-        self.assertEqual(item["url"], url)
+        self.assertEqual(item["url"], url.replace("googledownloads.cn", "dl.google.com"))
 
     def test_no_table_returns_no_entries(self):
         self.assertEqual(parse("<html><body>Terms and conditions</body></html>"), [])
