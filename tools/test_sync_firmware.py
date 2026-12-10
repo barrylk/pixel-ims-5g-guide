@@ -1,6 +1,6 @@
 import unittest
 
-from tools.sync_firmware import BETA_SOURCE, parse, parse_beta
+from tools.sync_firmware import BETA_SOURCE, RELEASES, merge_beta, parse, parse_beta, release_pages, valid_previous_beta
 
 HASH = "deadbeef" + "a" * 56
 GOOD = "https://dl.google.com/dl/android/aosp/oriole-sq3a.220705.003-factory-deadbeef.zip"
@@ -71,6 +71,33 @@ class FirmwareParserTests(unittest.TestCase):
             beta_listing(url=BETA_URL.replace("cheetah_beta", "panther_beta")),
         ):
             self.assertEqual(parse_beta(html, BETA_SOURCE, "Android 18 Beta"), [])
+
+    def test_discovery_accepts_later_releases_and_quarterly_pages(self):
+        html = """
+            <a href="/about/versions/19/get?hl=en">Android 19</a>
+            <a href="/about/versions/18/qpr2/download#table">QPR2 downloads</a>
+            <a href="/about/versions/18/qpr2/download-ota">OTA</a>
+            <a href="https://example.com/about/versions/19/download">Unofficial</a>
+        """
+        self.assertEqual(release_pages(html, RELEASES), {
+            f"{RELEASES}/19/get", f"{RELEASES}/18/qpr2/download",
+        })
+
+    def test_new_google_listed_pixel_can_download_firmware(self):
+        html = beta_listing().replace("cheetah", "futurepixel").replace("Pixel 7 Pro", "Pixel 12 Pro")
+        [entry] = parse_beta(html, BETA_SOURCE, "Android 18 Beta")
+        self.assertEqual(entry["device_name"], "Pixel 12 Pro")
+        self.assertTrue(valid_previous_beta(entry))
+        self.assertEqual(parse_beta(html.replace("Pixel 12 Pro", "Unknown device"), BETA_SOURCE, "Android 18 Beta"), [])
+
+    def test_rollover_keeps_reachable_old_build_and_drops_removed_zip(self):
+        [old] = parse_beta(beta_listing(), BETA_SOURCE, "Android 18 Beta")
+        [new] = parse_beta(beta_listing().replace("261120.006", "261204.001"), BETA_SOURCE, "Android 18 Beta")
+        current, previous = {new["url"]: new}, {old["url"]: old}
+        self.assertEqual(merge_beta(current, previous, lambda batch: [True for _ in batch]), [new, old])
+        self.assertEqual(merge_beta(current, previous, lambda batch: [True, False]), [new])
+        with self.assertRaises(RuntimeError):
+            merge_beta(current, previous, lambda batch: [False, True])
 
 
 if __name__ == "__main__":

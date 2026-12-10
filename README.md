@@ -22,8 +22,10 @@ python -m unittest discover -s tools -p 'test_sync_firmware.py'
 
 The [Google Developers regional factory-image listing](https://developers.google.cn/android/images?hl=en) exposes the download table and published SHA-256 values without an interactive prompt. The catalog preserves Google’s variant label and original URL. It validates the build against the row and factory filename, and checks the checksum prefix from the filename. It indexes published checksums without downloading the ZIPs. Compare a downloaded ZIP’s SHA-256 before using it.
 
-The catalog reads Google’s [Android 18 beta factory-image listing](https://developer.android.com/about/versions/18/download) and the Android 17 beta, QPR1, and QPR3 listings while Google provides them. The selector shows the exact ZIP and checksum. For beta images, readers can review Google’s terms and acknowledge them in the guide before opening the direct Google-hosted ZIP link.
+The catalog discovers beta and quarterly factory-image pages from Google’s [Android Releases index](https://developer.android.com/about/versions), with known Android 17 and 18 pages as fallbacks. Every newly indexed beta ZIP must match its Google listing, device codename, complete build and published SHA-256, and respond at Google’s ZIP endpoint. When Google replaces a listing, older verified beta entries stay available while the official ZIP responds. A newly listed Pixel can appear in the finder before the rooting guide has model-specific instructions for it.
 
-GitHub Pages uses GitHub Actions as its source. The workflow tests the parser, generates the catalog, and deploys the site and catalog as one artifact on pushes to main, once a day, or on demand. A failed extraction leaves the previous deployment in place.
+The finder selects a single exact match automatically and shows a variant selector when there are several matches. For beta images, readers can review Google’s terms in the guide before opening the direct Google-hosted ZIP link.
+
+The GitHub Pages workflow refreshes the catalog every six hours, on pushes to main and on demand. It builds the site and catalog together. A failed extraction leaves the previous deployment in place.
 
 The KernelSU Next LKM guidance references the KMI assets from v3.4.2 and needs confirmation from Manager on the device. GKI and custom kernel compatibility depends on the exact release and device. No physical-device flashing or carrier result is implied by the website checks.

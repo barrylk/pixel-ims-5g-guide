@@ -1,6 +1,7 @@
 const byId = (id) => document.getElementById(id);
 const languagePicker = byId('site-language');
 const model = byId('pixel-model');
+const rootingModels = new Set([...model.options].map(option => option.value).filter(Boolean));
 const build = byId('pixel-build');
 const variant = byId('pixel-firmware-variant');
 const kernel = byId('ksu-kernel-version');
@@ -82,8 +83,11 @@ function renderMagisk() {
   const result = byId('pixel-result');
   const partition = magiskPartition(model.value);
   const patched = 'magisk-patched-' + partition + '.img';
-  const ready = model.value && validBuild();
-  result.textContent = ready
+  const ready = rootingModels.has(model.value) && validBuild();
+  result.textContent = model.value && !rootingModels.has(model.value)
+    ? translate('Factory images are available for this model. Use the Magisk guide to confirm its image and partition.',
+      'මේ model එකට Factory Images තියෙනවා. හරි image එක සහ partition එක තහවුරු කරන්න Magisk guide එක බලන්න.')
+    : ready
     ? selectedModel() + ' · ' + translate('Patch', 'Patch කරන්න') + ' ' + partition + '.img · ' + translate('Save as', 'මේ නමින් save කරන්න') + ' ' + patched
     : translate('Select the Pixel model and enter its complete installed build above to reveal its Magisk commands.',
       'Magisk commands බලන්න Pixel model එක තෝරලා දැනට තියෙන සම්පූර්ණ build එක ඉහළින් දාන්න.');
@@ -93,10 +97,12 @@ function renderMagisk() {
 
 const officialDownload = /^https:\/\/(?:dl\.google\.com|googledownloads\.cn)\/dl\/android\/aosp\/([a-z0-9]+)-([a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)-factory-([a-f0-9]{8,64})\.zip$/i;
 const officialBetaDownload = /^https:\/\/dl\.google\.com\/developers\/android\/[a-z0-9-]+\/images\/factory\/([a-z0-9]+)_beta-([a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)-factory-([a-f0-9]{8,64})\.zip$/i;
-const betaDownloadPage = /^https:\/\/developer\.android\.com\/about\/versions\/(?:18|17(?:\/qpr[13])?)\/download#([a-z0-9]+)$/;
+const betaDownloadPage = /^https:\/\/developer\.android\.com\/about\/versions\/\d+(?:\/qpr\d+)?\/download#([a-z0-9]+)$/;
+const pixelDeviceName = /^Pixel (?:[6-9]|[1-9]\d+)(?:a| Pro(?: XL| Fold)?)?$/;
 const betaTerms = byId('beta-terms-accept');
 let catalog = [];
 let catalogState = 'loading';
+let checkedAt = null;
 let selectedFirmwareUrl = '';
 
 function validEntry(entry) {
@@ -120,8 +126,10 @@ function renderFirmware() {
   const terms = byId('factory-terms-link');
   const betaNotice = byId('beta-download-terms');
   const betaSource = byId('beta-source-link');
+  const stamp = byId('catalog-checked');
   const priorUrl = variant.value;
   const matches = validBuild() ? exactBuilds() : [];
+  byId('firmware-options').hidden = matches.length < 2;
   download.hidden = true;
   link.hidden = true;
   link.removeAttribute('href');
@@ -129,29 +137,43 @@ function renderFirmware() {
   variant.replaceChildren(new Option(translate('Choose the exact variant', 'හරියටම ගැළපෙන variant එක තෝරන්න'), ''));
   for (const entry of matches) variant.add(new Option(entry.variant + ' · ' + entry.url.split('/').at(-1), entry.url));
   variant.disabled = matches.length === 0;
-  const selected = matches.find(entry => entry.url === priorUrl);
+  const selected = matches.length === 1 ? matches[0] : matches.find(entry => entry.url === priorUrl);
   if (selected) variant.value = selected.url;
   const selectedUrl = selected?.url || '';
   if (selectedFirmwareUrl !== selectedUrl) betaTerms.checked = false;
   selectedFirmwareUrl = selectedUrl;
 
-  if (!model.value || !validBuild()) {
-    status.textContent = translate('Select the model and enter the full build, including any suffix.',
-      'Model එක තෝරා suffix එකත් එක්ක සම්පූර්ණ build එක දාන්න.');
+  stamp.hidden = !checkedAt;
+  if (checkedAt) {
+    const displayDate = new Intl.DateTimeFormat(translate('en', 'si'), {
+      dateStyle: 'medium', timeStyle: 'short'
+    }).format(checkedAt);
+    stamp.textContent = translate('Google listings last checked ', 'Google ලැයිස්තු අවසන් වරට පරීක්ෂා කළේ ') + displayDate;
+  }
+  status.dataset.state = 'hint';
+  if (!model.value) {
+    status.textContent = translate('Choose your Pixel model to start.', 'මුලින් Pixel model එක තෝරන්න.');
+  } else if (!build.value.trim()) {
+    status.textContent = translate('Enter the build number shown in Settings.', 'Settings වල පෙන්වන Build number එක ඇතුළත් කරන්න.');
+  } else if (!validBuild()) {
+    status.textContent = translate('Check the format. A full build looks like DP21.261120.006.', 'Format එක බලන්න. සම්පූර්ණ Build number එකකට උදාහරණයක් DP21.261120.006.');
   } else if (catalogState === 'loading') {
     status.textContent = translate('Loading Google’s factory-image catalog…', 'Google Factory Image catalog එක load වෙනවා…');
   } else if (catalogState === 'unavailable') {
     status.textContent = translate('The catalog could not load. Reload the page or check Google’s official listing.',
       'Catalog එක load වුණේ නැහැ. Page එක reload කරන්න හෝ Google නිල ලැයිස්තුව බලන්න.');
   } else if (!matches.length) {
-    status.textContent = translate('Google’s catalog has no exact match. Check the model, build suffix, and release channel.',
-      'Google catalog එකේ හරියටම ගැළපෙන image එකක් නැහැ. Model එක, build suffix එක සහ release channel එක පරීක්ෂා කරන්න.');
+    status.dataset.state = 'notice';
+    status.textContent = translate('No exact match. Compare your model and the full build in Settings, including the suffix.',
+      'හරියටම ගැළපෙන image එකක් හමු වුණේ නැහැ. Settings වල model එකත් suffix එක ඇතුළුව සම්පූර්ණ Build number එකත් සසඳන්න.');
   } else if (!selected) {
     status.textContent = translate('Select the Google variant that matches your installed release and carrier or region.',
       'දැනට install කර ඇති release එකට සහ carrier හෝ region එකට ගැළපෙන Google variant එක තෝරන්න.');
   } else {
-    status.textContent = selectedModel() + ' · ' + selected.variant;
-    byId('firmware-checksum').textContent = translate('Google’s published SHA-256: ', 'Google දක්වා ඇති SHA-256: ') + selected.sha256;
+    status.dataset.state = 'match';
+    status.textContent = translate('Match found', 'ගැළපෙන Image එක හමු වුණා') + ' · ' + selectedModel() + ' · ' + selected.variant;
+    byId('firmware-file').textContent = selected.url.split('/').at(-1);
+    byId('firmware-hash').textContent = selected.sha256;
     const beta = Boolean(selected.download_page);
     terms.hidden = beta;
     betaNotice.hidden = !beta;
@@ -185,6 +207,11 @@ function renderKernelSu() {
   setCommand('ksu-flash-command', '');
   setCommand('ksu-restore-command', '');
 
+  if (model.value && !rootingModels.has(model.value)) {
+    status.textContent = translate('This model is listed for firmware downloads. Confirm KernelSU Next support in Manager.',
+      'මේ model එකට firmware download කරන්න පුළුවන්. KernelSU Next සහාය Manager එකෙන් තහවුරු කරන්න.');
+    return;
+  }
   if (!model.value || !validBuild() || !kmi || !method.value) {
     status.textContent = translate('Select a model, enter your complete installed Android build and uname -r output, and choose the installation method.',
       'Model එක තෝරා සම්පූර්ණ Android build එක සහ uname -r output එක දාන්න. ඊට පස්සේ install කරන ක්‍රමය තෝරන්න.');
@@ -281,6 +308,14 @@ async function loadFirmware() {
       throw new Error('Invalid catalog entries');
     }
     catalog = payload.entries;
+    const date = new Date(payload.checked_at);
+    checkedAt = Number.isFinite(date.getTime()) ? date : null;
+    const added = new Set(rootingModels);
+    for (const entry of catalog) {
+      if (added.has(entry.codename) || !entry.download_page || !pixelDeviceName.test(entry.device_name)) continue;
+      model.add(new Option(entry.device_name + ' (' + entry.codename + ')', entry.codename));
+      added.add(entry.codename);
+    }
     catalogState = 'loaded';
   } catch {
     catalogState = 'unavailable';

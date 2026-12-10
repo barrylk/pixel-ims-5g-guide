@@ -4,21 +4,23 @@
 Index only factory images with a matching SHA-256. This script downloads no ZIPs.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import json
 import re
 import sys
 from pathlib import Path
 import urllib.parse
 import urllib.request
+from urllib.error import HTTPError
 from bs4 import BeautifulSoup
 
 SOURCE = "https://developers.google.cn/android/images?hl=en"
-BETA_SOURCE = "https://developer.android.com/about/versions/18/download"
-OLDER_BETA_SOURCES = {
-    "https://developer.android.com/about/versions/17/download": "Android 17 Beta",
-    "https://developer.android.com/about/versions/17/qpr1/download": "Android 17 QPR1 Beta",
-    "https://developer.android.com/about/versions/17/qpr3/download": "Android 17 QPR3 Beta",
-}
+RELEASES = "https://developer.android.com/about/versions"
+BETA_SOURCE = f"{RELEASES}/18/download"
+KNOWN_BETA_SOURCES = {BETA_SOURCE, *(f"{RELEASES}/17{track}/download" for track in ("", "/qpr1", "/qpr3"))}
+RELEASE_PATH = re.compile(r"/about/versions/(?P<version>\d+)(?:/qpr(?P<qpr>\d+))?(?P<page>/get|/download|/release-notes)?/?")
+PIXEL_NAME = re.compile(r"Pixel (?:[6-9]|[1-9]\d+)(?:a| Pro(?: XL| Fold)?)?")
 DOWNLOAD_HOSTS = {"dl.google.com", "googledownloads.cn"}
 PIXELS = {
     "oriole", "raven", "bluejay", "panther", "cheetah", "lynx",
@@ -83,7 +85,9 @@ def parse_beta(html, source, variant):
     records = {}
     for row in soup.select("tr[id]"):
         codename = row["id"]
-        if codename not in PIXELS:
+        name_cell = row.find("td")
+        name = name_cell.get_text(" ", strip=True) if name_cell else ""
+        if codename not in PIXELS and not PIXEL_NAME.fullmatch(name):
             continue
         button = row.select_one("button[data-modal-dialog-id]")
         if button is None:
@@ -113,6 +117,7 @@ def parse_beta(html, source, variant):
         entry = {
             "codename": codename, "build": build, "variant": variant,
             "url": url, "sha256": checksum, "download_page": f"{source}#{codename}",
+            "device_name": name,
         }
         key = (codename, build, filename)
         if key in records and records[key] != entry:
@@ -133,32 +138,130 @@ def fetch_listing(url):
         return response.read(20_000_000).decode("utf-8")
 
 
+def release_pages(html, base):
+    """Follow Android Developers links to recent Android release and factory pages."""
+    pages = set()
+    for anchor in BeautifulSoup(html, "html.parser").select("a[href]"):
+        url = urllib.parse.urlparse(urllib.parse.urljoin(base, anchor["href"]))
+        match = RELEASE_PATH.fullmatch(url.path)
+        if url.scheme == "https" and url.netloc == "developer.android.com" and match and int(match["version"]) >= 17:
+            pages.add(url._replace(path=url.path.rstrip("/"), params="", query="", fragment="").geturl())
+    return pages
+
+
+def read_optional(url):
+    try:
+        return fetch_listing(url)
+    except (OSError, ValueError) as error:
+        print(f"{url}: {error}", file=sys.stderr)
+        return ""
+
+
+def discover_sources(pool):
+    candidates = set(KNOWN_BETA_SOURCES)
+    pending, visited = {RELEASES}, set()
+    # The Android release index links to version pages, which link to Get Android and factory downloads.
+    for _ in range(4):
+        batch = sorted(pending - visited)
+        if not batch:
+            break
+        visited.update(batch)
+        pending = set()
+        for url, html in zip(batch, pool.map(read_optional, batch)):
+            for page in release_pages(html, url):
+                if page.endswith("/download"):
+                    candidates.add(page)
+                else:
+                    pending.add(page)
+    return sorted(candidates)
+
+
+def read_beta_source(source):
+    match = RELEASE_PATH.fullmatch(urllib.parse.urlparse(source).path)
+    variant = f"Android {match['version']}"
+    if match["qpr"]:
+        variant += f" QPR{match['qpr']}"
+    return parse_beta(read_optional(source), source, variant + " Beta")
+
+
+def valid_previous_beta(entry):
+    source = urllib.parse.urlparse(entry.get("download_page", ""))
+    url = urllib.parse.urlparse(entry.get("url", ""))
+    path = BETA_DOWNLOAD_PATH.fullmatch(url.path)
+    file = BETA_FACTORY_FILE.fullmatch(path[1]) if path else None
+    route = RELEASE_PATH.fullmatch(source.path)
+    digest = entry.get("sha256", "")
+    codename = entry.get("codename")
+    return bool(
+        file and url.scheme == "https" and url.netloc == "dl.google.com" and not (url.query or url.fragment)
+        and source.scheme == "https" and source.netloc == "developer.android.com"
+        and route and route["page"] == "/download" and source.fragment == codename
+        and file["code"].lower() == codename and file["build"].upper() == entry.get("build")
+        and re.fullmatch(r"[a-f0-9]{64}", digest) and digest.startswith(file["digest"].lower())
+        and (codename in PIXELS or PIXEL_NAME.fullmatch(entry.get("device_name", "")))
+    )
+
+
+def zip_available(entry):
+    """Check headers at Google's official endpoint without downloading the ZIP."""
+    try:
+        request = urllib.request.Request(entry["url"], method="HEAD")
+        with urllib.request.urlopen(request, timeout=12) as response:
+            return response.url == entry["url"] and response.headers.get_content_type() in {
+                "application/zip", "application/octet-stream", "application/x-zip-compressed",
+            }
+    except HTTPError as error:
+        if error.code in {404, 410}:
+            return False
+        raise
+
+
+def merge_beta(current, previous, available):
+    result = dict(current)
+    checks = [
+        (url, entry) for url, entry in current.items()
+        if previous.get(url, {}).get("sha256") != entry["sha256"]
+    ]
+    checks.extend((url, entry) for url, entry in previous.items() if url not in current)
+    for (url, entry), reachable in zip(checks, available(entry for _, entry in checks)):
+        if reachable:
+            result[url] = entry
+        elif url in current:
+            raise RuntimeError(f"Google listed a beta ZIP that did not resolve to a downloadable archive: {url}")
+    return list(result.values())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("data/firmware.json"))
+    parser.add_argument("--previous", type=Path, help="Previously published catalog, used to retain reachable beta builds")
     args = parser.parse_args()
     entries = parse(fetch_listing(SOURCE))
     missing = PIXELS - {entry["codename"] for entry in entries}
     if missing:
         raise RuntimeError(f"Google listing is incomplete. Missing: {', '.join(sorted(missing))}")
-    beta_entries = parse_beta(fetch_listing(BETA_SOURCE), BETA_SOURCE, "Android 18 Beta")
-    if not beta_entries:
-        raise RuntimeError("Google's Android 18 listing exposed no verified Pixel beta factory images")
-    sources = [BETA_SOURCE]
-    beta_urls = {entry["url"] for entry in beta_entries}
-    for source, variant in OLDER_BETA_SOURCES.items():
-        try:
-            older_entries = parse_beta(fetch_listing(source), source, variant)
-        except (OSError, ValueError) as error:
-            print(f"Could not read {source}: {error}", file=sys.stderr)
-            continue
-        if not older_entries:
-            print(f"No beta images listed at {source}", file=sys.stderr)
-            continue
-        sources.append(source)
-        beta_entries.extend(entry for entry in older_entries if entry["url"] not in beta_urls)
-        beta_urls.update(entry["url"] for entry in older_entries)
-    payload = {"source": SOURCE, "beta_sources": sources, "entries": entries + beta_entries}
+    previous = {}
+    if args.previous:
+        payload = json.loads(args.previous.read_text(encoding="utf-8"))
+        previous = {entry["url"]: entry for entry in payload["entries"] if valid_previous_beta(entry)}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        sources, current = [], {}
+        candidates = discover_sources(pool)
+        for source, group in zip(candidates, pool.map(read_beta_source, candidates)):
+            if not group:
+                continue
+            sources.append(source)
+            for entry in group:
+                prior = current.setdefault(entry["url"], entry)
+                if prior["sha256"] != entry["sha256"]:
+                    raise RuntimeError(f"Conflicting published checksums for {entry['url']}")
+        if not current:
+            raise RuntimeError("Google's release pages exposed no verified Pixel beta factory images")
+        beta_entries = merge_beta(current, previous, lambda batch: pool.map(zip_available, batch))
+    payload = {
+        "source": SOURCE, "beta_sources": sources, "checked_at": datetime.now(timezone.utc).isoformat(),
+        "entries": entries + beta_entries,
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Catalog entries: {len(entries)} public builds and {len(beta_entries)} beta images")
