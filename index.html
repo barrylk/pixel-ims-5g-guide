@@ -8,6 +8,7 @@
   <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/pixel-ims-5g-icon.png">
   <script>
     (() => {
       let theme;
@@ -16,7 +17,7 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210-appearance">
+  <link rel="stylesheet" href="styles.css?v=20261210-app-icon">
   <script defer src="script.js?v=20261210-appearance"></script>
 </head>
 <body>
@@ -24,21 +25,22 @@
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation" data-si-aria-label="ප්‍රධාන මෙනුව">
       <div class="nav-identity">
-        <a href="#top" class="brand-home" aria-label="Pixel IMS 5G home" data-si-aria-label="Pixel IMS 5G මුල් පිටුව">
-          <span class="author-mark" aria-hidden="true"></span>
+        <a href="#top" class="brand brand-home" aria-label="Pixel IMS 5G home" data-si-aria-label="Pixel IMS 5G මුල් පිටුව">
+          <img class="product-icon" src="assets/pixel-ims-5g-icon.png" width="38" height="38" alt="">
+          <span>Pixel IMS <strong>5G</strong></span>
         </a>
-        <div class="brand-lockup">
-          <a class="brand" href="#top">Pixel IMS <strong>5G</strong></a>
-          <details class="creator-menu" id="creator-menu">
-            <summary><span data-si="Nadeeja Nirmala විසින් නිර්මාණය කළා">Built by Nadeeja Nirmala</span></summary>
-            <div class="creator-links">
-              <a href="https://nirmala.is-a.dev/" data-si="වෙබ් අඩවිය">Website</a>
-              <a href="https://www.facebook.com/nirmalafromslk/">Facebook</a>
-              <a href="https://github.com/barrylk">GitHub</a>
-              <a href="https://linkedin.com/in/nadeejanirmala">LinkedIn</a>
-            </div>
-          </details>
-        </div>
+        <details class="creator-menu" id="creator-menu">
+          <summary>
+            <span class="author-mark" aria-hidden="true"></span>
+            <span data-si="Nadeeja Nirmala විසින් නිර්මාණය කළා">Built by Nadeeja Nirmala</span>
+          </summary>
+          <div class="creator-links">
+            <a href="https://nirmala.is-a.dev/" data-si="වෙබ් අඩවිය">Website</a>
+            <a href="https://www.facebook.com/nirmalafromslk/">Facebook</a>
+            <a href="https://github.com/barrylk">GitHub</a>
+            <a href="https://linkedin.com/in/nadeejanirmala">LinkedIn</a>
+          </div>
+        </details>
       </div>
       <div class="nav-links">
         <a href="#factory-image" data-si="Firmware">Firmware</a>

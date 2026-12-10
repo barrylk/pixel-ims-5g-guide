@@ -91,9 +91,9 @@ section[id], details[id] { scroll-margin-top: 98px; }
   border-bottom: 1px solid var(--line);
 }
 .nav { min-height: 72px; display: flex; align-items: center; gap: clamp(.7rem, 2.1vw, 1.6rem); }
-.nav-identity { display: inline-flex; align-items: center; min-width: 0; gap: .62rem; }
-.brand-home { display: inline-flex; border-radius: 11px; flex: none; }
-.brand-lockup { display: grid; align-items: start; gap: .15rem; }
+.nav-identity { display: grid; justify-items: start; min-width: 0; gap: .1rem; }
+.brand-home { display: inline-flex; align-items: center; gap: .55rem; border-radius: 11px; }
+.product-icon { width: 32px; height: 32px; flex: none; }
 .brand { color: var(--ink); font-size: 1.12rem; font-weight: 730; line-height: 1.12; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
 .brand strong { color: var(--accent-dark); }
 .author-mark {
@@ -113,7 +113,8 @@ section[id], details[id] { scroll-margin-top: 98px; }
   inset: 13% 0;
   background: url("assets/nadeeja-nirmala.png") no-repeat 50% 43% / 240% auto;
 }
-.creator-menu { position: relative; }
+.creator-menu { position: relative; min-width: 0; margin-inline-start: .1rem; }
+.creator-menu .author-mark { width: 18px; height: 18px; border-radius: 4px; }
 .creator-menu > summary {
   display: flex;
   align-items: center;
@@ -343,8 +344,8 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
   .step-number { font-size: .9rem; }
   .nav-links { gap: .1rem .7rem; }
   .nav-links a { font-size: .80rem; }
-  .nav-identity { gap: .42rem; }
-  .nav-identity .author-mark { width: 33px; height: 33px; border-radius: 9px; }
+  .product-icon { width: 29px; height: 29px; }
+  .creator-menu .author-mark { width: 16px; height: 16px; }
   .brand { font-size: 1.02rem; }
   .creator-menu > summary { font-size: .69rem; }
   .language-picker select { padding-inline: .3rem; }
