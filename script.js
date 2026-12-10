@@ -100,10 +100,15 @@ const officialBetaDownload = /^https:\/\/dl\.google\.com\/developers\/android\/[
 const betaDownloadPage = /^https:\/\/developer\.android\.com\/about\/versions\/\d+(?:\/qpr\d+)?\/download#([a-z0-9]+)$/;
 const pixelDeviceName = /^Pixel (?:[6-9]|[1-9]\d+)(?:a| Pro(?: XL| Fold)?)?$/;
 const betaTerms = byId('beta-terms-accept');
+const buildLists = {stable: byId('stable-builds'), beta: byId('beta-builds')};
+const findInstalledBuild = byId('find-installed-build');
 let catalog = [];
 let catalogState = 'loading';
 let checkedAt = null;
 let selectedFirmwareUrl = '';
+let browsedBuild = null;
+
+const channelOf = (entry) => entry.download_page ? 'beta' : 'stable';
 
 function validEntry(entry) {
   if (!entry || typeof entry.variant !== 'string' || !entry.variant.trim()) return false;
@@ -115,8 +120,40 @@ function validEntry(entry) {
     && entry.sha256.toLowerCase().startsWith(file[3].toLowerCase()));
 }
 
-function exactBuilds() {
-  return catalog.filter(entry => entry.codename === model.value && entry.build === build.value.trim().toUpperCase());
+function compareBuilds(a, b) {
+  const [, aDate, aRevision] = a.split('.');
+  const [, bDate, bRevision] = b.split('.');
+  return bDate.localeCompare(aDate)
+    || bRevision.localeCompare(aRevision)
+    || b.localeCompare(a, 'en', {numeric: true});
+}
+
+function renderBuildLists() {
+  byId('available-builds').hidden = !model.value;
+  const modelEntries = catalog.filter(entry => entry.codename === model.value);
+  for (const [channel, list] of Object.entries(buildLists)) {
+    const builds = new Map();
+    for (const entry of modelEntries) {
+      if (channelOf(entry) === channel && !builds.has(entry.build)) builds.set(entry.build, entry.variant);
+    }
+    let placeholder;
+    if (catalogState === 'loading') {
+      placeholder = translate('Loading…', 'Load වෙනවා…');
+    } else if (catalogState === 'unavailable') {
+      placeholder = translate('Catalog unavailable', 'Catalog එක load වුණේ නැහැ');
+    } else {
+      placeholder = builds.size
+        ? translate('Choose a build', 'Build එකක් තෝරන්න') + ' (' + builds.size + ')'
+        : translate('No builds listed', 'Builds ලැයිස්තුගත කරලා නැහැ');
+    }
+    list.replaceChildren(new Option(placeholder, ''));
+    for (const key of [...builds.keys()].sort(compareBuilds)) {
+      const label = channel === 'beta' ? key + ' · ' + builds.get(key) : key;
+      list.add(new Option(label, key));
+    }
+    list.disabled = builds.size === 0;
+    if (browsedBuild?.channel === channel) list.value = browsedBuild.build;
+  }
 }
 
 function renderFirmware() {
@@ -128,7 +165,12 @@ function renderFirmware() {
   const betaSource = byId('beta-source-link');
   const stamp = byId('catalog-checked');
   const priorUrl = variant.value;
-  const matches = validBuild() ? exactBuilds() : [];
+  const lookupBuild = browsedBuild?.build || build.value.trim().toUpperCase();
+  const matches = browsedBuild || validBuild()
+    ? catalog.filter(entry => entry.codename === model.value && entry.build === lookupBuild
+      && (!browsedBuild || channelOf(entry) === browsedBuild.channel))
+    : [];
+  findInstalledBuild.hidden = !browsedBuild || !build.value.trim();
   byId('firmware-options').hidden = matches.length < 2;
   download.hidden = true;
   link.hidden = true;
@@ -153,9 +195,10 @@ function renderFirmware() {
   status.dataset.state = 'hint';
   if (!model.value) {
     status.textContent = translate('Choose your Pixel model to start.', 'මුලින් Pixel model එක තෝරන්න.');
-  } else if (!build.value.trim()) {
-    status.textContent = translate('Enter the build number shown in Settings.', 'Settings වල පෙන්වන Build number එක ඇතුළත් කරන්න.');
-  } else if (!validBuild()) {
+  } else if (!lookupBuild) {
+    status.textContent = translate('Choose a build above or enter the build number shown in Settings.',
+      'ඉහළ ලැයිස්තුවකින් build එකක් තෝරන්න, නැත්නම් Settings වල Build number එක ඇතුළත් කරන්න.');
+  } else if (!browsedBuild && !validBuild()) {
     status.textContent = translate('Check the format. A full build looks like DP21.261120.006.', 'Format එක බලන්න. සම්පූර්ණ Build number එකකට උදාහරණයක් DP21.261120.006.');
   } else if (catalogState === 'loading') {
     status.textContent = translate('Loading Google’s factory-image catalog…', 'Google Factory Image catalog එක load වෙනවා…');
@@ -171,7 +214,10 @@ function renderFirmware() {
       'දැනට install කර ඇති release එකට සහ carrier හෝ region එකට ගැළපෙන Google variant එක තෝරන්න.');
   } else {
     status.dataset.state = 'match';
-    status.textContent = translate('Match found', 'ගැළපෙන Image එක හමු වුණා') + ' · ' + selectedModel() + ' · ' + selected.variant;
+    const resultLabel = browsedBuild
+      ? translate('Selected build', 'තෝරාගත් build එක') + ' ' + lookupBuild
+      : translate('Match found', 'ගැළපෙන Image එක හමු වුණා');
+    status.textContent = resultLabel + ' · ' + selectedModel() + ' · ' + selected.variant;
     byId('firmware-file').textContent = selected.url.split('/').at(-1);
     byId('firmware-hash').textContent = selected.sha256;
     const beta = Boolean(selected.download_page);
@@ -278,11 +324,33 @@ function render() {
 }
 for (const field of [model, build, kernel, method]) {
   field.addEventListener(field instanceof HTMLInputElement ? 'input' : 'change', () => {
-    if (field === model || field === build) variant.value = '';
+    if (field === model || field === build) {
+      browsedBuild = null;
+      variant.value = '';
+      if (field === model) renderBuildLists();
+      else Object.values(buildLists).forEach(list => { list.value = ''; });
+    }
     resetKernelConfirmation();
     render();
   });
 }
+for (const [channel, list] of Object.entries(buildLists)) {
+  list.addEventListener('change', () => {
+    browsedBuild = list.value ? {channel, build: list.value} : null;
+    variant.value = '';
+    for (const other of Object.values(buildLists)) {
+      if (other !== list) other.value = '';
+    }
+    renderFirmware();
+  });
+}
+findInstalledBuild.addEventListener('click', () => {
+  browsedBuild = null;
+  variant.value = '';
+  Object.values(buildLists).forEach(list => { list.value = ''; });
+  renderFirmware();
+  build.focus();
+});
 target.addEventListener('change', () => {
   confirmed.checked = false;
   renderKernelSu();
@@ -292,6 +360,7 @@ variant.addEventListener('change', renderFirmware);
 betaTerms.addEventListener('change', renderFirmware);
 languagePicker.addEventListener('change', () => {
   applyLanguage(languagePicker.value);
+  renderBuildLists();
   render();
 });
 let saved = 'en';
@@ -320,6 +389,7 @@ async function loadFirmware() {
   } catch {
     catalogState = 'unavailable';
   }
+  renderBuildLists();
   renderFirmware();
 }
 loadFirmware();

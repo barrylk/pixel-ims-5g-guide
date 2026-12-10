@@ -8,8 +8,8 @@
   <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-finder">
-  <script defer src="script.js?v=20261210-finder"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-build-lists">
+  <script defer src="script.js?v=20261210-build-lists"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -71,9 +71,23 @@
               <option value="kodiak">Pixel 11 Pro XL (kodiak)</option>
               <option value="yogi">Pixel 11 Pro Fold (yogi)</option>
             </select>
+            <div id="available-builds" class="build-browser" hidden>
+              <div class="build-lists">
+                <div>
+                  <label for="stable-builds" data-si="Stable builds">Stable builds</label>
+                  <select id="stable-builds" aria-describedby="build-list-help" disabled></select>
+                </div>
+                <div>
+                  <label for="beta-builds" data-si="Beta builds">Beta builds</label>
+                  <select id="beta-builds" aria-describedby="build-list-help" disabled></select>
+                </div>
+              </div>
+              <p id="build-list-help" class="field-help" data-si="Firmware බලන්න ලැයිස්තුවෙන් build එකක් තෝරන්න. Root කරන්න phone එකේ දැනට install කර ඇති Build number එක පහළින් ඇතුළත් කරන්න.">Choose a build to see its firmware. For rooting, enter your phone’s installed build below.</p>
+            </div>
             <label for="pixel-build" data-si="දැනට තියෙන Build number එක">Installed build number</label>
             <p id="build-help" class="field-help" data-si="Phone එකේ Settings → About phone → Build number බලන්න. අගට තියෙන අකුරු සහ අංකත් එක්ක සම්පූර්ණයෙන් ඇතුළත් කරන්න.">On your phone, go to Settings → About phone → Build number. Enter the whole value, including anything at the end.</p>
             <input id="pixel-build" type="text" autocomplete="off" spellcheck="false" placeholder="DP21.261120.006" aria-describedby="build-help" autocapitalize="characters">
+            <button type="button" id="find-installed-build" class="button button-quiet" data-si="Install කර ඇති build එක හොයන්න" hidden>Find installed build</button>
             <div id="firmware-options" hidden>
               <label for="pixel-firmware-variant" data-si="ගැළපෙන firmware variant එක">Matching firmware variant</label>
               <select id="pixel-firmware-variant" disabled></select>
