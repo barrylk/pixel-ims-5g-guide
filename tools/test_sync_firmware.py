@@ -1,6 +1,9 @@
 import unittest
 
-from tools.sync_firmware import BETA_SOURCE, RELEASES, merge_beta, parse, parse_beta, release_pages, valid_previous_beta
+from tools.sync_firmware import (
+    BETA_SOURCE, RELEASES, beta_metadata, merge_beta, parse, parse_beta,
+    release_metadata, release_pages, stable_metadata, valid_previous_beta,
+)
 
 HASH = "deadbeef" + "a" * 56
 GOOD = "https://dl.google.com/dl/android/aosp/oriole-sq3a.220705.003-factory-deadbeef.zip"
@@ -31,6 +34,14 @@ class FirmwareParserTests(unittest.TestCase):
         self.assertEqual(item["build"], "SQ3A.220705.003")
         self.assertEqual(item["sha256"], HASH)
         self.assertIn("JP", item["variant"])
+        self.assertEqual(item["android_version"], "12.1.0")
+        self.assertEqual(item["release_date"], "2022-07")
+
+    def test_stable_release_preserves_exact_date_and_published_qpr(self):
+        self.assertEqual(stable_metadata("17.0.0 (CP4A.261205.008, Dec 7, 2026, QPR3)"), {
+            "android_version": "17.0.0", "qpr": "3", "release_date": "2026-12-07",
+        })
+        self.assertEqual(stable_metadata("17.0.0 (CP4A.261205.008)"), {"android_version": "17.0.0"})
 
     def test_rejects_missing_or_conflicting_checksum(self):
         for checksum in ("", f'{HASH} {"b" * 64}'):
@@ -82,6 +93,24 @@ class FirmwareParserTests(unittest.TestCase):
         self.assertEqual(release_pages(html, RELEASES), {
             f"{RELEASES}/19/get", f"{RELEASES}/18/qpr2/download",
         })
+
+    def test_beta_details_match_published_build_and_prefer_release_notes(self):
+        def metadata(heading, build, published):
+            return (
+                f"<h3>{heading}</h3><table><tr><td>Release date</td><td>{published}</td></tr>"
+                f"<tr><td>Builds</td><td>{build}</td></tr></table>"
+            )
+
+        notes = release_metadata(
+            metadata("Beta 9", "CP31.260623.012", "August 17, 2026")
+            + metadata("Beta 8", "CP31.260623.010", "July 31, 2026")
+        )
+        factory = release_metadata(metadata("Factory Images", "CP21.260330.011", "June 1, 2026"))
+        self.assertEqual(beta_metadata("CP31.260623.012", factory, notes), {
+            "release_date": "2026-08-17", "beta_version": "9",
+        })
+        self.assertEqual(beta_metadata("CP21.260330.011.A1", factory, notes), {"release_date": "2026-06-01"})
+        self.assertEqual(beta_metadata("CP31.260623.999", factory, notes), {})
 
     def test_new_google_listed_pixel_can_download_firmware(self):
         html = beta_listing().replace("cheetah", "futurepixel").replace("Pixel 7 Pro", "Pixel 12 Pro")

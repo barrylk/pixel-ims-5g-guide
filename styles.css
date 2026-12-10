@@ -104,7 +104,7 @@ section[id], details[id] { scroll-margin-top: 98px; }
 .lookup-fields input::placeholder { color: #596b8b; }
 .lookup-fields #pixel-model { margin-bottom: .3rem; }
 .build-browser { display: grid; gap: .48rem; padding: .7rem 0 .85rem; border-block: 1px solid var(--line); margin-bottom: .15rem; }
-.build-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.build-lists { display: grid; gap: .6rem; }
 .build-lists label { margin-bottom: .2rem; }
 .build-lists select:disabled { color: var(--muted); background: #eef2fa; }
 #find-installed-build { justify-self: start; }
@@ -115,6 +115,9 @@ section[id], details[id] { scroll-margin-top: 98px; }
 #pixel-firmware-status[data-state="notice"] { background: var(--gold); color: var(--gold-ink); }
 #pixel-firmware-status[data-state="match"] { background: var(--mint); color: var(--mint-ink); }
 #firmware-download { padding-top: .2rem; min-width: 0; }
+.firmware-release { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin: .4rem 0 .65rem; }
+.firmware-release dt { color: var(--muted); font-size: .78rem; }
+.firmware-release dd { margin: 0; font-size: .94rem; font-weight: 680; }
 .firmware-file { margin: .35rem 0 .7rem; font-family: var(--mono); font-size: .84rem; overflow-wrap: anywhere; }
 .hash-block { padding: .55rem .7rem; margin-bottom: .65rem; background: #eef2fa; border-radius: 8px; }
 .hash-block > span { display: block; font-size: .81rem; font-weight: 700; }
@@ -230,9 +233,6 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
   .step-number { font-size: .9rem; }
   .nav-links { gap: .1rem .7rem; }
   .nav-links a { font-size: .80rem; }
-}
-@media (max-width: 385px) {
-  .build-lists { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

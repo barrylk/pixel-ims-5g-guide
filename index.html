@@ -8,8 +8,8 @@
   <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-build-lists">
-  <script defer src="script.js?v=20261210-build-lists"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-release-details">
+  <script defer src="script.js?v=20261210-release-details"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -94,6 +94,10 @@
             </div>
             <div id="pixel-firmware-status" role="status" aria-live="polite"></div>
             <div id="firmware-download" hidden>
+              <dl class="firmware-release" id="firmware-release">
+                <div><dt data-si="Android release එක">Android release</dt><dd id="firmware-release-label"></dd></div>
+                <div><dt data-si="Google නිකුත් කළ දිනය">Google release date</dt><dd id="firmware-release-date"></dd></div>
+              </dl>
               <p id="firmware-file" class="firmware-file"></p>
               <div class="hash-block" id="firmware-checksum">
                 <span data-si="Google දක්වා ඇති SHA-256">Google’s published SHA-256</span>

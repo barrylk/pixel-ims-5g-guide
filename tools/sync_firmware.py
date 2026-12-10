@@ -41,6 +41,79 @@ BETA_FACTORY_FILE = re.compile(
     re.I,
 )
 BETA_DOWNLOAD_PATH = re.compile(r"/developers/android/[a-z0-9-]+/images/factory/([^/]+)")
+BUILD_ID = re.compile(r"\b[A-Z0-9]+\.\d{6}\.\d{3}(?:\.[A-Z0-9]+)*\b", re.I)
+MONTHS = "January February March April May June July August September October November December".split()
+RELEASE_DATE = re.compile(
+    r"\b(" + "|".join(f"{month[:3]}(?:{month[3:]})?" if len(month) > 3 else month for month in MONTHS)
+    + r")\.? (?:(\d{1,2}),? )?(20\d{2})\b",
+    re.I,
+)
+ANDROID_VERSION = re.compile(r"^(\d+(?:\.\d+){0,2})\b")
+QPR = re.compile(r"\bQPR\s*(\d+)\b", re.I)
+
+
+def reported_date(text):
+    match = RELEASE_DATE.search(text)
+    if not match:
+        return None
+    month, day, year = match.groups()
+    month = next(i for i, name in enumerate(MONTHS, 1) if name[:3].lower() == month[:3].lower())
+    if day is None:
+        return f"{year}-{month:02}"
+    try:
+        return datetime(int(year), month, int(day)).date().isoformat()
+    except ValueError:
+        return None
+
+
+def stable_metadata(label):
+    metadata = {}
+    version = ANDROID_VERSION.search(label)
+    qpr = QPR.search(label)
+    date = reported_date(label)
+    if version:
+        metadata["android_version"] = version[1]
+    if qpr:
+        metadata["qpr"] = qpr[1]
+    if date:
+        metadata["release_date"] = date
+    return metadata
+
+
+def release_metadata(html):
+    releases = {}
+    for table in BeautifulSoup(html, "html.parser").find_all("table"):
+        fields = {}
+        for row in table.find_all("tr"):
+            cells = row.find_all(["td", "th"], recursive=False)
+            if len(cells) == 2:
+                fields[cells[0].get_text(" ", strip=True).lower()] = cells[1].get_text(" ", strip=True)
+        builds = BUILD_ID.findall(fields.get("builds", "") or fields.get("build", ""))
+        if not builds:
+            continue
+        heading = table.find_previous(["h2", "h3", "h4"])
+        beta = re.fullmatch(r"Beta\s+(\d+(?:\.\d+)*)", heading.get_text(" ", strip=True), re.I) if heading else None
+        metadata = {}
+        date = reported_date(fields.get("release date", ""))
+        if date:
+            metadata["release_date"] = date
+        if beta:
+            metadata["beta_version"] = beta[1]
+        for build in builds:
+            releases[build.upper()] = metadata
+    return releases
+
+
+def beta_metadata(build, factory, notes):
+    if build in notes:
+        return notes[build]
+    if build in factory:
+        return factory[build]
+    # A device suffix shares the release only if the factory page names that base build.
+    for base in sorted(factory, key=len, reverse=True):
+        if build.startswith(base + "."):
+            return notes.get(base, factory[base])
+    return {}
 
 def parse(html):
     soup = BeautifulSoup(html, "html.parser")
@@ -73,6 +146,7 @@ def parse(html):
             entry = {
                 "codename": code, "build": build,
                 "variant": variant, "url": url, "sha256": checksum,
+                **stable_metadata(variant),
             }
             if key in records and records[key] != entry:
                 raise ValueError(f"Conflicting Google records for {filename}")
@@ -181,7 +255,18 @@ def read_beta_source(source):
     variant = f"Android {match['version']}"
     if match["qpr"]:
         variant += f" QPR{match['qpr']}"
-    return parse_beta(read_optional(source), source, variant + " Beta")
+    html = read_optional(source)
+    entries = parse_beta(html, source, variant + " Beta")
+    if not entries:
+        return entries
+    factory = release_metadata(html)
+    notes = release_metadata(read_optional(source.removesuffix("/download") + "/release-notes"))
+    for entry in entries:
+        entry["android_version"] = match["version"]
+        if match["qpr"]:
+            entry["qpr"] = match["qpr"]
+        entry.update(beta_metadata(entry["build"], factory, notes))
+    return entries
 
 
 def valid_previous_beta(entry):
@@ -217,16 +302,21 @@ def zip_available(entry):
 
 
 def merge_beta(current, previous, available):
-    result = dict(current)
+    result = {}
+    for url, entry in current.items():
+        result[url] = dict(entry)
+        for field in ("android_version", "qpr", "beta_version", "release_date"):
+            if field in previous.get(url, {}):
+                result[url].setdefault(field, previous[url][field])
     checks = [
         (url, entry) for url, entry in current.items()
         if previous.get(url, {}).get("sha256") != entry["sha256"]
     ]
     checks.extend((url, entry) for url, entry in previous.items() if url not in current)
     for (url, entry), reachable in zip(checks, available(entry for _, entry in checks)):
-        if reachable:
+        if reachable and url not in current:
             result[url] = entry
-        elif url in current:
+        elif not reachable and url in current:
             raise RuntimeError(f"Google listed a beta ZIP that did not resolve to a downloadable archive: {url}")
     return list(result.values())
 

@@ -26,6 +26,8 @@ The catalog discovers beta and quarterly factory-image pages from Google’s [An
 
 The finder selects a single exact match automatically and shows a variant selector when there are several matches. For beta images, readers can review Google’s terms in the guide before opening the direct Google-hosted ZIP link.
 
+Stable and beta build lists show Android versions and Google’s published release dates, newest first. Beta numbers are matched by build ID against the release notes. Dates follow Google’s published precision, including month-only dates for stable images.
+
 The GitHub Pages workflow refreshes the catalog every six hours, on pushes to main and on demand. It builds the site and catalog together. A failed extraction leaves the previous deployment in place.
 
 The KernelSU Next LKM guidance references the KMI assets from v3.4.2 and needs confirmation from Manager on the device. GKI and custom kernel compatibility depends on the exact release and device. No physical-device flashing or carrier result is implied by the website checks.

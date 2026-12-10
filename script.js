@@ -120,21 +120,54 @@ function validEntry(entry) {
     && entry.sha256.toLowerCase().startsWith(file[3].toLowerCase()));
 }
 
+function releaseDateKey(entry) {
+  if (entry.release_date) return entry.release_date;
+  const [, buildDate] = entry.build.split('.');
+  return '20' + buildDate.slice(0, 2) + '-' + buildDate.slice(2, 4) + '-' + buildDate.slice(4, 6);
+}
+
 function compareBuilds(a, b) {
-  const [, aDate, aRevision] = a.split('.');
-  const [, bDate, bRevision] = b.split('.');
-  return bDate.localeCompare(aDate)
+  const [, aDate, aRevision] = a.build.split('.');
+  const [, bDate, bRevision] = b.build.split('.');
+  return releaseDateKey(b).localeCompare(releaseDateKey(a))
+    || bDate.localeCompare(aDate)
     || bRevision.localeCompare(aRevision)
-    || b.localeCompare(a, 'en', {numeric: true});
+    || b.build.localeCompare(a.build, 'en', {numeric: true});
+}
+
+function releaseLabel(entry) {
+  const version = entry.android_version ? 'Android ' + entry.android_version : '';
+  const qpr = entry.qpr ? 'QPR' + entry.qpr : '';
+  const stage = channelOf(entry) === 'beta'
+    ? 'Beta' + (entry.beta_version ? ' ' + entry.beta_version : '')
+    : '';
+  return [version, qpr, stage].filter(Boolean).join(' ') || translate('Stable', 'Stable release එක');
+}
+
+const releaseDateFormats = new Map();
+function releaseDateLabel(entry) {
+  const date = entry.release_date;
+  if (!/^\d{4}-\d{2}(?:-\d{2})?$/.test(date || '')) {
+    return translate('Date not listed', 'දිනය සඳහන් කරලා නැහැ');
+  }
+  const day = date.length === 10;
+  const locale = translate('en', 'si');
+  const key = locale + '-' + day;
+  if (!releaseDateFormats.has(key)) {
+    releaseDateFormats.set(key, new Intl.DateTimeFormat(locale, {
+      year: 'numeric', month: 'short', ...(day ? {day: 'numeric'} : {}), timeZone: 'UTC'
+    }));
+  }
+  return releaseDateFormats.get(key).format(new Date((day ? date : date + '-01') + 'T00:00:00Z'));
 }
 
 function renderBuildLists() {
   byId('available-builds').hidden = !model.value;
-  const modelEntries = catalog.filter(entry => entry.codename === model.value);
+  const modelEntries = catalog.filter(entry => entry.codename === model.value).sort(compareBuilds);
   for (const [channel, list] of Object.entries(buildLists)) {
     const builds = new Map();
     for (const entry of modelEntries) {
-      if (channelOf(entry) === channel && !builds.has(entry.build)) builds.set(entry.build, entry.variant);
+      if (channelOf(entry) === channel && !builds.has(entry.build)) builds.set(entry.build, entry);
     }
     let placeholder;
     if (catalogState === 'loading') {
@@ -147,9 +180,8 @@ function renderBuildLists() {
         : translate('No builds listed', 'Builds ලැයිස්තුගත කරලා නැහැ');
     }
     list.replaceChildren(new Option(placeholder, ''));
-    for (const key of [...builds.keys()].sort(compareBuilds)) {
-      const label = channel === 'beta' ? key + ' · ' + builds.get(key) : key;
-      list.add(new Option(label, key));
+    for (const entry of builds.values()) {
+      list.add(new Option([entry.build, releaseLabel(entry), releaseDateLabel(entry)].join(' · '), entry.build));
     }
     list.disabled = builds.size === 0;
     if (browsedBuild?.channel === channel) list.value = browsedBuild.build;
@@ -218,6 +250,8 @@ function renderFirmware() {
       ? translate('Selected build', 'තෝරාගත් build එක') + ' ' + lookupBuild
       : translate('Match found', 'ගැළපෙන Image එක හමු වුණා');
     status.textContent = resultLabel + ' · ' + selectedModel() + ' · ' + selected.variant;
+    byId('firmware-release-label').textContent = releaseLabel(selected);
+    byId('firmware-release-date').textContent = releaseDateLabel(selected);
     byId('firmware-file').textContent = selected.url.split('/').at(-1);
     byId('firmware-hash').textContent = selected.sha256;
     const beta = Boolean(selected.download_page);
