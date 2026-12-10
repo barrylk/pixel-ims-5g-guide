@@ -30,4 +30,12 @@ Stable and beta build lists show Android versions and Google’s published relea
 
 The GitHub Pages workflow refreshes the catalog every six hours, on pushes to main and on demand. It builds the site and catalog together. A failed extraction leaves the previous deployment in place.
 
+The guide is also live on [Cloudflare Pages](https://pixelims5g-guide.pages.dev/). Its two JSON endpoints serve the published catalog and APK metadata from that same workflow, with a short edge cache and a bundled snapshot for upstream outages.
+
+To publish a guide update on Cloudflare, stage the site files and assets in a deployment directory. Copy both files from `cloudflare/` into its root and bundle the current GitHub Pages `data/firmware.json` and `data/app-release.json` under `data/` for the fallback. Deploy the directory with an authenticated Wrangler session.
+
+```sh
+wrangler pages deploy <directory> --project-name pixelims5g-guide --branch main
+```
+
 The KernelSU Next LKM guidance references the KMI assets from v3.4.2 and needs confirmation from Manager on the device. GKI and custom kernel compatibility depends on the exact release and device. No physical-device flashing or carrier result is implied by the website checks.
