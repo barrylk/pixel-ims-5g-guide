@@ -54,7 +54,7 @@ class FirmwareParserTests(unittest.TestCase):
         self.assertEqual(parse("<html><body>Terms and conditions</body></html>"), [])
 
     def test_matches_pixel_7_pro_beta_row_to_its_google_dialog(self):
-        [entry] = parse_beta(beta_listing())
+        [entry] = parse_beta(beta_listing(), BETA_SOURCE, "Android 18 Beta")
         self.assertEqual(entry["codename"], "cheetah")
         self.assertEqual(entry["build"], "DP21.261120.006")
         self.assertEqual(entry["url"], BETA_URL)
@@ -70,7 +70,7 @@ class FirmwareParserTests(unittest.TestCase):
             beta_listing(url=BETA_URL.replace("/factory/", "/ota/")),
             beta_listing(url=BETA_URL.replace("cheetah_beta", "panther_beta")),
         ):
-            self.assertEqual(parse_beta(html), [])
+            self.assertEqual(parse_beta(html, BETA_SOURCE, "Android 18 Beta"), [])
 
 
 if __name__ == "__main__":

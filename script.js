@@ -93,14 +93,16 @@ function renderMagisk() {
 
 const officialDownload = /^https:\/\/(?:dl\.google\.com|googledownloads\.cn)\/dl\/android\/aosp\/([a-z0-9]+)-([a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)-factory-([a-f0-9]{8,64})\.zip$/i;
 const officialBetaDownload = /^https:\/\/dl\.google\.com\/developers\/android\/[a-z0-9-]+\/images\/factory\/([a-z0-9]+)_beta-([a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)-factory-([a-f0-9]{8,64})\.zip$/i;
-const betaDownloadPage = 'https://developer.android.com/about/versions/18/download';
+const betaDownloadPage = /^https:\/\/developer\.android\.com\/about\/versions\/(?:18|17(?:\/qpr[13])?)\/download#([a-z0-9]+)$/;
+const betaTerms = byId('beta-terms-accept');
 let catalog = [];
 let catalogState = 'loading';
+let selectedFirmwareUrl = '';
 
 function validEntry(entry) {
   if (!entry || typeof entry.variant !== 'string' || !entry.variant.trim()) return false;
   const beta = Boolean(entry.download_page);
-  if (beta && entry.download_page !== betaDownloadPage + '#' + entry.codename) return false;
+  if (beta && betaDownloadPage.exec(entry.download_page)?.[1] !== entry.codename) return false;
   const file = (beta ? officialBetaDownload : officialDownload).exec(entry.url);
   return Boolean(file && file[1].toLowerCase() === entry.codename
     && file[2].toUpperCase() === entry.build && /^[a-f0-9]{64}$/i.test(entry.sha256)
@@ -116,15 +118,22 @@ function renderFirmware() {
   const download = byId('firmware-download');
   const link = byId('pixel-firmware-link');
   const terms = byId('factory-terms-link');
+  const betaNotice = byId('beta-download-terms');
+  const betaSource = byId('beta-source-link');
   const priorUrl = variant.value;
   const matches = validBuild() ? exactBuilds() : [];
   download.hidden = true;
+  link.hidden = true;
   link.removeAttribute('href');
+  betaSource.removeAttribute('href');
   variant.replaceChildren(new Option(translate('Choose the exact variant', 'හරියටම ගැළපෙන variant එක තෝරන්න'), ''));
   for (const entry of matches) variant.add(new Option(entry.variant + ' · ' + entry.url.split('/').at(-1), entry.url));
   variant.disabled = matches.length === 0;
   const selected = matches.find(entry => entry.url === priorUrl);
   if (selected) variant.value = selected.url;
+  const selectedUrl = selected?.url || '';
+  if (selectedFirmwareUrl !== selectedUrl) betaTerms.checked = false;
+  selectedFirmwareUrl = selectedUrl;
 
   if (!model.value || !validBuild()) {
     status.textContent = translate('Select the model and enter the full build, including any suffix.',
@@ -143,11 +152,15 @@ function renderFirmware() {
   } else {
     status.textContent = selectedModel() + ' · ' + selected.variant;
     byId('firmware-checksum').textContent = translate('Google’s published SHA-256: ', 'Google දක්වා ඇති SHA-256: ') + selected.sha256;
-    terms.hidden = Boolean(selected.download_page);
-    link.href = selected.download_page || selected.url;
-    link.textContent = selected.download_page
-      ? translate('Open Google’s beta factory download', 'Google Beta Factory Download එක අරින්න')
-      : translate('Download Google factory ZIP', 'Google Factory ZIP එක ගන්න');
+    const beta = Boolean(selected.download_page);
+    terms.hidden = beta;
+    betaNotice.hidden = !beta;
+    if (beta) betaSource.href = selected.download_page;
+    if (!beta || betaTerms.checked) {
+      link.href = selected.url;
+      link.textContent = translate('Download Google factory ZIP', 'Google Factory ZIP එක ගන්න');
+      link.hidden = false;
+    }
     download.hidden = false;
   }
 }
@@ -249,6 +262,7 @@ target.addEventListener('change', () => {
 });
 confirmed.addEventListener('change', renderKernelSu);
 variant.addEventListener('change', renderFirmware);
+betaTerms.addEventListener('change', renderFirmware);
 languagePicker.addEventListener('change', () => {
   applyLanguage(languagePicker.value);
   render();

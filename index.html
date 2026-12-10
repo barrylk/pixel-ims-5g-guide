@@ -9,7 +9,7 @@
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
   <link rel="stylesheet" href="styles.css?v=20261210">
-  <script defer src="script.js?v=20261210-beta"></script>
+  <script defer src="script.js?v=20261210-direct-beta"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -31,7 +31,7 @@
   <main id="main">
     <section class="hero shell" id="top">
       <div class="hero-copy">
-        <p class="eyebrow" data-si="Pixel 6–10 · Root සහ radio මාර්ගෝපදේශය">Pixel 6–10 · Root and radio guide</p>
+        <p class="eyebrow" data-si="Pixel 6–11 · Root සහ radio මාර්ගෝපදේශය">Pixel 6–11 · Root and radio guide</p>
         <h1 data-si="Pixel එක Root කරන්න. 5G සම්බන්ධතාවය තහවුරු කරගන්න.">Root your Pixel. Verify your 5G.</h1>
         <p class="hero-lede" data-si="ඔයාගේ build එකට ගැළපෙන Factory Image එක හොයන්න. Magisk හෝ KernelSU Next තෝරන්න. Play Integrity result එක සහ ඇත්තටම 5G සම්බන්ධ වෙලාද කියලා පරීක්ෂා කරන්න.">Find the factory image for your exact build, choose Magisk or KernelSU Next, check Play Integrity, and see whether your Pixel is really connected to 5G.</p>
         <div class="hero-actions"><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="button button-primary" data-si="අලුත්ම APK එක ගන්න">Download latest APK</a> <a href="#root" class="button button-quiet" data-si="මාර්ගෝපදේශය පටන් ගන්න">Start the guide</a></div>
@@ -83,10 +83,37 @@
         </div></article>
         <article class="guide-step"><div class="step-number">03</div><div class="step-body">
           <h3 id="factory-image" data-si="හරියටම ගැළපෙන Factory Image එක හොයන්න">Find the exact factory image</h3>
-          <p data-si="Settings → About phone → Build number වල තියෙන සම්පූර්ණ build එක suffix එකත් එක්ක දාන්න. Device codename එකත් තහවුරු කරන්න. Catalog එකේ public Factory Images සහ Google දක්වා ඇති Android 18 Beta Factory Images තියෙනවා. Beta ZIP එක ගන්න Google පිටුවේ ඔයාගේ model එක තෝරා download කොන්දේසි කියවන්න.">Enter the full installed build from Settings → About phone → Build number, including its suffix, and confirm the device codename. The catalog includes public factory images and the Android 18 beta images listed by Google. For a beta ZIP, select your model on Google’s page and review the download terms there.</p>
+          <p data-si="Settings → About phone → Build number වල තියෙන සම්පූර්ණ build එක suffix එකත් එක්ක දාන්න. Device codename එකත් තහවුරු කරන්න. Google ලැයිස්තුගත කරන public සහ beta Factory Images මෙතැනින්ම download කරන්න පුළුවන්.">Enter the full installed build from Settings → About phone → Build number, including its suffix, and confirm the device codename. Download the matching public or beta factory image listed by Google directly from this guide.</p>
           <div class="device-picker lookup-fields">
             <label for="pixel-model" data-si="Pixel model එක">Pixel model</label>
-            <select id="pixel-model"><option value="" data-si="Pixel model එක තෝරන්න…">Choose your Pixel model…</option><option value="oriole">Pixel 6 (oriole)</option><option value="raven">Pixel 6 Pro (raven)</option><option value="bluejay">Pixel 6a (bluejay)</option><option value="panther">Pixel 7 (panther)</option><option value="cheetah">Pixel 7 Pro (cheetah)</option><option value="lynx">Pixel 7a (lynx)</option><option value="felix">Pixel Fold (felix)</option><option value="tangorpro">Pixel Tablet (tangorpro)</option><option value="shiba">Pixel 8 (shiba)</option><option value="husky">Pixel 8 Pro (husky)</option><option value="akita">Pixel 8a (akita)</option><option value="tokay">Pixel 9 (tokay)</option><option value="caiman">Pixel 9 Pro (caiman)</option><option value="komodo">Pixel 9 Pro XL (komodo)</option><option value="comet">Pixel 9 Pro Fold (comet)</option><option value="tegu">Pixel 9a (tegu)</option><option value="frankel">Pixel 10 (frankel)</option><option value="blazer">Pixel 10 Pro (blazer)</option><option value="mustang">Pixel 10 Pro XL (mustang)</option><option value="rango">Pixel 10 Pro Fold (rango)</option><option value="stallion">Pixel 10a (stallion)</option></select>
+            <select id="pixel-model">
+              <option value="" data-si="Pixel model එක තෝරන්න…">Choose your Pixel model…</option>
+              <option value="oriole">Pixel 6 (oriole)</option>
+              <option value="raven">Pixel 6 Pro (raven)</option>
+              <option value="bluejay">Pixel 6a (bluejay)</option>
+              <option value="panther">Pixel 7 (panther)</option>
+              <option value="cheetah">Pixel 7 Pro (cheetah)</option>
+              <option value="lynx">Pixel 7a (lynx)</option>
+              <option value="felix">Pixel Fold (felix)</option>
+              <option value="tangorpro">Pixel Tablet (tangorpro)</option>
+              <option value="shiba">Pixel 8 (shiba)</option>
+              <option value="husky">Pixel 8 Pro (husky)</option>
+              <option value="akita">Pixel 8a (akita)</option>
+              <option value="tokay">Pixel 9 (tokay)</option>
+              <option value="caiman">Pixel 9 Pro (caiman)</option>
+              <option value="komodo">Pixel 9 Pro XL (komodo)</option>
+              <option value="comet">Pixel 9 Pro Fold (comet)</option>
+              <option value="tegu">Pixel 9a (tegu)</option>
+              <option value="frankel">Pixel 10 (frankel)</option>
+              <option value="blazer">Pixel 10 Pro (blazer)</option>
+              <option value="mustang">Pixel 10 Pro XL (mustang)</option>
+              <option value="rango">Pixel 10 Pro Fold (rango)</option>
+              <option value="stallion">Pixel 10a (stallion)</option>
+              <option value="cubs">Pixel 11 (cubs)</option>
+              <option value="grizzly">Pixel 11 Pro (grizzly)</option>
+              <option value="kodiak">Pixel 11 Pro XL (kodiak)</option>
+              <option value="yogi">Pixel 11 Pro Fold (yogi)</option>
+            </select>
             <label for="pixel-build" data-si="දැනට install කරලා තියෙන Android build number එක">Installed Android build number</label>
             <input id="pixel-build" type="text" autocomplete="off" spellcheck="false" placeholder="CP4A.261205.008.B3">
             <label for="pixel-firmware-variant" data-si="Google firmware variant එක">Google firmware variant</label>
@@ -95,6 +122,11 @@
             <div id="firmware-download" hidden>
               <p class="checksum" id="firmware-checksum"></p>
               <a id="factory-terms-link" href="https://developers.google.com/android/images#legal" class="text-link" data-si="Google firmware කොන්දේසි සහ අනතුරු ඇඟවීම් කියවන්න">Read Google’s firmware terms and warnings</a>
+              <div id="beta-download-terms" hidden>
+                <p><a href="https://developer.android.com/studio/terms" class="text-link" target="_blank" rel="noopener noreferrer" data-si="Android SDK බලපත්‍ර කොන්දේසි">Android SDK license terms</a> · <a id="beta-source-link" class="text-link" target="_blank" rel="noopener noreferrer" data-si="Google නිල Beta ලැයිස්තුව">Google’s beta listing</a></p>
+                <p class="micro" data-si="Beta images පරීක්ෂණ සහ development සඳහායි. ඒවායේ bugs තියෙන්න පුළුවන්. Google device එකට updates එවන්න පුළුවන්. Public build එකකින් Beta build එකකට මාරු වීම හෝ ආපසු මාරු වීමේදී data මැකෙන්න පුළුවන්.">Beta images are for development and testing and may contain defects. Google may deliver updates to the device. Switching between public and beta firmware can erase device data.</p>
+                <label class="confirmation"><input id="beta-terms-accept" type="checkbox"> <span data-si="මේ Beta Factory Image එක සඳහා Google download කොන්දේසි කියවා එකඟ වෙමි.">I have reviewed and accept Google’s terms for this beta factory image.</span></label>
+              </div>
               <a id="pixel-firmware-link" class="button button-primary" rel="noopener noreferrer">Download Google factory ZIP</a>
             </div>
             <noscript><a href="https://developers.google.com/android/images" data-si="Google Factory Images ලැයිස්තුවෙන් build එක හොයන්න">Find your build on Google’s factory image page</a></noscript>

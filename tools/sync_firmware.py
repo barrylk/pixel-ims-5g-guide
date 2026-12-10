@@ -6,6 +6,7 @@ Index only factory images with a matching SHA-256. This script downloads no ZIPs
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 import urllib.parse
 import urllib.request
@@ -13,12 +14,18 @@ from bs4 import BeautifulSoup
 
 SOURCE = "https://developers.google.cn/android/images?hl=en"
 BETA_SOURCE = "https://developer.android.com/about/versions/18/download"
+OLDER_BETA_SOURCES = {
+    "https://developer.android.com/about/versions/17/download": "Android 17 Beta",
+    "https://developer.android.com/about/versions/17/qpr1/download": "Android 17 QPR1 Beta",
+    "https://developer.android.com/about/versions/17/qpr3/download": "Android 17 QPR3 Beta",
+}
 DOWNLOAD_HOSTS = {"dl.google.com", "googledownloads.cn"}
 PIXELS = {
     "oriole", "raven", "bluejay", "panther", "cheetah", "lynx",
     "felix", "tangorpro", "shiba", "husky", "akita",
     "tokay", "caiman", "komodo", "comet", "tegu",
-    "frankel", "blazer", "mustang", "rango", "stallion"
+    "frankel", "blazer", "mustang", "rango", "stallion",
+    "cubs", "grizzly", "kodiak", "yogi",
 }
 SHA = re.compile(r"(?<![a-fA-F0-9])[a-fA-F0-9]{64}(?![a-fA-F0-9])")
 FACTORY_FILE = re.compile(
@@ -71,7 +78,7 @@ def parse(html):
     return [records[key] for key in sorted(records)]
 
 
-def parse_beta(html):
+def parse_beta(html, source, variant):
     soup = BeautifulSoup(html, "html.parser")
     records = {}
     for row in soup.select("tr[id]"):
@@ -104,8 +111,8 @@ def parse_beta(html):
             continue
         build = match["build"].upper()
         entry = {
-            "codename": codename, "build": build, "variant": "Android 18 Beta",
-            "url": url, "sha256": checksum, "download_page": f"{BETA_SOURCE}#{codename}",
+            "codename": codename, "build": build, "variant": variant,
+            "url": url, "sha256": checksum, "download_page": f"{source}#{codename}",
         }
         key = (codename, build, filename)
         if key in records and records[key] != entry:
@@ -134,13 +141,27 @@ def main():
     missing = PIXELS - {entry["codename"] for entry in entries}
     if missing:
         raise RuntimeError(f"Google listing is incomplete. Missing: {', '.join(sorted(missing))}")
-    beta_entries = parse_beta(fetch_listing(BETA_SOURCE))
+    beta_entries = parse_beta(fetch_listing(BETA_SOURCE), BETA_SOURCE, "Android 18 Beta")
     if not beta_entries:
         raise RuntimeError("Google's Android 18 listing exposed no verified Pixel beta factory images")
-    payload = {"source": SOURCE, "beta_source": BETA_SOURCE, "entries": entries + beta_entries}
+    sources = [BETA_SOURCE]
+    beta_urls = {entry["url"] for entry in beta_entries}
+    for source, variant in OLDER_BETA_SOURCES.items():
+        try:
+            older_entries = parse_beta(fetch_listing(source), source, variant)
+        except (OSError, ValueError) as error:
+            print(f"Could not read {source}: {error}", file=sys.stderr)
+            continue
+        if not older_entries:
+            print(f"No beta images listed at {source}", file=sys.stderr)
+            continue
+        sources.append(source)
+        beta_entries.extend(entry for entry in older_entries if entry["url"] not in beta_urls)
+        beta_urls.update(entry["url"] for entry in older_entries)
+    payload = {"source": SOURCE, "beta_sources": sources, "entries": entries + beta_entries}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Catalog entries: {len(entries)} public builds and {len(beta_entries)} Android 18 beta images")
+    print(f"Catalog entries: {len(entries)} public builds and {len(beta_entries)} beta images")
 
 if __name__ == "__main__":
     main()
