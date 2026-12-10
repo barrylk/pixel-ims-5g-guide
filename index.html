@@ -3,439 +3,258 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A beginner-friendly, source-linked guide to Pixel IMS 5G, rooting Tensor Pixels, Play Integrity, and troubleshooting 5G outside supported markets.">
+  <meta name="description" content="A guide to Pixel IMS 5G, rooting Tensor Pixels, Play Integrity, and troubleshooting 5G.">
   <meta name="theme-color" content="#07110f">
   <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
-  <meta property="og:description" content="A practical guide for Tensor Pixel owners, with real app media and honest compatibility notes.">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
-  <link rel="stylesheet" href="styles.css?v=20261209-root">
-  <script defer src="script.js?v=20261209-ksumatrix"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210">
+  <script defer src="script.js?v=20261210"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to guide</a>
+  <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
   <header class="site-header">
-    <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Pixel IMS 5G home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>Pixel IMS <strong>5G</strong></span>
-      </a>
+    <nav class="nav shell" aria-label="Main navigation" data-si-aria-label="ප්‍රධාන මෙනුව">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Pixel IMS <strong>5G</strong></span></a>
       <div class="nav-links">
-        <a href="#app">The app</a>
-        <a href="#root">Root</a>
-        <a href="#integrity">Integrity</a>
-        <a href="#fiveg">5G guide</a>
+        <a href="#app" data-si="App එක">The app</a>
+        <a href="#root" data-si="Root කිරීම">Rooting</a>
+        <a href="#integrity" data-si="Play Integrity">Play Integrity</a>
+        <a href="#fiveg" data-si="5G මාර්ගෝපදේශය">5G guide</a>
       </div>
-      <label for="site-language" style="color:inherit;font-size:.85rem">Language / භාෂාව</label>
-      <select id="site-language" aria-label="Choose website language" style="background:#182a28;color:#fff;border:1px solid #607c75;border-radius:9px;padding:8px">
-        <option value="en">English</option>
-        <option value="si">සිංහල</option>
-      </select>
-      <a class="button button-small button-ghost" href="https://github.com/barrylk/Pixel-IMS-5G" target="_blank" rel="noreferrer">View GitHub</a>
+      <label class="language-picker"><span class="sr-only">English / සිංහල</span>
+        <select id="site-language"><option value="en" lang="en">English</option><option value="si" lang="si">සිංහල</option></select>
+      </label>
+      <a href="https://github.com/barrylk/Pixel-IMS-5G" class="button button-small button-ghost" data-si="GitHub බලන්න">View GitHub</a>
     </nav>
   </header>
-
   <main id="main">
     <section class="hero shell" id="top">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> Current release · v2.3</p>
-        <h1>Make your Pixel’s<br><span>radio state readable.</span></h1>
-        <p class="hero-lede">Root carefully. Configure IMS. Diagnose the difference between a 5G icon and a real NR connection—with plain-language steps and links to the original sources.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" target="_blank" rel="noreferrer">Download latest APK</a>
-          <a class="button button-quiet" href="#start">Start the guide</a>
-        </div>
-        <p class="fine-print">Unofficial community project. Results depend on model, firmware, carrier and coverage. No integrity or 5G outcome is guaranteed.</p>
-        <dl class="hero-stats" aria-label="Project facts">
-          <div><dt>Pixel 6–10</dt><dd>Tensor generations</dd></div>
-          <div><dt>Root + Shizuku</dt><dd>Two access paths</dd></div>
-          <div><dt>GPL-3.0</dt><dd>Open source</dd></div>
-        </dl>
+        <p class="eyebrow" data-si="Pixel 6–10 · Root සහ radio මාර්ගෝපදේශය">Pixel 6–10 · Root and radio guide</p>
+        <h1 data-si="Pixel එක Root කරන්න. 5G සම්බන්ධතාවය තහවුරු කරගන්න.">Root your Pixel. Verify your 5G.</h1>
+        <p class="hero-lede" data-si="ඔයාගේ build එකට ගැළපෙන Factory Image එක හොයන්න. Magisk හෝ KernelSU Next තෝරන්න. Play Integrity result එක සහ ඇත්තටම 5G සම්බන්ධ වෙලාද කියලා පරීක්ෂා කරන්න.">Find the factory image for your exact build, choose Magisk or KernelSU Next, check Play Integrity, and see whether your Pixel is really connected to 5G.</p>
+        <div class="hero-actions"><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="button button-primary" data-si="අලුත්ම APK එක ගන්න">Download latest APK</a> <a href="#root" class="button button-quiet" data-si="මාර්ගෝපදේශය පටන් ගන්න">Start the guide</a></div>
       </div>
       <div class="hero-media">
         <div class="orb orb-a"></div><div class="orb orb-b"></div>
-        <div class="phone-frame">
-          <video controls playsinline preload="metadata" poster="assets/ui-4.jpg" aria-label="Official Pixel IMS 5G version 2.3 promotional video">
-            <source src="assets/pixel-ims-v2.3-promo.mp4" type="video/mp4">
-            Your browser cannot play the video. <a href="assets/pixel-ims-v2.3-promo.mp4">Open it directly</a>.
-          </video>
-        </div>
-        <p class="media-caption"><span>Official v2.3 project media</span> · Actual interface and field result</p>
+        <div class="phone-frame"><video controls playsinline preload="metadata" poster="assets/ui-4.jpg" aria-label="Pixel IMS 5G v2.3 promotional video" data-si-aria-label="Pixel IMS 5G v2.3 හඳුන්වාදීමේ වීඩියෝව"><source src="assets/pixel-ims-v2.3-promo.mp4" type="video/mp4"></video></div>
+        <p class="media-caption" data-si="Pixel IMS 5G v2.3 නිල වීඩියෝව">Official Pixel IMS 5G v2.3 project video</p>
       </div>
     </section>
-
-    <section class="route shell" id="start" aria-labelledby="route-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">Choose your route</p>
-        <h2 id="route-title">Start with the outcome you need.</h2>
-      </div>
+    <section class="route shell" id="start">
       <div class="route-grid">
-        <a class="route-card blue" href="#root"><span class="route-icon">01</span><h3>Root a Tensor Pixel</h3><p>Unlock once, use a matching image, and keep a recovery path.</p><span class="text-link">Open rooting guide</span></a>
-        <a class="route-card violet" href="#integrity"><span class="route-icon">02</span><h3>Understand Play Integrity</h3><p>Check the real verdict and avoid stale or unsafe module advice.</p><span class="text-link">Review integrity path</span></a>
-        <a class="route-card green" href="#fiveg"><span class="route-icon">03</span><h3>Diagnose missing 5G</h3><p>Configure IMS, apply only needed patches, and verify active NR.</p><span class="text-link">Open 5G guide</span></a>
+        <a class="route-card blue" href="#root"><h3 data-si="Tensor Pixel එක Root කරන්න">Root a Tensor Pixel</h3><p data-si="දැනට තියෙන firmware එකට ගැළපෙන image එක patch කරන්න. Recovery සඳහා stock copy එක තියාගන්න.">Match the installed firmware, patch the right image, and keep a stock copy for recovery.</p></a>
+        <a class="route-card violet" href="#integrity"><h3 data-si="Play Integrity පරීක්ෂා කරන්න">Check Play Integrity</h3><p data-si="Phone එකේ verdict එක බලලා module compatibility පරීක්ෂා කරන්න.">Read the verdict on your phone and check module compatibility.</p></a>
+        <a class="route-card green" href="#fiveg"><h3 data-si="5G නැත්තේ ඇයි කියලා බලන්න">Diagnose missing 5G</h3><p data-si="IMS settings සකස් කරලා NR සම්බන්ධතාවය ක්‍රියාත්මකද බලන්න.">Configure IMS and check for an active NR connection.</p></a>
       </div>
     </section>
-
     <section class="app-section" id="app">
-      <div class="shell app-grid">
-        <div>
-          <p class="eyebrow">The app</p>
-          <h2>Controls plus evidence—not a magic switch.</h2>
-          <p class="section-lede">Pixel IMS 5G combines IMS controls, radio configuration and live diagnostics for Tensor Pixels. Its v2.3 “Fix 5G” flow checks the phone first, applies carrier settings, and—when root is available—offers only the modem patches the device needs.</p>
-          <div class="feature-list">
-            <article><span>◉</span><div><h3>See the live connection</h3><p>Separates LTE carrier aggregation, advertised NR, active NSA and active SA.</p></div></article>
-            <article><span>⌁</span><div><h3>Use the right backend</h3><p>Shizuku handles supported Android-side settings. Root is required for vendor modem database patches.</p></div></article>
-            <article><span>↶</span><div><h3>Keep a rollback path</h3><p>Undo radio settings, remove staged modules and revalidate after firmware changes.</p></div></article>
-          </div>
-          <div class="inline-actions">
-            <a class="button button-primary" href="https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.3" target="_blank" rel="noreferrer">Read v2.3 release notes</a>
-            <a class="text-link" href="https://github.com/barrylk/Pixel-IMS-5G/issues" target="_blank" rel="noreferrer">Report an issue</a>
-          </div>
+      <div class="shell app-grid"><div>
+        <div class="section-heading"><p class="eyebrow" data-si="App එක">The app</p><h2 data-si="Pixel IMS 5G">Pixel IMS 5G</h2><p class="section-lede" data-si="Android-side settings සඳහා Shizuku භාවිත කරන්න. Vendor modem database patches සහ වැඩිපුර diagnostics සඳහා Root අවශ්‍යයි.">Use Shizuku for supported Android-side settings. Root also enables vendor modem database patches and additional diagnostics.</p></div>
+        <div class="feature-list">
+          <article><h3 data-si="දැනට තියෙන සම්බන්ධතාවය බලන්න">See the live connection</h3><p data-si="LTE carrier aggregation, available NR, active NSA සහ active SA වෙන් කරලා බලන්න.">Distinguish LTE carrier aggregation, available NR, active NSA, and active SA.</p></article>
+          <article><h3 data-si="වෙනස්කම් ආපසු හරවන්න">Undo changes</h3><p data-si="Radio settings ආපසු හරවන්න, staged modules ඉවත් කරන්න, firmware update එකකට පස්සේ ආයෙත් පරීක්ෂා කරන්න.">Undo radio settings, remove staged modules, and revalidate after a firmware update.</p></article>
         </div>
-        <figure class="field-card">
-          <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G version 2.3 field result showing an n78 5G connection and a 535 Mbps speed test">
-          <figcaption><strong>One documented field result.</strong> Pixel 10 Pro XL on Dialog Sri Lanka, shown in the official v2.3 release media. It is not a speed or compatibility promise.</figcaption>
-        </figure>
-      </div>
+        <div class="inline-actions"><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.3" class="button button-primary" data-si="v2.3 release notes බලන්න">Read v2.3 release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a></div>
+      </div><figure class="field-card">
+        <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G v2.3 field test showing n78 and 535 Mbps" data-si-alt="Pixel IMS 5G v2.3 field test එකේ n78 සහ 535 Mbps පෙන්වයි">
+        <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>
+      </figure></div>
     </section>
-
     <section class="guide shell" id="root">
-      <div class="section-heading">
-        <p class="eyebrow">Rooting guide</p>
-        <h2>Slow down before you flash.</h2>
-        <p class="section-lede">Unlocking erases the phone and lowers its security state. Use the newest platform tools, confirm the exact build, and never flash a patched image from another phone.</p>
-      </div>
-
-      <details class="device-table-details" lang="si" data-si-guide>
-        <summary>සිංහලෙන් කියවන්න — Root කරනකොට දැනගන්න ඕන වැදගත් දේවල්</summary>
-        <div class="warning caution"><span>!</span><div><strong>මුලින්ම phone එකේ data backup කරගන්න.</strong><p>Bootloader unlock කරනකොට phone එකේ data මැකෙනවා. වැරදි image එකක් flash කළොත් phone එක boot නොවෙන්න පුළුවන්.</p></div></div>
-        <ol>
-          <li>Settings වලින් phone model එක, Android build number එක සහ kernel version එක බලන්න. පහළ තියෙන device selector එකෙන් ඔයාගේ Pixel model එක තෝරන්න.</li>
-          <li>Google Factory Images site එකෙන් <strong>ඔයාගේ phone එකට සහ දැනට install කරලා තියෙන build එකට හරියටම ගැළපෙන</strong> firmware එක download කරන්න.</li>
-          <li><strong>Magisk:</strong> Pixel 6, 6 Pro, 6a නම් <code>boot.img</code> patch කරන්න. Pixel 7 ඉඳන් 10 series එක දක්වා සාමාන්‍යයෙන් <code>init_boot.img</code> patch කරන්න. පහළ device selector එකෙන් දෙන command එක හොඳට බලලා විතරක් flash කරන්න.</li>
-          <li><strong>KernelSU Next:</strong> Magisk වල image එකම හැම වෙලාවෙම use කරන්න එපා. Manager එකෙන් kernel compatibility සහ install method එක බලන්න. LKM හෝ GKI/custom kernel එකට අවශ්‍ය image එක සහ partition එක වෙනස් වෙන්න පුළුවන්.</li>
-          <li>Flash කරන්න කලින් original image එක save කරගන්න. Root install වුණාට පස්සේ Magisk හෝ KernelSU Next Manager එකෙන් status එක check කරන්න.</li>
-          <li>Phone එක boot නොවුණොත්, වෙන image එකක් අනුමාන කරලා flash කරන්න එපා. වෙනස් කරපු partition එකටම, ඔයාගේ build එකට ගැළපෙන original image එක restore කරන්න. Modified phone එකක bootloader එක lock කරන්න එපා.</li>
-        </ol>
-        <p>පහළ English guide එකේ commands සහ වැඩි විස්තර තියෙනවා. මේ Sinhala summary එක සම්පූර්ණ installation instructions වෙනුවට භාවිත කරන්න එපා.</p>
-      </details>
-      <div class="warning danger"><span>!</span><div><strong>Bootloader unlock wipes all user data.</strong><p>Back up photos, authenticator accounts, passkeys, messages and app-specific data. Some carrier-locked models cannot enable OEM unlocking. Do not bypass that restriction.</p></div></div>
-
-      <div class="prep-grid">
-        <article><span>1</span><h3>Record your baseline</h3><p>Save the model, build number, Android version and kernel version. Download the factory image that exactly matches the installed build.</p></article>
-        <article><span>2</span><h3>Update safely</h3><p>Read Google’s factory-image warnings first. Some 2025–2026 Pixel bootloader updates include anti-rollback and dual-slot precautions.</p></article>
-        <article><span>3</span><h3>Prepare recovery files</h3><p>Keep the full matching factory image and the untouched partition image you will patch. A stock image is your fastest rollback.</p></article>
-      </div>
-
+      <div class="section-heading"><p class="eyebrow" data-si="Root මාර්ගෝපදේශය">Rooting guide</p><h2 data-si="Tensor Pixel එක Root කරන්න">Root your Tensor Pixel</h2><p class="section-lede" data-si="Root ක්‍රම දෙකටම unlocked Bootloader එකක් සහ phone එකේ දැනට තියෙන build එකට ගැළපෙන stock firmware අවශ්‍යයි.">Both root methods start with an unlocked bootloader and the stock firmware that matches the device’s current build.</p></div>
+      <div class="warning danger"><span aria-hidden="true">!</span><div><strong data-si="Bootloader unlock කරද්දී phone එකේ data මැකෙනවා">Unlocking the bootloader wipes all user data</strong><p data-si="Photos, messages, passkeys සහ authenticator accounts backup කරගන්න. සමහර carrier models වල OEM unlocking අක්‍රියයි. ඉදිරියට යන්න කලින් ඒක පරීක්ෂා කරන්න.">Back up photos, messages, passkeys and authenticator accounts. Some carrier models disable OEM unlocking. Check eligibility before continuing.</p></div></div>
       <div class="step-stack">
-        <article class="guide-step">
-          <div class="step-number">01</div>
-          <div class="step-body">
-            <h3>Install official platform tools</h3>
-            <p>Download <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform-Tools</a> from Google. Extract it and open a terminal in that folder. On the phone, open Settings → About phone and tap Build number seven times. Then enable USB debugging in Settings → System → Developer options, connect the phone and approve the computer.</p>
-            <div class="command"><code>adb devices</code><button class="copy" data-copy="adb devices" aria-label="Copy adb devices command">Copy</button></div>
-            <p class="micro">In Windows PowerShell, use <code>.\adb</code> and <code>.\fastboot</code> if the tools are only in the current folder. On macOS or Linux, use <code>./adb</code> and <code>./fastboot</code> in the same situation.</p>
-            <p class="micro">The serial should say <code>device</code>, not <code>unauthorized</code>.</p>
-          </div>
-        </article>
-        <article class="guide-step">
-          <div class="step-number">02</div>
-          <div class="step-body">
-            <h3>Unlock the bootloader</h3>
-            <p>Enable <strong>OEM unlocking</strong> and <strong>USB debugging</strong> in Developer options. Reboot to the bootloader, verify the connection, then start the unlock flow.</p>
-            <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
-            <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
-            <div class="command"><code>fastboot flashing unlock</code><button class="copy" data-copy="fastboot flashing unlock">Copy</button></div>
-            <p class="micro">Confirm on the phone with the volume and power keys. Finish Android setup after the wipe, enable USB debugging again and approve the computer. Recheck the installed build before choosing a factory image.</p>
-          </div>
-        </article>
-        <article class="guide-step">
-          <div class="step-number">03</div>
-          <div class="step-body">
-            <h3>Select your Pixel before downloading the rooting image</h3>
-            <p><strong>Pixel 6, Pixel 6 Pro, and Pixel 6a use <code>boot.img</code> for Magisk.</strong> Pixel 7-series and later Tensor Pixels generally use <code>init_boot.img</code> for Magisk. Selecting the wrong image or flashing the wrong partition can prevent your phone from booting.</p>
-            <div class="device-picker">
-              <label for="pixel-model">Your Pixel model</label>
-              <select id="pixel-model" aria-describedby="pixel-model-hint">
-                <option value="">Choose your Pixel model…</option>
-                <option value="oriole">Pixel 6 (oriole)</option>
-                <option value="raven">Pixel 6 Pro (raven)</option>
-                <option value="bluejay">Pixel 6a (bluejay)</option>
-                <option value="panther">Pixel 7 (panther)</option>
-                <option value="cheetah">Pixel 7 Pro (cheetah)</option>
-                <option value="lynx">Pixel 7a (lynx)</option>
-                <option value="felix">Pixel Fold (felix)</option>
-                <option value="tangorpro">Pixel Tablet (tangorpro)</option>
-                <option value="shiba">Pixel 8 (shiba)</option>
-                <option value="husky">Pixel 8 Pro (husky)</option>
-                <option value="akita">Pixel 8a (akita)</option>
-                <option value="tokay">Pixel 9 (tokay)</option>
-                <option value="caiman">Pixel 9 Pro (caiman)</option>
-                <option value="komodo">Pixel 9 Pro XL (komodo)</option>
-                <option value="comet">Pixel 9 Pro Fold (comet)</option>
-                <option value="tegu">Pixel 9a (tegu)</option>
-                <option value="frankel">Pixel 10 (frankel)</option>
-                <option value="blazer">Pixel 10 Pro (blazer)</option>
-                <option value="mustang">Pixel 10 Pro XL (mustang)</option>
-                <option value="rango">Pixel 10 Pro Fold (rango)</option>
-              </select>
-              <div class="build-lookup" style="display:grid;gap:10px;margin:14px 0">
-                <label for="pixel-build"><strong>Installed Android build number / Android build number එක</strong></label>
-                <input id="pixel-build" type="text" autocomplete="off" spellcheck="false" placeholder="Example: AP4A.250205.002" style="width:100%;padding:12px;border-radius:9px;background:#10221f;color:#fff;border:1px solid #648079" aria-describedby="build-help">
-                <p class="micro" id="build-help">Settings → About phone → Build number. Enter the complete build including suffix. Build number alone is not a safe direct download URL; carrier, release channel and exact model also matter.<span lang="si"> / Settings → About phone → Build number එකේ සම්පූර්ණ අගය දාන්න. Model එක සහ firmware variant එකත් ගැළපෙන්න ඕනේ.</span></p>
-                <div id="pixel-build-result" role="status" aria-live="polite"></div>
-                <details class="device-table-details" id="firmware-verification-help">
-                  <summary>Verify phone build and downloaded firmware / Build එක සහ firmware එක verify කරන විදිහ</summary>
-                  <p><strong>1. Read device information before downloading.</strong> Open a terminal in the official Platform-Tools directory and run these commands while USB debugging is enabled. / Download කිරීමට කලින් phone එකේ නිවැරදි තොරතුරු බලන්න.</p>
-                  <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
-                  <div class="command"><code>adb shell getprop ro.build.fingerprint</code><button class="copy" data-copy="adb shell getprop ro.build.fingerprint">Copy</button></div>
-                  <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
-                  <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
-                  <p><strong>2. Verify the full build and release variant.</strong> The short <code>ro.build.id</code> output is not always enough to distinguish a firmware variant. Compare the full build number shown in Settings, the device codename, release channel, and Google catalog entry. / Settings වල තියෙන සම්පූර්ණ build number එකත් carrier/region variant එකත් ගැළපෙන්න ඕනේ.</p>
-                  <p><strong>3. Verify the downloaded ZIP checksum.</strong> Compare the resulting SHA-256 to the SHA-256 published for that <em>exact</em> Google factory ZIP. Never use a hash from another model, build, or variant. / ZIP එක download කළාට පස්සේ SHA-256 අගය Google දක්වා තියෙන අගයට ගැළපෙනවාද බලන්න.</p>
-                  <p>Windows PowerShell:</p>
-                  <div class="command"><code>Get-FileHash -Algorithm SHA256 .\factory-image.zip</code><button class="copy" data-copy="Get-FileHash -Algorithm SHA256 .\factory-image.zip">Copy</button></div>
-                  <p>macOS:</p>
-                  <div class="command"><code>shasum -a 256 factory-image.zip</code><button class="copy" data-copy="shasum -a 256 factory-image.zip">Copy</button></div>
-                  <p>Linux:</p>
-                  <div class="command"><code>sha256sum factory-image.zip</code><button class="copy" data-copy="sha256sum factory-image.zip">Copy</button></div>
-                  <p class="micro">Replace <code>factory-image.zip</code> with your actual downloaded filename. These commands only calculate a hash; they do not authenticate a file unless you compare it to a trusted published checksum. / Filename එක වෙනස් කරලා official checksum එකත් එක්ක සසඳන්න.</p>
-                  <p><strong>4. Extract without flashing.</strong> Factory ZIP එක extract කරලා, ඇතුළේ image ZIP එකෙන් Magisk සඳහා අවශ්‍ය <code>boot.img</code> හෝ <code>init_boot.img</code> ලබාගන්න. <code>flash-all</code> run කරන්න එපා. Original files save කරගන්න.</p>
-                </details>
-                <div id="pixel-firmware-download" style="padding:14px;border:1px solid #607c75;border-radius:12px">
-                  <strong>Firmware download / Firmware download කිරීම</strong>
-                  <p class="micro">Choose the exact model and installed build above. Direct downloads are shown only for verified catalog entries. No estimated URLs or cross-device images.</p>
-                  <label for="pixel-firmware-variant" style="display:block;margin-top:10px">Firmware variant / Firmware වර්ගය</label>
-                  <select id="pixel-firmware-variant" style="width:100%;padding:10px;background:#10221f;color:white;border:1px solid #648079;border-radius:9px">
-                    <option value="">Select verified variant after entering model + build</option>
-                  </select>
-                  <p class="micro">Variants appear only after a Google firmware entry is individually verified. Do not guess carrier or region.</p>
-                  <div id="pixel-firmware-status" role="status" aria-live="polite">Choose model and build to check verified firmware availability.</div>
-                  <a id="pixel-firmware-link" class="button button-primary" hidden target="_blank" rel="noopener noreferrer">Download verified factory image</a>
-                </div>
-              </div>
-              <p class="micro" id="pixel-model-hint">Confirm the codename shown by the command below. The picker changes Magisk instructions. KernelSU Next requires separate kernel and installation-method verification.</p>
-              <div class="device-result" id="pixel-result" role="status" aria-live="polite">Choose your device to display its Magisk partition and exact flashing and recovery commands.</div>
+        <article class="guide-step"><div class="step-number">01</div><div class="step-body">
+          <h3 data-si="ADB සහ Fastboot සූදානම් කරන්න">Prepare ADB and Fastboot</h3>
+          <a href="https://developer.android.com/tools/releases/platform-tools" class="text-link" data-si="Android SDK Platform-Tools ගන්න">Download Android SDK Platform-Tools</a>
+          <p data-si="Platform-Tools extract කරලා ඒ folder එකේ terminal එකක් අරින්න. Phone එකේ Settings → About phone → Build number හත් වතාවක් tap කරන්න. Settings → System → Developer options යටතේ USB debugging on කරලා, phone එක සම්බන්ධ කර prompt එක අනුමත කරන්න.">Extract Platform-Tools and open a terminal in that folder. On the phone, tap Settings → About phone → Build number seven times. In Settings → System → Developer options enable USB debugging. Connect the phone and approve the prompt.</p>
+          <div class="command"><code>adb devices</code><button type="button" class="copy" data-copy="adb devices" data-si="Copy කරන්න">Copy</button></div>
+          <p class="micro" data-si="Tools තියෙන්නේ මේ folder එකේ විතරක් නම් PowerShell වල .\\adb සහ .\\fastboot, macOS/Linux වල ./adb සහ ./fastboot භාවිත කරන්න. Phone එක device ලෙස පෙන්වන්න ඕන. unauthorized නම් phone එකේ prompt එක අනුමත කරන්න.">Use .\\adb and .\\fastboot in PowerShell, or ./adb and ./fastboot on macOS/Linux if the tools are in the current folder only. The phone should appear as device. If it shows unauthorized, approve the phone prompt.</p>
+        </div></article>
+        <article class="guide-step"><div class="step-number">02</div><div class="step-body">
+          <h3 data-si="Bootloader එක unlock කරන්න">Unlock the bootloader</h3>
+          <p data-si="Developer options වල OEM unlocking on කරන්න. Commands පිළිවෙළට run කර unlock කරන්න කලින් Fastboot ලැයිස්තුවේ phone එක තියෙනවද බලන්න. Volume buttons වලින් Unlock the bootloader තෝරලා Power button එකෙන් confirm කරන්න. Data මැකුණාට පස්සේ setup කරලා USB debugging ආයෙත් on කරන්න.">Turn on OEM unlocking in Developer options. Run the commands in order and check that Fastboot lists your phone before unlocking. Use the phone’s volume buttons to select Unlock the bootloader and the power button to confirm. After the wipe, finish setup and re-enable USB debugging.</p>
+          <div class="command"><code>adb reboot bootloader</code><button type="button" class="copy" data-copy="adb reboot bootloader" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot devices</code><button type="button" class="copy" data-copy="fastboot devices" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot flashing unlock</code><button type="button" class="copy" data-copy="fastboot flashing unlock" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot reboot</code><button type="button" class="copy" data-copy="fastboot reboot" data-si="Copy කරන්න">Copy</button></div>
+        </div></article>
+        <article class="guide-step"><div class="step-number">03</div><div class="step-body">
+          <h3 data-si="හරියටම ගැළපෙන Factory Image එක හොයන්න">Find the exact factory image</h3>
+          <p data-si="Settings → About phone → Build number වල තියෙන සම්පූර්ණ build එක suffix එකත් එක්ක දාන්න. Device codename එකත් තහවුරු කරන්න. Google ප්‍රසිද්ධ කරපු Factory Images මෙහි තියෙනවා. මෙහි නැති Beta හෝ Preview build එකකට ඒ release එකේ නිල ලැයිස්තුව බලන්න.">Enter the full installed build from Settings → About phone → Build number, including its suffix, and confirm the device codename. The catalog covers publicly listed Google factory images. For a beta or preview build absent here, use the official listing for that release.</p>
+          <div class="device-picker lookup-fields">
+            <label for="pixel-model" data-si="Pixel model එක">Pixel model</label>
+            <select id="pixel-model"><option value="" data-si="Pixel model එක තෝරන්න…">Choose your Pixel model…</option><option value="oriole">Pixel 6 (oriole)</option><option value="raven">Pixel 6 Pro (raven)</option><option value="bluejay">Pixel 6a (bluejay)</option><option value="panther">Pixel 7 (panther)</option><option value="cheetah">Pixel 7 Pro (cheetah)</option><option value="lynx">Pixel 7a (lynx)</option><option value="felix">Pixel Fold (felix)</option><option value="tangorpro">Pixel Tablet (tangorpro)</option><option value="shiba">Pixel 8 (shiba)</option><option value="husky">Pixel 8 Pro (husky)</option><option value="akita">Pixel 8a (akita)</option><option value="tokay">Pixel 9 (tokay)</option><option value="caiman">Pixel 9 Pro (caiman)</option><option value="komodo">Pixel 9 Pro XL (komodo)</option><option value="comet">Pixel 9 Pro Fold (comet)</option><option value="tegu">Pixel 9a (tegu)</option><option value="frankel">Pixel 10 (frankel)</option><option value="blazer">Pixel 10 Pro (blazer)</option><option value="mustang">Pixel 10 Pro XL (mustang)</option><option value="rango">Pixel 10 Pro Fold (rango)</option><option value="stallion">Pixel 10a (stallion)</option></select>
+            <label for="pixel-build" data-si="දැනට install කරලා තියෙන Android build number එක">Installed Android build number</label>
+            <input id="pixel-build" type="text" autocomplete="off" spellcheck="false" placeholder="CP4A.261205.008.B3">
+            <label for="pixel-firmware-variant" data-si="Google firmware variant එක">Google firmware variant</label>
+            <select id="pixel-firmware-variant" disabled></select>
+            <div id="pixel-firmware-status" role="status" aria-live="polite"></div>
+            <div id="firmware-download" hidden>
+              <p class="checksum" id="firmware-checksum"></p>
+              <a href="https://developers.google.com/android/images#legal" class="text-link" data-si="Google firmware කොන්දේසි සහ අනතුරු ඇඟවීම් කියවන්න">Read Google’s firmware terms and warnings</a>
+              <a id="pixel-firmware-link" class="button button-primary" rel="noopener noreferrer" data-si="Google Factory ZIP එක ගන්න">Download Google factory ZIP</a>
             </div>
-            <details class="device-table-details" id="kernelsu-compatibility-matrix">
-        <summary>KernelSU Next compatibility status — Pixel 6 to Pixel 10 / Kernel compatibility බලන්න</summary>
-        <p><strong>Important:</strong> Device model alone does not confirm KernelSU Next support. The current kernel, Android build, KernelSU Next release, installation method (LKM/GKI/custom kernel), and target partition must all be checked. An entry marked "Needs verification" is <em>not</em> a supported installation.</p>
-        <div style="display:grid;gap:8px;margin:14px 0">
-          <label for="ksu-kernel-version">Installed kernel version / Kernel version එක</label>
-          <input id="ksu-kernel-version" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 5.10.198-android..." style="width:100%;padding:10px;border:1px solid #648079;border-radius:9px;background:#10221f;color:#fff">
-          <label for="ksu-install-method">KernelSU Next installation method / Install කරන විදිහ</label>
-          <select id="ksu-install-method" style="padding:10px;border:1px solid #648079;border-radius:9px;background:#10221f;color:#fff">
-            <option value="">Not determined / තවම දන්නේ නැහැ</option>
-            <option value="lkm">LKM — only when Manager confirms support</option>
-            <option value="gki">GKI — verified compatible kernel required</option>
-            <option value="custom">Custom kernel — exact release/build required</option>
-          </select>
-          <p id="ksu-audit-result" class="micro" role="status" aria-live="polite">Select your model and enter kernel version to assess what must be verified before flashing.</p>
-        </div>
-        <div class="device-table-scroll"><table class="device-table"><thead><tr><th>Model</th><th>Codename</th><th>Magisk image (not KernelSU target)</th><th>KernelSU Next status</th></tr></thead><tbody id="kernelsu-matrix-body"></tbody></table></div>
-        <p class="micro">This table is a coverage and audit checklist, not a promise that every release supports every device. An installer-specific match is required before showing any KernelSU Next flashing command. / හැම device එකටම KernelSU Next වැඩ කරනවා කියලා මෙතැනින් තහවුරු කරන්නේ නැහැ.</p>
-      </details>
-      <details class="device-table-details"><summary>View Tensor Pixel image compatibility table</summary>
-              <div class="device-table-scroll"><table class="device-table">
-                <thead><tr><th>Device family</th><th>Examples / codenames</th><th>Magisk image</th></tr></thead>
-                <tbody>
-                  <tr><td>Pixel 6 / 6 Pro / 6a</td><td>oriole / raven / bluejay</td><td><code>boot.img</code></td></tr>
-                  <tr><td>Pixel 7 / 7 Pro / 7a</td><td>panther / cheetah / lynx</td><td><code>init_boot.img</code></td></tr>
-                  <tr><td>Pixel Fold / Pixel Tablet</td><td>felix / tangorpro</td><td><code>init_boot.img</code></td></tr>
-                  <tr><td>Pixel 8 / 8 Pro / 8a</td><td>shiba / husky / akita</td><td><code>init_boot.img</code></td></tr>
-                  <tr><td>Pixel 9 family</td><td>tokay / caiman / komodo / comet / tegu</td><td><code>init_boot.img</code></td></tr>
-                  <tr><td>Pixel 10 family</td><td>frankel / blazer / mustang / rango</td><td><code>init_boot.img</code></td></tr>
-                </tbody>
-              </table></div>
-            </details>
-            <ol>
-              <li>Open <strong>Settings → About phone → Build number</strong> and write down the <strong>entire</strong> installed build, including any suffix. Confirm your Pixel model and codename with the read-only commands below.</li>
-              <li>Open <a href="https://developers.google.com/android/images">Google’s official Pixel Factory Images</a>. Find the factory image for <strong>your exact device AND installed build</strong>, including the carrier variant or beta build where applicable. Stop if you cannot find an exact match.</li>
-              <li>Extract the outer factory ZIP, then the inner <code>image-&lt;codename&gt;-&lt;build&gt;.zip</code>. For <strong>Pixel 6, 6 Pro and 6a</strong>, extract <code>boot.img</code>. For <strong>Pixel 7 and newer</strong>, extract <code>init_boot.img</code>. Keep an untouched copy on your computer; do <strong>not</strong> run the factory flashing script.</li>
-              <li>Copy only the <strong>matching stock image for your device</strong> into the phone's Downloads folder. Continue with the Magisk or KernelSU Next section below. The KernelSU Next method additionally requires kernel and manager compatibility; do not assume its flash target is identical to Magisk's.</li>
-            </ol>
-            <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
-            <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
+            <noscript><a href="https://developers.google.com/android/images" data-si="Google Factory Images ලැයිස්තුවෙන් build එක හොයන්න">Find your build on Google’s factory image page</a></noscript>
           </div>
-        </article>
+          <details class="device-table-details">
+            <summary data-si="Device තොරතුරු සහ ZIP එකේ checksum පරීක්ෂා කරන්න">Confirm device details and check the ZIP checksum</summary>
+            <p data-si="Codename එක සහ සම්පූර්ණ build එක සසඳන්න. Release එක හඳුනාගන්න fingerprint එක උදව් වෙයි. KernelSU Next සඳහා kernel version එක ලියාගන්න.">Compare the codename and complete build. The fingerprint can help identify the release. Save the kernel version for KernelSU Next.</p>
+            <div class="command"><code>adb shell getprop ro.product.device</code><button type="button" class="copy" data-copy="adb shell getprop ro.product.device" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>adb shell getprop ro.build.fingerprint</code><button type="button" class="copy" data-copy="adb shell getprop ro.build.fingerprint" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>adb shell getprop ro.build.id</code><button type="button" class="copy" data-copy="adb shell getprop ro.build.id" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>adb shell uname -r</code><button type="button" class="copy" data-copy="adb shell uname -r" data-si="Copy කරන්න">Copy</button></div>
+            <p data-si="factory-image.zip වෙනුවට download කරපු ZIP එකේ නම දාන්න. Extract කරන්න කලින් ලැබෙන සම්පූර්ණ අගය Google දක්වා ඇති SHA-256 එක්ක සසඳන්න.">Replace factory-image.zip with your ZIP’s filename. Compare the full output to Google’s published SHA-256 before extracting.</p>
+            <p>Windows PowerShell</p><div class="command"><code>Get-FileHash -Algorithm SHA256 .\\factory-image.zip</code><button type="button" class="copy" data-copy="Get-FileHash -Algorithm SHA256 .\\factory-image.zip" data-si="Copy කරන්න">Copy</button></div>
+            <p>macOS</p><div class="command"><code>shasum -a 256 factory-image.zip</code><button type="button" class="copy" data-copy="shasum -a 256 factory-image.zip" data-si="Copy කරන්න">Copy</button></div>
+            <p>Linux</p><div class="command"><code>sha256sum factory-image.zip</code><button type="button" class="copy" data-copy="sha256sum factory-image.zip" data-si="Copy කරන්න">Copy</button></div>
+          </details>
+          <p data-si="Factory ZIP එක extract කරලා ඊට ඇතුළේ තියෙන image ZIP එක extract කරන්න. boot.img සහ init_boot.img තියෙනවා නම් original copies තියාගන්න. Images ගන්න flash-all script එක run කරන්න ඕන නැහැ.">Extract the factory ZIP, then the inner image zip. Keep untouched copies of boot.img and init_boot.img where supplied. Leave the flash-all script unused for image extraction.</p>
+        </div></article>
       </div>
-
-      <div class="method-switch" role="tablist" aria-label="Root method">
-        <button role="tab" aria-selected="true" aria-controls="magisk-panel" id="magisk-tab" data-tab="magisk-panel">Magisk <small>recommended for beginners</small></button>
-        <button role="tab" aria-selected="false" aria-controls="ksu-panel" id="ksu-tab" data-tab="ksu-panel">KernelSU Next <small>kernel-specific</small></button>
+      <div class="method-switch" role="tablist" aria-label="Root method" data-si-aria-label="Root කරන ක්‍රමය">
+        <button type="button" role="tab" aria-selected="true" aria-controls="magisk-panel" id="magisk-tab" data-si="Magisk">Magisk</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="ksu-panel" id="ksu-tab" tabindex="-1" data-si="KernelSU Next">KernelSU Next</button>
       </div>
-
       <div class="method-panel active" id="magisk-panel" role="tabpanel" aria-labelledby="magisk-tab">
-        <div class="method-header"><div><p class="eyebrow">Patch the exact matching stock image</p><h3>Magisk rooting — device-specific commands</h3></div><a class="button button-ghost" href="https://github.com/topjohnwu/Magisk/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
-        <ol class="plain-steps">
-          <li>In Magisk choose <strong>Install → Select and Patch a File</strong> (wording may vary with version). Select <strong><code class="target-image">the appropriate stock image</code></strong> from Downloads. Do not use an image patched on another device.</li>
-          <li>Copy the generated <code>magisk_patched-….img</code> back to your Platform-Tools folder. Name that copy <code class="magisk-name">magisk-patched.img</code> and preserve the stock file.</li>
-          <li>Reboot into Fastboot. Check that your device serial appears before flashing. <strong>The flash command below changes with the selected Pixel model.</strong> After reboot, open Magisk to verify root.</li>
-        </ol>
-        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
-        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
-        <div class="command"><code id="magisk-flash-command">Select your Pixel model above to reveal the correct flash command.</code><button class="copy" id="magisk-flash-copy" disabled>Copy</button></div>
-        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
-        <p class="micro">If the model is not listed or the installed factory image layout differs, stop and verify the official Magisk guide first. Never try the other partition as a guess.</p>
-        <p class="source-note">Source: <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" target="_blank" rel="noreferrer">Official Magisk installation guide</a>.</p>
+        <div class="method-header"><h3 data-si="ගැළපෙන Stock Image එක Magisk වලින් patch කරන්න">Patch the matching stock image in Magisk</h3><a href="https://github.com/topjohnwu/Magisk/releases/latest" class="button button-ghost" data-si="Magisk ගන්න">Download Magisk</a></div>
+        <ol class="plain-steps"><li data-si="Pixel 6, 6 Pro සහ 6a සඳහා boot.img භාවිත කරන්න. Selector එකේ අනිත් models සඳහා init_boot.img භාවිත කරන්න. ගැළපෙන Factory ZIP එකේ ඒ image එක තියෙනවද බලන්න.">Pixel 6, 6 Pro and 6a use boot.img. The other models in the selector use init_boot.img. Confirm the image exists in your matching factory ZIP.</li>
+<li data-si="Stock image එක ඒ phone එකේ Downloads වලට copy කරන්න. Magisk වල Install tap කර storage එකෙන් stock image එක තෝරන්න. Patched image එක Platform-Tools folder එකට copy කර පහළ පෙන්වන නම දාන්න.">Copy the stock image to Downloads on the same phone. In Magisk, tap Install and select the stock image from storage. Copy the patched result to the Platform-Tools folder and rename it as shown below.</li>
+<li data-si="Flash කරන්න කලින් current slot එක ලියාගන්න. Fastboot වලට phone එක පේනවද බලලා පහළ පෙන්වන image එක flash කර reboot කරන්න. Magisk ඇර installation status බලන්න. Root request එකක් grant කරලා පරීක්ෂා කරන්න.">Record the current slot before flashing. Check Fastboot sees the phone, flash the displayed image, and reboot. Open Magisk to confirm installation and grant one root request to verify.</li></ol>
+        <p id="pixel-result" class="device-result" role="status"></p>
+        <div class="command"><code>adb reboot bootloader</code><button type="button" class="copy" data-copy="adb reboot bootloader" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot devices</code><button type="button" class="copy" data-copy="fastboot devices" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot getvar current-slot</code><button type="button" class="copy" data-copy="fastboot getvar current-slot" data-si="Copy කරන්න">Copy</button></div>
+        <div class="command" id="magisk-flash-command-row" hidden><code id="magisk-flash-command"></code><button type="button" class="copy" data-copy-target="magisk-flash-command" data-si="Copy කරන්න">Copy</button></div>
+        <div class="command"><code>fastboot reboot</code><button type="button" class="copy" data-copy="fastboot reboot" data-si="Copy කරන්න">Copy</button></div>
+        <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" class="text-link" data-si="Magisk නිල installation guide එක">Official Magisk installation guide</a>
       </div>
-
       <div class="method-panel" id="ksu-panel" role="tabpanel" aria-labelledby="ksu-tab" hidden>
-        <div class="method-header"><div><p class="eyebrow">Kernel-specific procedure — not interchangeable with Magisk</p><h3>KernelSU Next: confirm your LKM or GKI installation method</h3></div><a class="button button-ghost" href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Official download</a></div>
-        <p><strong>Pixel 6 / 6 Pro / 6a walkthrough:</strong> These Tensor G1 devices use <code>boot.img</code> for their stock boot image. KernelSU Next support is determined by the <em>installed kernel and installation mode</em>, not just the Pixel model. Follow the checks below before changing any partition.</p>
-        <ol class="plain-steps">
-          <li><strong>Back up everything and unlock the bootloader</strong> using the steps above. Unlocking wipes data. On the phone, enable USB debugging again after setup.</li>
-          <li><strong>Identify your device and kernel:</strong> connect with ADB, run the three commands below and confirm <code>oriole</code> (Pixel 6), <code>raven</code> (6 Pro) or <code>bluejay</code> (6a). Write down the complete build and kernel version.</li>
-          <li><strong>Download the exact stock firmware:</strong> from Google's Pixel Factory Images page, download the package matching your model and currently installed build. Extract the nested image ZIP and save an untouched <code>boot.img</code> on your computer. Do not use <code>init_boot.img</code> on these three models.</li>
-          <li><strong>Install KernelSU Next Manager</strong> from the project's official release page. Open it and inspect the installation status and available methods. An app installation alone does not root the device.</li>
-          <li><strong>Choose the supported route:</strong> if Manager offers a compatible <em>LKM installation / patch image</em> option for your kernel, choose the untouched <code>boot.img</code> when the installer explicitly requests a boot image and follow its displayed patching prompts. If LKM is unavailable, do not force it: a compatible device-specific GKI/custom kernel must be obtained or built for the exact device/kernel requirements. A generic boot image is unsafe.</li>
-          <li><strong>Verify the generated image and target:</strong> only if the installer explicitly produced a patched <code>boot.img</code> intended for the <code>boot</code> partition on your exact build, copy it to Platform-Tools as <code>ksun-patched-boot.img</code>. The example command below is <em>conditional</em>; it is not valid for an arbitrary KernelSU Next kernel package.</li>
-          <li><strong>Flash and test:</strong> reboot to bootloader, confirm the device is detected, flash only the verified boot image, reboot, and open Manager. Confirm it reports KernelSU Next working before granting root to any app. If it does not, restore the matching original boot image using the recovery command below.</li>
-        </ol>
-        <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
-        <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
-        <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
-        <p><strong>Conditional flash — Pixel 6 / 6 Pro / 6a only, and only after Manager confirms a compatible patched boot image:</strong></p>
-        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
-        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
-        <div class="command"><code>fastboot flash boot ksun-patched-boot.img</code><button class="copy" data-copy="fastboot flash boot ksun-patched-boot.img">Copy</button></div>
-        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
-        <p><strong>Pixel 6-series recovery (if you modified only boot):</strong> restore the untouched <code>boot.img</code> from the exact installed build. Do not relock the bootloader while modified.</p>
-        <div class="command"><code>fastboot flash boot boot.img</code><button class="copy" data-copy="fastboot flash boot boot.img">Copy</button></div>
-        <div class="warning caution"><span>!</span><div><strong>Do not treat this as universal KernelSU Next compatibility.</strong><p>Pixel 6-family support and LKM availability vary by Android build, kernel and KernelSU Next release. If Manager reports unsupported or does not identify a valid installation target, stop rather than guessing. Pixel 7 and newer require their own verified kernel-specific procedure. Switching from Magisk requires returning modified boot components to stock first.</p></div></div>
-        <h4>Pixel 7, 8, 9 and 10 series — KernelSU Next installation</h4>
-        <p>These generations normally use <code>init_boot.img</code> for <strong>Magisk</strong>. However, <strong>KernelSU Next does not automatically install to <code>init_boot</code></strong>: its LKM, GKI or custom-kernel method may modify <code>boot</code> or another explicitly specified target. Never infer a KernelSU Next flash partition from Magisk's instructions.</p>
-        <ol class="plain-steps">
-          <li><strong>Prepare:</strong> back up the phone, unlock its bootloader, enable USB debugging, and install current Android Platform-Tools. Unlocking erases user data.</li>
-          <li><strong>Identify the exact phone and kernel:</strong> run the commands below and record the codename, full build number and kernel version. Match the selected model in the device selector above.</li>
-          <li><strong>Save matching firmware images:</strong> download Google's factory image for that exact model and installed build. Extract and retain untouched copies of <code>boot.img</code> and <code>init_boot.img</code> where supplied. Do not flash an image from a different build.</li>
-          <li><strong>Check KernelSU Next support:</strong> install the official KernelSU Next Manager APK, open it and check whether the installed kernel supports LKM or requires a compatible GKI/custom kernel. Stop if the manager reports unsupported and no verified device-specific kernel exists.</li>
-          <li><strong>For a supported LKM path:</strong> follow the Manager's install/patch-image workflow. Select the <em>specific stock image requested by that workflow</em>; do not automatically select <code>init_boot.img</code>. Save the resulting patched image and note its explicit destination partition.</li>
-          <li><strong>For a GKI/custom-kernel path:</strong> obtain a kernel built for the exact device, kernel compatibility requirements and Android build. Follow that kernel's documented image/partition requirements. Do not substitute a generic kernel image.</li>
-          <li><strong>Flash only after confirming the target:</strong> reboot to bootloader and check <code>fastboot devices</code>. Use the conditional command examples below <em>only if the installer explicitly identifies that partition and the corresponding output image</em>. Do not run both commands.</li>
-          <li><strong>Verify and recover:</strong> reboot, open KernelSU Next Manager, confirm the working status and test a root request. If boot fails, restore the untouched image to the <em>same partition you modified</em> using the exact matching firmware. Never relock while modified.</li>
-        </ol>
-        <div class="command"><code>adb shell getprop ro.product.device</code><button class="copy" data-copy="adb shell getprop ro.product.device">Copy</button></div>
-        <div class="command"><code>adb shell getprop ro.build.id</code><button class="copy" data-copy="adb shell getprop ro.build.id">Copy</button></div>
-        <div class="command"><code>adb shell uname -r</code><button class="copy" data-copy="adb shell uname -r">Copy</button></div>
-        <div class="command"><code>adb reboot bootloader</code><button class="copy" data-copy="adb reboot bootloader">Copy</button></div>
-        <div class="command"><code>fastboot devices</code><button class="copy" data-copy="fastboot devices">Copy</button></div>
-        <p><strong>Example A — only when KernelSU Next explicitly outputs a patched boot image for the boot partition:</strong></p>
-        <div class="command"><code>fastboot flash boot ksun-patched-boot.img</code><button class="copy" data-copy="fastboot flash boot ksun-patched-boot.img">Copy</button></div>
-        <p><strong>Example B — only when KernelSU Next explicitly outputs a patched init_boot image for the init_boot partition:</strong></p>
-        <div class="command"><code>fastboot flash init_boot ksun-patched-init_boot.img</code><button class="copy" data-copy="fastboot flash init_boot ksun-patched-init_boot.img">Copy</button></div>
-        <div class="command"><code>fastboot reboot</code><button class="copy" data-copy="fastboot reboot">Copy</button></div>
-        <div class="warning caution"><span>!</span><div><strong>Critical distinction:</strong><p>Pixel 7–10 <code>init_boot.img</code> is the usual Magisk patch target, <em>not a universal KernelSU Next target</em>. The correct KernelSU Next image and partition must be confirmed by the selected installer or kernel release. Flashing to the wrong partition can cause a bootloop.</p></div></div>
-        <p class="source-note"><a href="https://github.com/KernelSU-Next/KernelSU-Next" target="_blank" rel="noreferrer">KernelSU Next project</a> · <a href="https://github.com/KernelSU-Next/KernelSU-Next/releases/latest" target="_blank" rel="noreferrer">Current releases</a></p>
-      </div>
-
-      <details class="method-panel"><summary><strong>Recover if the phone hangs at boot</strong></summary>
-        <p>Return to the bootloader and restore <strong>only the partition you actually modified</strong> using the <strong>original stock image from the exact installed build</strong>. The recovery command below follows your selected device's <em>Magisk</em> partition convention; a KernelSU Next GKI/custom-kernel installation may require a different restore procedure. Review Google's <a href="https://developers.google.com/android/images">model-specific recovery and anti-rollback instructions</a> before attempting full firmware restoration. Do not relock a modified device.</p>
-        <div class="command"><code id="root-restore-command">Select your Pixel model above to reveal its Magisk image restore command.</code><button class="copy" id="root-restore-copy" disabled>Copy</button></div>
-      </details>
-    </section>
-
-    <section class="integrity-section" id="integrity">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Play Integrity</p>
-          <h2>Read the verdict before trying to change it.</h2>
-          <p class="section-lede">Play Integrity is a server-side attestation system, not a one-time SafetyNet switch. Google and app developers can change enforcement, so a module combination that works today may stop later.</p>
-        </div>
-        <div class="verdict-row">
-          <article><span class="verdict basic">B</span><h3>Basic</h3><p>Weakest optional device label. An unlocked bootloader can still qualify in some cases.</p></article>
-          <article><span class="verdict device">D</span><h3>Device</h3><p>On Android 13+, Google documents hardware-backed proof of a locked bootloader and certified OS.</p></article>
-          <article><span class="verdict strong">S</span><h3>Strong</h3><p>Adds a recent security-update requirement on Android 13+. Do not treat it as guaranteed on a rooted phone.</p></article>
-        </div>
-        <div class="integrity-layout">
-          <article class="check-card">
-            <h3>Check the official result</h3>
-            <ol>
-              <li>Open Play Store → profile → Settings → About.</li>
-              <li>Tap <strong>Play Store version</strong> seven times.</li>
-              <li>Open General → Developer options → Play Integrity.</li>
-              <li>Tap <strong>Check integrity</strong> and save the exact labels.</li>
-            </ol>
-            <a class="text-link" href="https://developer.android.com/google/play/integrity/additional-tools#check-device" target="_blank" rel="noreferrer">Google’s official check instructions</a>
-          </article>
-          <div class="module-table-wrap">
-            <table class="module-table">
-              <caption>Play Integrity modules by root manager · checked 4 December 2026</caption>
-              <thead><tr><th>Project</th><th>Use and compatibility</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><th colspan="3" scope="rowgroup">Magisk setup in this guide</th></tr>
-                <tr><td><a href="https://github.com/MeowDump/Integrity-Box" target="_blank" rel="noreferrer">IntegrityBox v50</a></td><td>Magisk-compatible Play Integrity toolkit with a bundled TrickyStoreOOS component. Its current upstream documents a separate stock Pixel ROM setup and a Zygisk provider requirement for its standard setup.</td><td><a href="https://github.com/MeowDump/Integrity-Box/releases/tag/v50">Upstream release notes</a></td></tr>
-                <tr><td><a href="https://github.com/5ec1cff/TrickyStore" target="_blank" rel="noreferrer">Tricky Store 1.4.1</a></td><td>Separate Android 10+ key-attestation module. IntegrityBox upstream says its bundled component disables itself when separate Tricky Store is enabled, so a second install is optional.</td><td><a href="https://github.com/5ec1cff/TrickyStore/releases/tag/1.4.1">Upstream release notes</a></td></tr>
-              </tbody>
-              <tbody>
-                <tr><th colspan="3" scope="rowgroup">KernelSU Next setup in this guide</th></tr>
-                <tr><td><a href="https://github.com/PerformanC/ReZygisk">ReZygisk</a></td><td>The Zygisk provider for this setup. Check the project’s release notes for your Android build and use one Zygisk provider at a time.</td><td><a href="https://github.com/PerformanC/ReZygisk/releases">Upstream releases</a></td></tr>
-                <tr><td>AlwaysStrong</td><td>The Play Integrity module for this setup. Check the exact variant and its requirements against the maintainer’s release notes before installing.</td><td>Canonical release download unverified</td></tr>
-              </tbody>
-            </table>
-            <p class="module-note">The rows show the setups covered by this guide. Upstream support for individual modules can include other root managers. Use the Play Store check to verify the verdict on your device.</p>
+        <div class="method-header"><h3 data-si="ඔයාගේ kernel එකට KernelSU Next install කරන්න">Install KernelSU Next for your kernel</h3><a href="https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2" class="button button-ghost" data-si="KernelSU Next v3.4.2 ගන්න">KernelSU Next v3.4.2</a></div>
+        <p data-si="v3.4.2 standard Manager APK එක install කරන්න. වෙන root manager එකකින් මාරු වෙනවා නම් කලින් වෙනස් කරපු stock images මුලින් restore කරන්න. දැනට install කරපු build එක සහ Android kernel branch එකත් kernel major/minor version එකත් එකතු වුණු KMI එක ගළපන්න.">Install the standard Manager APK from v3.4.2. If changing from another root manager, restore its modified stock images first. Match the device’s installed build and KMI, which combines the Android kernel branch and kernel major/minor version.</p>
+        <div class="command"><code>adb shell uname -r</code><button type="button" class="copy" data-copy="adb shell uname -r" data-si="Copy කරන්න">Copy</button></div>
+        <div class="device-picker lookup-fields">
+          <label for="ksu-kernel-version" data-si="uname -r වලින් ලැබෙන සම්පූර්ණ kernel version එක">Full kernel version from uname -r</label>
+          <input id="ksu-kernel-version" type="text" autocomplete="off" spellcheck="false" placeholder="5.10.209-android12-9-…">
+          <label for="ksu-install-method" data-si="Install කරන ක්‍රමය">Installation method</label>
+          <select id="ksu-install-method">
+            <option value="" data-si="Manager හෝ kernel release එකෙන් තහවුරු කළ ක්‍රමය තෝරන්න">Choose the method confirmed by Manager or the kernel release</option>
+            <option value="lkm" data-si="LKM · Stock ramdisk image එක patch කරන්න">LKM · Patch the stock ramdisk image</option>
+            <option value="gki" data-si="GKI · Release එකට ගැළපෙන replacement kernel එක">GKI · Release-matched replacement kernel</option>
+            <option value="custom" data-si="Custom kernel · Device සහ build එකට අදාළ release එක">Custom kernel · Device and build-specific release</option>
+          </select>
+          <div id="ksu-audit-result" aria-live="polite" role="status"></div>
+          <div id="ksu-confirmation" hidden>
+            <label for="ksu-target" data-si="Manager patch ක්‍රියාවලියෙන් තහවුරු කළ stock image එක">Stock image confirmed by the Manager patch workflow</label>
+            <select id="ksu-target">
+              <option value="" data-si="තහවුරු කරපු image එක තෝරන්න">Choose the confirmed image</option><option value="boot">boot.img</option><option value="init_boot">init_boot.img</option>
+            </select>
+            <label class="confirmation"><input id="ksu-confirmed" type="checkbox"> <span data-si="මේ phone එකේ Manager එක LKM support කරනවා. හරියටම ගැළපෙන මේ stock image එක patch කිරීම සාර්ථක වුණා.">Manager supports LKM on this phone, and I patched this exact stock image successfully.</span></label>
           </div>
         </div>
-        <div class="warning danger"><span>!</span><div><strong>Never download or share random keyboxes.</strong><p>Private attestation keys can be compromised or revoked. A syntactically valid or self-signed file does not establish Strong Integrity, and modules do not make banking or wallet apps safe or compatible.</p></div></div>
+        <div id="ksu-lkm-commands" hidden>
+          <p data-si="Manager output එකට flash command එකේ තියෙන නම දාන්න. Active slot එක ලියාගන්න. තහවුරු කරපු partition එක විතරක් flash කර reboot කරන්න. Manager වල LKM status බලලා Superuser request එකක් පරීක්ෂා කරන්න.">Rename the Manager output as shown in the flash command. Record the active slot, flash only the confirmed partition, then reboot. Verify the installed LKM status in Manager and test a Superuser request.</p>
+          <div class="command"><code>adb reboot bootloader</code><button type="button" class="copy" data-copy="adb reboot bootloader" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot devices</code><button type="button" class="copy" data-copy="fastboot devices" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot getvar current-slot</code><button type="button" class="copy" data-copy="fastboot getvar current-slot" data-si="Copy කරන්න">Copy</button></div>
+          <div class="command" id="ksu-flash-command-row" hidden><code id="ksu-flash-command"></code><button type="button" class="copy" data-copy-target="ksu-flash-command" data-si="Copy කරන්න">Copy</button></div>
+          <div class="command"><code>fastboot reboot</code><button type="button" class="copy" data-copy="fastboot reboot" data-si="Copy කරන්න">Copy</button></div>
+          <h3 data-si="Boot වෙන්නේ නැත්නම් original image එක restore කරන්න">Restore the original image if boot fails</h3>
+          <p data-si="Fastboot වලට ඇවිත් කලින් වෙනස් කරපු slot එකමද බලන්න. ගැළපෙන build එකේ original image එක restore කරලා reboot කරන්න.">Return to Fastboot and verify the same slot you changed. Restore the untouched image from the matching build, then reboot.</p>
+          <div class="command" id="ksu-restore-command-row" hidden><code id="ksu-restore-command"></code><button type="button" class="copy" data-copy-target="ksu-restore-command" data-si="Copy කරන්න">Copy</button></div>
+        </div>
+        <details class="device-table-details">
+          <summary data-si="GKI සහ Custom Kernel install කිරීමට පෙර පරීක්ෂා කරන්න">GKI and custom-kernel installation checks</summary>
+          <ol class="plain-steps"><li data-si="GKI සඳහා device එක, KMI සහ දැනට තියෙන security patch එකට පැහැදිලිව සහාය දෙන release එකක් හොයන්න. Custom kernel සඳහා සම්පූර්ණ Android build එක සහ release එකේ device codename එකත් ගළපන්න. KernelSU Next v3.4.2 එකේ LKM files සහ Manager APK තියෙනවා. GKI හෝ Custom Kernel සඳහා වෙනම ගැළපෙන kernel release එකක් භාවිත කරන්න.">For GKI, find a release that explicitly supports your exact device, KMI and current security patch. For a custom kernel, also match the full installed Android build and the publisher’s supported device codename. KernelSU Next v3.4.2 publishes LKM artifacts and a Manager APK. Use a separate compatible kernel release for a GKI or custom-kernel install.</li>
+<li data-si="Release එක වෙනස් කරන හැම partition එකකම stock copy තියාගන්න. Exact build එකට publisher දීපු flash කරන්න සූදානම් boot.img එකක් නම් ඒක boot partition එකට යනවා. AnyKernel3 ZIP එකකට release එක සඳහන් කරන recovery හෝ rooted installer එක විතරක් භාවිත කරන්න. තවත් partitions අවශ්‍ය නම් ඒ release එකේ order සහ slot උපදෙස් අනුගමනය කරන්න.">Keep stock copies of every partition the release changes. A replacement kernel goes in boot when its publisher supplies a ready-to-flash boot.img for your exact build. For an AnyKernel3 ZIP, use only the recovery or rooted installer specified by that release. If the release requires additional partitions, follow that release’s order and slot instructions.</li>
+<li data-si="Reboot කළාට පස්සේ KernelSU Next Manager එකේ integration එක active ද බලලා root request එකක් පරීක්ෂා කරන්න. Boot වෙන්නේ නැත්නම් release එකේ recovery උපදෙස් අනුව ඒ build සහ slot එකට ගැළපෙන original images restore කරන්න.">After reboot, check that KernelSU Next Manager reports an active integration and test a root request. If boot fails, use the release’s recovery steps to restore every changed partition from that installed build and slot.</li></ol>
+        </details>
       </div>
+      <details class="method-panel" id="kernelsu-compatibility-matrix">
+        <summary data-si="Device image සහ KernelSU Next compatibility වගුව">Device images and KernelSU Next compatibility</summary>
+        <p data-si="Magisk සඳහා සාමාන්‍ය stock image එක මේ වගුවේ පෙන්වනවා. KernelSU Next LKM සඳහා KernelSU Next tab එකේ ඔයාගේ build එක සහ kernel version එක දාන්න.">The table shows each device’s Magisk image. For KernelSU Next LKM, enter the installed build and kernel version in the KernelSU Next tab.</p>
+        <div class="device-table-scroll"><table class="device-table">
+          <thead><tr><th scope="col" data-si="Pixel model එක">Pixel model</th><th scope="col" data-si="Magisk stock image එක">Magisk stock image</th><th scope="col" data-si="KernelSU Next සඳහා තහවුරු කරන්න">KernelSU Next checks</th></tr></thead>
+          <tbody id="kernelsu-matrix-body"></tbody>
+        </table></div>
+      </details>
+      <details class="method-panel" id="recovery">
+        <summary data-si="Bootloop එකකින් recover වෙන්න">Recover from a bootloop</summary>
+        <p data-si="Phone එක off කර Volume Down + Power ඔබා Fastboot වලට යන්න. වෙනස් කළ device එක සහ slot එක බලන්න. ඒ partition එකටම හරියටම ගැළපෙන build එකේ original image එක restore කරන්න. පහළ command එක Magisk වෙනසකටයි. KernelSU Next recovery ඒ tab එකේ තියෙනවා.">With the phone off, hold Volume Down + Power to enter Fastboot. Check the device and slot you modified. Restore the original image from the exact installed build to that partition. The command below is for a Magisk-only change. KernelSU Next recovery is in its own tab.</p>
+        <div class="command"><code>fastboot devices</code><button type="button" class="copy" data-copy="fastboot devices" data-si="Copy කරන්න">Copy</button></div>
+<div class="command"><code>fastboot getvar current-slot</code><button type="button" class="copy" data-copy="fastboot getvar current-slot" data-si="Copy කරන්න">Copy</button></div>
+        <div class="command" id="root-restore-command-row" hidden><code id="root-restore-command"></code><button type="button" class="copy" data-copy-target="root-restore-command" data-si="Copy කරන්න">Copy</button></div>
+        <div class="command"><code>fastboot reboot</code><button type="button" class="copy" data-copy="fastboot reboot" data-si="Copy කරන්න">Copy</button></div>
+        <p data-si="සම්පූර්ණ restore එකකට Google recovery උපදෙස් බලන්න. Anti-rollback සහ slots දෙකටම දී ඇති උපදෙස් අනුගමනය කරන්න. Bootloader lock කිරීමට කලින් අලුත්වැඩියා කළ stock firmware එක boot වෙනවද බලන්න. Lock කරද්දීත් data මැකෙනවා.">For full restoration use Google’s recovery guidance, including anti-rollback and both-slot precautions. Confirm that fully stock firmware boots before considering relocking. Relocking also wipes data.</p>
+        <a href="https://developers.google.com/android/images" class="text-link" data-si="Google Factory Image recovery උපදෙස්">Google factory-image recovery guidance</a>
+      </details>
     </section>
-
-    <section class="guide shell" id="fiveg">
-      <div class="section-heading">
-        <p class="eyebrow">5G outside supported markets</p>
-        <h2>Configure, patch only if needed, then prove the connection.</h2>
-        <p class="section-lede">Pixel IMS 5G can remove some device-side restrictions. It cannot create coverage, carrier provisioning, supported bands or network acceptance.</p>
+    <section class="integrity-section" id="integrity"><div class="shell">
+      <div class="section-heading"><p class="eyebrow" data-si="Play Integrity">Play Integrity</p><h2 data-si="Phone එකේ Play Integrity verdict එක බලන්න">Check the verdict on your phone</h2><p class="section-lede" data-si="Google server එකෙන් Integrity තීරණය කරනවා. Configuration එක අනුව rooted phones වල verdict වෙනස් වෙන්න පුළුවන්. එක් එක් app එකේ අවශ්‍යතාත් වෙනස්.">Google evaluates integrity on its servers. Rooted phones can return different verdicts depending on their configuration, and individual apps can enforce different requirements.</p></div>
+      <div class="verdict-row">
+        <article><h3 data-si="Basic">Basic</h3><p data-si="අඩුම optional device integrity label එක. සමහර unlocked devices මේකට සුදුසු වෙනවා.">The lowest optional device integrity label. An unlocked device can sometimes qualify.</p></article>
+        <article><h3 data-si="Device">Device</h3><p data-si="Android 13 ඉඳන් Google කියන්නේ locked Bootloader එකක් සහ certified OS එකක් සඳහා hardware-backed proof අවශ්‍ය බවයි.">On Android 13 and later, Google documents hardware-backed proof of a locked bootloader and certified OS.</p></article>
+        <article><h3 data-si="Strong">Strong</h3><p data-si="Android 13 ඉඳන් Strong සඳහා මෑත security updates ද අවශ්‍යයි.">On Android 13 and later, Strong also requires recent security updates.</p></article>
       </div>
-      <div class="fiveg-flow">
-        <article><span>01</span><div><h3>Install the current public APK</h3><p>Use the repository’s latest release. If Android rejects an update, the installed test build may use a different signing key.</p><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" target="_blank" rel="noreferrer">Latest release</a></div></article>
-        <article><span>02</span><div><h3>Choose access</h3><p><strong>Shizuku</strong> supports Android-side IMS/radio settings. <strong>Root</strong> also enables privileged diagnostics and reversible vendor modem patches.</p></div></article>
-        <article><span>03</span><div><h3>Return to a safe baseline</h3><p>Select the correct SIM, Automatic bands, and a normal LTE + NR preference. Avoid NR-only while testing; it can remove calls, SMS or data.</p></div></article>
-        <article><span>04</span><div><h3>Run “Fix 5G on this device”</h3><p>Review every proposed change. With root, install only the patch the app identifies, reboot when requested, and require the app to report the patch as active.</p></div></article>
-        <article><span>05</span><div><h3>Verify active NR</h3><p>Open Network or run Field Test during mobile data. Look for connected NR or a serving NR carrier. A 5G icon, “NR available,” a capability list or a mounted patch is not proof.</p></div></article>
-      </div>
-      <div class="proof-grid">
-        <article><p class="eyebrow">Not proof</p><h3>5G icon</h3><p>The status bar can reflect carrier configuration or availability while data remains on LTE.</p></article>
-        <article><p class="eyebrow">Not proof</p><h3>Patch active</h3><p>This confirms the file is mounted—not that the network accepted an NR leg.</p></article>
-        <article class="proof"><p class="eyebrow">Useful evidence</p><h3>Serving NR</h3><p>Connected NR state or matching current serving NR/physical-channel evidence during traffic.</p></article>
-      </div>
-      <div class="warning caution"><span>↶</span><div><strong>If service disappears</strong><p>Restore Automatic bands, use the app’s Undo/recovery controls, remove the staged patch if necessary, and reboot. After a firmware update, revalidate rather than assuming an old overlay is still correct.</p></div></div>
-    </section>
-
-    <section class="troubleshooting" id="troubleshooting">
-      <div class="shell">
-        <div class="section-heading compact"><p class="eyebrow">Troubleshooting</p><h2>Start with the simplest evidence.</h2></div>
-        <div class="faq-list">
-          <details><summary>Root access is not connecting <span>+</span></summary><div><p>Open Magisk or KernelSU Next and confirm Pixel IMS 5G has Superuser permission. Retry after the manager shows an allow rule. On KernelSU Next, confirm the kernel integration itself is active; installing only the manager app is not enough.</p></div></details>
-          <details><summary>The patch says installed but not active <span>+</span></summary><div><p>Read the app’s boot-mount status, reboot if installation requested it, and use “Revalidate for this firmware” after an OTA. An installed module entry does not prove that the vendor file is mounted in the modem process.</p></div></details>
-          <details><summary>I see 5G, but measurements are LTE <span>+</span></summary><div><p>Run Network/Field Test with active data. Check for connected NR or a serving NR carrier for the selected SIM. Keep bands automatic and compare at a known 5G location; do not borrow readings from another SIM.</p></div></details>
-          <details><summary>The APK will not update <span>+</span></summary><div><p>Android requires the same signing certificate. A locally signed test APK cannot be updated by the public release unless both use the same key. Preserve app data before considering an uninstall.</p></div></details>
-          <details><summary>Play Integrity changed after an update <span>+</span></summary><div><p>Record the exact official verdict, module versions, Android build and security patch. Check each project’s current upstream notes. Do not stack random modules or keyboxes; revert one change at a time.</p></div></details>
+      <div class="integrity-layout">
+        <article class="check-card"><h3 data-si="නිල check එක කරන්න">Run the official check</h3>
+          <ol class="plain-steps"><li data-si="Play Store → profile → Settings → About අරින්න.">Open Play Store → profile → Settings → About.</li>
+<li data-si="Play Store version හත් වතාවක් tap කරන්න.">Tap Play Store version seven times.</li>
+<li data-si="General → Developer options → Play Integrity වල Check integrity tap කර ලැබෙන labels ලියාගන්න.">Open General → Developer options → Play Integrity, tap Check integrity, and record the exact labels.</li></ol>
+          <a href="https://developer.android.com/google/play/integrity/additional-tools#check-device" class="text-link" data-si="Google නිල check උපදෙස්">Google’s check instructions</a>
+        </article>
+        <div class="module-table-wrap">
+          <table class="module-table"><caption data-si="මේ මාර්ගෝපදේශයේ තියෙන modules">Modules covered by this guide</caption>
+            <thead><tr><th data-si="Project එක">Project</th><th data-si="ගැළපීම ගැන විස්තර">Compatibility notes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://github.com/MeowDump/Integrity-Box">IntegrityBox</a></th><td data-si="Magisk setup එක. IntegrityBox එක්ක TrickyStoreOOS ඇතුළත්. Install කරන්න කලින් maintainer දක්වා ඇති Pixel ROM සහ Zygisk requirements බලන්න.">Magisk setup. IntegrityBox bundles TrickyStoreOOS. Check the maintainer’s Pixel ROM and Zygisk requirements before installing.</td></tr>
+<tr><th scope="row"><a href="https://github.com/5ec1cff/TrickyStore">Tricky Store</a></th><td data-si="Magisk setup එකට optional standalone module එකක්. වෙනම Tricky Store enable කළාම bundled component එක වැඩ කරන හැටි IntegrityBox documentation එකේ තියෙනවා.">Optional standalone module for the Magisk setup. IntegrityBox documents how its bundled component behaves when standalone Tricky Store is enabled.</td></tr>
+<tr><th scope="row"><a href="https://github.com/PerformanC/ReZygisk/releases">ReZygisk</a></th><td data-si="KernelSU Next setup එකේ Zygisk provider එක. එක වෙලාවකට ගැළපෙන provider එකක් විතරක් use කරන්න.">Zygisk provider for the KernelSU Next setup. Use one compatible provider at a time.</td></tr>
+<tr><th scope="row">AlwaysStrong</th><td data-si="KernelSU Next setup එකේ සඳහන් module එක. එහි නිල release එක තහවුරු කරලා නැහැ.">Referenced in the KernelSU Next setup. Its canonical release has not been verified.</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </section>
-
-    <section class="sources shell" id="sources">
-      <div class="section-heading compact"><p class="eyebrow">Primary sources</p><h2>Keep the guide current at the source.</h2></div>
-      <div class="source-grid">
-        <a href="https://github.com/barrylk/Pixel-IMS-5G" target="_blank" rel="noreferrer"><strong>Pixel IMS 5G</strong><span>App, releases and device notes</span></a>
-        <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noreferrer"><strong>Android Platform-Tools</strong><span>Official adb and fastboot</span></a>
-        <a href="https://developers.google.com/android/images" target="_blank" rel="noreferrer"><strong>Pixel factory images</strong><span>Matching images and warnings</span></a>
-        <a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" target="_blank" rel="noreferrer"><strong>Magisk installation</strong><span>Official patch-and-flash guide</span></a>
-        <a href="https://kernelsu-next.github.io/webpage/pages/installation.html" target="_blank" rel="noreferrer"><strong>KernelSU Next</strong><span>Official installation documentation</span></a>
-        <a href="https://developer.android.com/google/play/integrity/verdicts" target="_blank" rel="noreferrer"><strong>Play Integrity verdicts</strong><span>Google’s current definitions</span></a>
+      <div class="warning caution"><span aria-hidden="true">!</span><div><strong data-si="කරපු වෙනස්කම් ලියා තියාගන්න">Keep a record of each change</strong><p data-si="Android build, security patch, module versions සහ verdict එක ලියා තියාගන්න. Maintainer releases භාවිත කරන්න. නාඳුනන හෝ share කරපු attestation keys භාවිත කරන්න එපා. ඔයාට අවශ්‍ය app එක වෙනම පරීක්ෂා කරන්න.">Record the Android build, security patch, module versions and verdict. Use maintainer releases and avoid unknown or shared attestation keys. Check the specific app you rely on separately.</p></div></div>
+    </div></section>
+    <section class="guide shell" id="fiveg">
+      <div class="section-heading"><p class="eyebrow" data-si="5G නිල වශයෙන් සහාය නැති රටවල">5G outside supported markets</p><h2 data-si="5G සකස් කර active NR තහවුරු කරන්න">Configure 5G and verify active NR</h2><p class="section-lede" data-si="Pixel IMS 5G app එකට phone එකේ support කරන settings වෙනස් කරන්න පුළුවන්. සම්බන්ධතාවය සඳහා ගැළපෙන bands, carrier provisioning, coverage සහ network එකේ සහායත් අවශ්‍යයි.">Pixel IMS 5G can change supported settings on the device. A working connection also requires compatible bands, carrier provisioning, coverage and network acceptance.</p></div>
+      <div class="fiveg-flow">
+        <article><h3 data-si="Public APK එක install කරන්න">Install the public APK</h3><p data-si="අලුත්ම නිල release එක ගන්න. වෙන key එකකින් sign කරපු test build එකක් public release එකෙන් කෙළින්ම update කරන්න බැහැ.">Get the latest official release. A test build signed with a different key cannot be updated in place by the public release.</p><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release එක">Latest release</a></article>
+        <article><h3 data-si="Shizuku හෝ Root තෝරන්න">Choose Shizuku or root</h3><p data-si="Android-side settings සඳහා Shizuku පටන් අරන් app එකට access දෙන්න. Vendor patches සඳහා root manager එකෙන් Pixel IMS 5G app එකට Superuser access දෙන්න.">Start Shizuku and grant the app access for supported Android-side controls. For vendor patches, grant Pixel IMS 5G Superuser access in your root manager.</p></article>
+        <article><h3 data-si="මුලින් සාමාන්‍ය Settings දාන්න">Set a baseline</h3><p data-si="නිවැරදි SIM එක, Automatic bands සහ LTE + NR preference එක තෝරන්න. NR-only දැම්මොත් calls, SMS හෝ data නැති වෙන්න පුළුවන්.">Select the correct SIM, Automatic bands, and an LTE + NR preference. NR-only can interrupt calls, SMS or data.</p></article>
+        <article><h3 data-si="“Fix 5G on this device” run කරන්න">Run “Fix 5G on this device”</h3><p data-si="App එක යෝජනා කරන වෙනස්කම් බලන්න. App එක හඳුනාගත් patch එක විතරක් apply කරන්න. ඉල්ලුවොත් reboot කරලා patch එක active ද බලන්න.">Review the proposed changes. Apply only the patch the app identifies. Reboot if prompted and check that the patch is active.</p></article>
+        <article><h3 data-si="සම්බන්ධතාවය තහවුරු කරන්න">Verify the connection</h3><p data-si="Mobile data භාවිත කරද්දී Network හෝ Field Test අරින්න. තෝරාගත් SIM එකේ connected NR හෝ serving NR carrier එකක් බලන්න. 5G icon එකක්, available NR හෝ active patch එකක් විතරක් තිබුණාට actual 5G connection එක තහවුරු වෙන්නේ නැහැ. පස්සේ calls, SMS සහ data test කරන්න.">Open Network or Field Test during mobile data use. Look for connected NR or a serving NR carrier for the selected SIM. An icon, available NR, or an active patch alone cannot confirm a 5G connection. Test calls, SMS and data afterwards.</p></article>
       </div>
-      <p class="checked">Versions and source availability checked 4 December 2026. Always re-check upstream before flashing.</p>
+      <div class="warning caution"><span aria-hidden="true">!</span><div><strong data-si="Service එක නැති වුණොත්">If service disappears</strong><p data-si="Automatic bands ආපසු දාන්න. App එකේ Undo භාවිත කරන්න. අවශ්‍ය නම් staged patch එක ඉවත් කර reboot කරන්න. OTA එකකට පස්සේ settings සහ patch එක ආයෙත් පරීක්ෂා කරන්න.">Restore Automatic bands, use Undo in the app, remove a staged patch if needed, and reboot. After an OTA, revalidate the configuration and any patch.</p></div></div>
+    </section>
+    <section class="troubleshooting" id="troubleshooting"><div class="shell">
+      <div class="section-heading"><p class="eyebrow" data-si="ගැටලු විසඳීම">Troubleshooting</p><h2 data-si="පොදු ගැටලු">Common problems</h2></div>
+      <div class="faq-list">
+        <details><summary data-si="ADB හෝ Fastboot වලට phone එක පේන්නේ නැහැ">ADB or Fastboot cannot see the device</summary><div><p data-si="USB data cable එකක් සහ වෙන port එකක් try කරන්න. Android වල debugging prompt එක අනුමත කරන්න. Bootloader වල fastboot devices run කරන්න. Windows වල Google USB driver එක බලන්න.">Try a USB data cable and another port. Approve the debugging prompt in Android. In the bootloader, run fastboot devices and check the Google USB driver on Windows.</p></div></details>
+        <details><summary data-si="App එකට Root access ලැබෙන්නේ නැහැ">The app cannot get root</summary><div><p data-si="App එකේ Superuser permission rule එක බලන්න. KernelSU Next නම් Manager වල kernel integration එක active ද බලන්න.">Check the app’s Superuser rule. For KernelSU Next, confirm that Manager reports an active kernel integration.</p></div></details>
+        <details><summary data-si="Patch එක install වෙලා active නැහැ">The patch is installed but inactive</summary><div><p data-si="App එක ඉල්ලුවොත් reboot කර boot-mount status එක බලන්න. OTA එකකට පස්සේ Revalidate for this firmware run කරන්න.">Reboot if the app requests it and check boot-mount status. Run Revalidate for this firmware after an OTA.</p></div></details>
+        <details><summary data-si="5G පෙනුණත් data test එකේ LTE පෙන්වනවා">5G appears but the data test shows LTE</summary><div><p data-si="5G තියෙන තැනක data භාවිත කරද්දී නිවැරදි SIM එකේ serving NR බලන්න. Bands Automatic තියාගන්න. SIM එක සහ package එක 5G සඳහා carrier එකෙන් enable කරලාද බලන්න.">Check serving NR during traffic for the correct SIM at a known 5G location. Keep bands automatic and verify your SIM and plan are provisioned for 5G.</p></div></details>
+        <details><summary data-si="APK එක update වෙන්නේ නැහැ">The APK will not update</summary><div><p data-si="කලින් install කළ එක නිල release එකෙන්ද බලන්න. වෙන key එකක් භාවිත කළ test build එක ඉවත් කරන්න කලින් app data backup කරගන්න.">Check whether the previous install came from the official release. Back up app data before removing a test build signed with a different key.</p></div></details>
+        <details><summary data-si="OTA එකකට පස්සේ Root හෝ Play Integrity වෙනස් වුණා">Root or Play Integrity changed after an OTA</summary><div><p data-si="අලුත් build එක සහ verdict එක ලියාගන්න. Root සඳහා අලුත් build එකට ගැළපෙන stock image එකෙන් ආයෙත් පටන් ගන්න. Integrity සඳහා එක් එක් module එකේ compatibility බලලා එක පාරකට එක වෙනසක් කරන්න.">Record the new build and verdict. For root, start again with the stock image matching the new build. For Integrity, recheck each module’s compatibility and change one thing at a time.</p></div></details>
+      </div>
+    </div></section>
+    <section class="sources shell" id="sources">
+      <div class="section-heading"><p class="eyebrow" data-si="මූලාශ්‍ර">References</p><h2 data-si="නිල මූලාශ්‍ර">Official sources</h2></div>
+      <div class="source-grid"><a href="https://github.com/barrylk/Pixel-IMS-5G" data-si="Pixel IMS 5G">Pixel IMS 5G</a>
+<a href="https://developers.google.cn/android/images?hl=en" data-si="Google Factory Image ලැයිස්තුව">Google factory image catalog</a>
+<a href="https://developer.android.com/tools/releases/platform-tools" data-si="Android Platform-Tools">Android Platform-Tools</a>
+<a href="https://github.com/topjohnwu/Magisk/blob/master/docs/install.md" data-si="Magisk install කිරීම">Magisk installation</a>
+<a href="https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2" data-si="KernelSU Next v3.4.2">KernelSU Next v3.4.2</a>
+<a href="https://developer.android.com/google/play/integrity/verdicts" data-si="Play Integrity verdict පිළිබඳ විස්තර">Play Integrity verdicts</a></div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="shell footer-grid">
-      <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Pixel IMS <strong>5G</strong></span></a><p>Community guide for careful, evidence-led Pixel radio setup.</p></div>
-      <div><strong>Project</strong><a href="https://github.com/barrylk/Pixel-IMS-5G">Repository</a><a href="https://github.com/barrylk/Pixel-IMS-5G/releases">Releases</a><a href="https://github.com/barrylk/Pixel-IMS-5G/issues">Issues</a></div>
-      <div><strong>Guide</strong><a href="#root">Rooting</a><a href="#integrity">Play Integrity</a><a href="#fiveg">5G troubleshooting</a></div>
-    </div>
-    <div class="shell footer-legal"><span>Pixel is a trademark of Google LLC. This project is not affiliated with Google or any carrier.</span><span>Guide content does not promise compatibility, attestation or network service.</span></div>
-  </footer>
-  <div class="toast" role="status" aria-live="polite">Copied</div>
+  <footer class="footer"><div class="shell footer-legal">
+    <span data-si="Pixel IMS 5G ප්‍රජා මාර්ගෝපදේශය · Nadeeja Nirmala (@barrylk)">Pixel IMS 5G community guide · Nadeeja Nirmala (@barrylk)</span>
+    <span data-si="Pixel යනු Google වෙළඳ ලකුණකි. මෙම project එක Google සහ mobile carriers වලින් ස්වාධීනයි.">Pixel is a Google trademark. This project is independent of Google and mobile carriers.</span>
+  </div></footer>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

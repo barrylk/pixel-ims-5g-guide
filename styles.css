@@ -23,3 +23,40 @@
 .device-table td code{color:var(--green)}
 .copy:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:620px){.device-picker{padding:15px}.device-table th,.device-table td{padding:9px}}
+
+/* Localization and device guidance */
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nav { height: auto; min-height: 72px; gap: 18px; }
+.nav .brand { flex-shrink: 0; }
+.language-picker { margin-inline-start: auto; }
+.language-picker select, .lookup-fields input:not([type="checkbox"]), .lookup-fields select {
+  background: #10221f;
+  color: var(--text);
+  border: 1px solid #648079;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.lookup-fields { display: grid; gap: 10px; }
+.lookup-fields > * { min-width: 0; }
+.lookup-fields select, .lookup-fields input:not([type="checkbox"]) { width: 100%; }
+.lookup-fields .device-result, .device-result { margin: 10px 0; }
+#firmware-download .button { margin-top: 12px; }
+.checksum { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.selected-device { background: rgba(78, 226, 166, .09); }
+#ksu-confirmation { display: grid; gap: 8px; }
+.confirmation { display: flex; gap: 8px; align-items: flex-start; }
+.confirmation input { margin-top: .4em; }
+.command { min-width: 0; }
+.command code { overflow-wrap: anywhere; }
+.route-card { min-height: 0; }
+:lang(si) .hero h1 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.2; letter-spacing: 0; }
+:lang(si) h2 { letter-spacing: 0; line-height: 1.2; }
+@media (max-width: 620px) {
+  .nav { min-height: 64px; gap: 8px; }
+  .hero h1 { font-size: clamp(2.75rem, 12vw, 4.25rem); }
+  .integrity-layout > *, .step-body { min-width: 0; }
+  .module-table { table-layout: fixed; }
+  .module-table th, .module-table td { overflow-wrap: anywhere; }
+  .module-table th:first-child { width: 35%; }
+}

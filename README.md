@@ -1,31 +1,27 @@
 # Pixel IMS 5G Guide
 
-A responsive, dependency-free showcase and beginner guide for the [Pixel IMS 5G](https://github.com/barrylk/Pixel-IMS-5G) Android project.
-
-## What is included
-
-- Real version 2.3 project media from the official repository.
-- Source-linked Tensor Pixel bootloader and Magisk guidance.
-- A compatibility-first KernelSU Next path without unsafe generic flashing instructions.
-- Current Play Integrity verdict definitions and module-source status.
-- Pixel IMS 5G setup, verification, rollback and troubleshooting.
-- Responsive, accessible layout with copyable commands and no external dependencies.
+A bilingual English and Sinhala guide for the [Pixel IMS 5G app](https://github.com/barrylk/Pixel-IMS-5G), Tensor Pixel rooting, Play Integrity and 5G diagnostics.
 
 ## Preview locally
 
-Open `index.html` directly, or serve the folder with any static web server.
+From the repository root:
 
-## Publish with GitHub Pages
+```sh
+python -m pip install beautifulsoup4==4.12.3
+python tools/sync_firmware.py
+python -m http.server 8000
+```
 
-1. Create a public repository named `pixel-ims-5g-guide`.
-2. Upload everything in this folder to the repository root.
-3. In **Settings → Pages**, choose **Deploy from a branch**.
-4. Select `main` and `/ (root)`, then save.
+Open http://localhost:8000/. To run the catalog tests:
 
-The expected address is `https://barrylk.github.io/pixel-ims-5g-guide/`.
+```sh
+python -m unittest discover -s tools -p 'test_sync_firmware.py'
+```
 
-## Accuracy notes
+## Firmware and deployment
 
-Versions and source availability were checked on 4 December 2026. Rooting, Play Integrity and carrier behavior can change. The page deliberately does not promise integrity verdicts, banking-app compatibility, 5G attachment or speed.
+The [Google Developers regional factory-image listing](https://developers.google.cn/android/images?hl=en) exposes the download table and published SHA-256 values without an interactive prompt. The catalog preserves Google’s variant label and original URL. It validates the build against the row and factory filename, and checks the checksum prefix from the filename. It indexes published checksums without downloading the ZIPs. Compare a downloaded ZIP’s SHA-256 before using it.
 
-Pixel is a trademark of Google LLC. This community guide is not affiliated with Google or any mobile carrier.
+GitHub Pages uses GitHub Actions as its source. The workflow tests the parser, generates the catalog, and deploys the site and catalog as one artifact on pushes to main, once a day, or on demand. A failed extraction leaves the previous deployment in place.
+
+The KernelSU Next LKM guidance references the KMI assets from v3.4.2 and needs confirmation from Manager on the device. GKI and custom kernel compatibility depends on the exact release and device. No physical-device flashing or carrier result is implied by the website checks.
