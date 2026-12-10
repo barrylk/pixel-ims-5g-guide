@@ -17,8 +17,8 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210-app-showcase">
-  <script defer src="script.js?v=20261210-app-showcase"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-creator">
+  <script defer src="script.js?v=20261210-creator"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -29,18 +29,7 @@
           <img class="product-icon" src="assets/pixel-ims-5g-icon.png" width="38" height="38" alt="">
           <span>Pixel IMS <strong>5G</strong></span>
         </a>
-        <details class="creator-menu" id="creator-menu">
-          <summary>
-            <span class="author-mark" aria-hidden="true"></span>
-            <span data-si="Nadeeja Nirmala විසින් නිර්මාණය කළා">Built by Nadeeja Nirmala</span>
-          </summary>
-          <div class="creator-links">
-            <a href="https://nirmala.is-a.dev/" data-si="වෙබ් අඩවිය">Website</a>
-            <a href="https://www.facebook.com/nirmalafromslk/">Facebook</a>
-            <a href="https://github.com/barrylk">GitHub</a>
-            <a href="https://linkedin.com/in/nadeejanirmala">LinkedIn</a>
-          </div>
-        </details>
+        <a class="creator-credit" href="#creator"><span data-si="නිර්මාණය කළේ">Built by</span> <strong>NADEEJA NIRMALA</strong></a>
       </div>
       <div class="nav-links">
         <a href="#factory-image" data-si="Firmware">Firmware</a>
@@ -365,18 +354,18 @@
 <a href="https://developer.android.com/google/play/integrity/verdicts" data-si="Play Integrity verdict පිළිබඳ විස්තර">Play Integrity verdicts</a></div>
     </section>
   </main>
-  <footer class="footer">
+  <footer class="footer" id="creator">
     <div class="shell">
       <div class="footer-main">
-        <a class="footer-author" href="https://nirmala.is-a.dev/">
-          <span class="author-mark" aria-hidden="true"></span>
+        <div class="footer-author">
+          <img class="footer-monogram" src="assets/nadeeja-nirmala-transparent.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
           <span><span class="footer-label" data-si="නිර්මාණය කළේ">Built by</span> <strong>Nadeeja Nirmala</strong></span>
-        </a>
+        </div>
         <nav class="footer-links" aria-label="Creator profiles" data-si-aria-label="නිර්මාණකරුගේ profiles">
-          <a href="https://nirmala.is-a.dev/" data-si="වෙබ් අඩවිය">Website</a>
-          <a href="https://www.facebook.com/nirmalafromslk/">Facebook</a>
-          <a href="https://github.com/barrylk">GitHub</a>
-          <a href="https://linkedin.com/in/nadeejanirmala">LinkedIn</a>
+          <a href="https://nirmala.is-a.dev/"><span class="profile-icon profile-website" aria-hidden="true"></span><span data-si="වෙබ් අඩවිය">Website</span></a>
+          <a href="https://github.com/barrylk"><span class="profile-icon profile-github" aria-hidden="true"></span><span>GitHub</span></a>
+          <a href="https://linkedin.com/in/nadeejanirmala"><span class="profile-icon profile-linkedin" aria-hidden="true"></span><span>LinkedIn</span></a>
+          <a href="https://www.facebook.com/nirmalafromslk/"><span class="profile-icon profile-facebook" aria-hidden="true"></span><span>Facebook</span></a>
         </nav>
       </div>
       <div class="footer-legal">

@@ -34,16 +34,6 @@ themeToggle.addEventListener('click', () => {
 });
 systemTheme.addEventListener('change', updateTheme);
 
-const creatorMenu = byId('creator-menu');
-document.addEventListener('click', (event) => {
-  if (creatorMenu.open && !creatorMenu.contains(event.target)) creatorMenu.open = false;
-});
-creatorMenu.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !creatorMenu.open) return;
-  creatorMenu.open = false;
-  creatorMenu.querySelector('summary').focus();
-});
-
 const selectedModel = () => model.value ? model.selectedOptions[0].textContent : '';
 const validBuild = () => /^[a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*$/i.test(build.value.trim());
 const hasSeparateRamdisk = (codename) => !['oriole', 'raven', 'bluejay'].includes(codename);
