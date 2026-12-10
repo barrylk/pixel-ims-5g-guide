@@ -92,12 +92,16 @@ function renderMagisk() {
 }
 
 const officialDownload = /^https:\/\/(?:dl\.google\.com|googledownloads\.cn)\/dl\/android\/aosp\/([a-z0-9]+)-([a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)-factory-([a-f0-9]{8,64})\.zip$/i;
+const officialBetaDownload = /^https:\/\/dl\.google\.com\/developers\/android\/[a-z0-9-]+\/images\/factory\/([a-z0-9]+)_beta-([a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)-factory-([a-f0-9]{8,64})\.zip$/i;
+const betaDownloadPage = 'https://developer.android.com/about/versions/18/download';
 let catalog = [];
 let catalogState = 'loading';
 
 function validEntry(entry) {
   if (!entry || typeof entry.variant !== 'string' || !entry.variant.trim()) return false;
-  const file = officialDownload.exec(entry.url);
+  const beta = Boolean(entry.download_page);
+  if (beta && entry.download_page !== betaDownloadPage + '#' + entry.codename) return false;
+  const file = (beta ? officialBetaDownload : officialDownload).exec(entry.url);
   return Boolean(file && file[1].toLowerCase() === entry.codename
     && file[2].toUpperCase() === entry.build && /^[a-f0-9]{64}$/i.test(entry.sha256)
     && entry.sha256.toLowerCase().startsWith(file[3].toLowerCase()));
@@ -111,6 +115,7 @@ function renderFirmware() {
   const status = byId('pixel-firmware-status');
   const download = byId('firmware-download');
   const link = byId('pixel-firmware-link');
+  const terms = byId('factory-terms-link');
   const priorUrl = variant.value;
   const matches = validBuild() ? exactBuilds() : [];
   download.hidden = true;
@@ -133,12 +138,16 @@ function renderFirmware() {
     status.textContent = translate('Google’s catalog has no exact match. Check the model, build suffix, and release channel.',
       'Google catalog එකේ හරියටම ගැළපෙන image එකක් නැහැ. Model එක, build suffix එක සහ release channel එක පරීක්ෂා කරන්න.');
   } else if (!selected) {
-    status.textContent = translate('Compare Google’s variant label with your carrier or region before selecting the ZIP.',
-      'ZIP එක තෝරන්න කලින් Google variant label එක ඔයාගේ carrier හෝ region එකත් එක්ක සසඳන්න.');
+    status.textContent = translate('Select the Google variant that matches your installed release and carrier or region.',
+      'දැනට install කර ඇති release එකට සහ carrier හෝ region එකට ගැළපෙන Google variant එක තෝරන්න.');
   } else {
     status.textContent = selectedModel() + ' · ' + selected.variant;
     byId('firmware-checksum').textContent = translate('Google’s published SHA-256: ', 'Google දක්වා ඇති SHA-256: ') + selected.sha256;
-    link.href = selected.url;
+    terms.hidden = Boolean(selected.download_page);
+    link.href = selected.download_page || selected.url;
+    link.textContent = selected.download_page
+      ? translate('Open Google’s beta factory download', 'Google Beta Factory Download එක අරින්න')
+      : translate('Download Google factory ZIP', 'Google Factory ZIP එක ගන්න');
     download.hidden = false;
   }
 }
@@ -251,7 +260,7 @@ render();
 
 async function loadFirmware() {
   try {
-    const response = await fetch('data/firmware.json');
+    const response = await fetch('data/firmware.json', {cache: 'no-cache'});
     if (!response.ok) throw new Error('Catalog request failed');
     const payload = await response.json();
     if (!Array.isArray(payload.entries) || !payload.entries.every(validEntry)) {

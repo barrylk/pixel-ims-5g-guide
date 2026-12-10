@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate a Google Pixel FACTORY firmware catalog from Google's published listing.
+"""Generate a Google Pixel factory firmware catalog from Google's published listings.
 
-Fail closed: never publish URLs without a matching 64-digit SHA-256 in the same
-factory-image table row. This script downloads no firmware ZIPs.
+Index only factory images with a matching SHA-256. This script downloads no ZIPs.
 """
 import argparse
 import json
@@ -13,6 +12,7 @@ import urllib.request
 from bs4 import BeautifulSoup
 
 SOURCE = "https://developers.google.cn/android/images?hl=en"
+BETA_SOURCE = "https://developer.android.com/about/versions/18/download"
 DOWNLOAD_HOSTS = {"dl.google.com", "googledownloads.cn"}
 PIXELS = {
     "oriole", "raven", "bluejay", "panther", "cheetah", "lynx",
@@ -26,6 +26,12 @@ FACTORY_FILE = re.compile(
     r"-factory-(?P<digest>[a-f0-9]{8,64})\.zip",
     re.I,
 )
+BETA_FACTORY_FILE = re.compile(
+    r"(?P<code>[a-z0-9]+)_beta-(?P<build>[a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*)"
+    r"-factory-(?P<digest>[a-f0-9]{8,64})\.zip",
+    re.I,
+)
+BETA_DOWNLOAD_PATH = re.compile(r"/developers/android/[a-z0-9-]+/images/factory/([^/]+)")
 
 def parse(html):
     soup = BeautifulSoup(html, "html.parser")
@@ -64,24 +70,77 @@ def parse(html):
             records[key] = entry
     return [records[key] for key in sorted(records)]
 
+
+def parse_beta(html):
+    soup = BeautifulSoup(html, "html.parser")
+    records = {}
+    for row in soup.select("tr[id]"):
+        codename = row["id"]
+        if codename not in PIXELS:
+            continue
+        button = row.select_one("button[data-modal-dialog-id]")
+        if button is None:
+            continue
+        filename = button.get_text(strip=True)
+        match = BETA_FACTORY_FILE.fullmatch(filename)
+        hashes = set(SHA.findall(row.get_text(" ", strip=True).lower()))
+        if not match or match["code"].lower() != codename or len(hashes) != 1:
+            continue
+        checksum = hashes.pop()
+        if not checksum.startswith(match["digest"].lower()):
+            continue
+
+        # Google's row identifies its download dialog, which holds the actual ZIP link.
+        dialog_id = button["data-modal-dialog-id"]
+        link = soup.find("a", id="agree-button__" + dialog_id, href=True)
+        if link is None:
+            continue
+        url = link["href"]
+        parsed = urllib.parse.urlparse(url)
+        path = BETA_DOWNLOAD_PATH.fullmatch(parsed.path)
+        if parsed.scheme != "https" or parsed.netloc != "dl.google.com" or not path or path[1] != filename:
+            continue
+        if parsed.query or parsed.fragment:
+            continue
+        build = match["build"].upper()
+        entry = {
+            "codename": codename, "build": build, "variant": "Android 18 Beta",
+            "url": url, "sha256": checksum, "download_page": f"{BETA_SOURCE}#{codename}",
+        }
+        key = (codename, build, filename)
+        if key in records and records[key] != entry:
+            raise ValueError(f"Conflicting Google beta records for {filename}")
+        records[key] = entry
+    return [records[key] for key in sorted(records)]
+
+
+def fetch_listing(url):
+    request = urllib.request.Request(url, headers={"Accept-Language": "en"})
+    expected = urllib.parse.urlparse(url)
+    with urllib.request.urlopen(request, timeout=35) as response:
+        source = urllib.parse.urlparse(response.url)
+        if (source.scheme, source.netloc, source.path.rstrip("/")) != (
+            expected.scheme, expected.netloc, expected.path.rstrip("/")
+        ):
+            raise ValueError("Unexpected source redirect")
+        return response.read(20_000_000).decode("utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("data/firmware.json"))
     args = parser.parse_args()
-    request = urllib.request.Request(SOURCE, headers={"Accept-Language": "en"})
-    with urllib.request.urlopen(request, timeout=35) as response:
-        source = urllib.parse.urlparse(response.url)
-        if source.scheme != "https" or source.hostname != "developers.google.cn" or source.path.rstrip("/") != "/android/images":
-            raise ValueError("Unexpected source redirect")
-        html = response.read(20_000_000).decode("utf-8")
-    entries = parse(html)
+    entries = parse(fetch_listing(SOURCE))
     missing = PIXELS - {entry["codename"] for entry in entries}
     if missing:
         raise RuntimeError(f"Google listing is incomplete. Missing: {', '.join(sorted(missing))}")
-    payload = {"source": SOURCE, "entries": entries}
+    beta_entries = parse_beta(fetch_listing(BETA_SOURCE))
+    if not beta_entries:
+        raise RuntimeError("Google's Android 18 listing exposed no verified Pixel beta factory images")
+    payload = {"source": SOURCE, "beta_source": BETA_SOURCE, "entries": entries + beta_entries}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Catalog entries: {len(entries)} across {len(PIXELS)} models")
+    print(f"Catalog entries: {len(entries)} public builds and {len(beta_entries)} Android 18 beta images")
 
 if __name__ == "__main__":
     main()
