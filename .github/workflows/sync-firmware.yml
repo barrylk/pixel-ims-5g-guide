@@ -31,6 +31,21 @@ jobs:
             https://barrylk.github.io/pixel-ims-5g-guide/data/firmware.json \
             --output "$RUNNER_TEMP/previous-firmware.json"
           python tools/sync_firmware.py --previous "$RUNNER_TEMP/previous-firmware.json" --output _site/data/firmware.json
+      - name: Read the latest Pixel IMS 5G release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --max-time 20 --retry 2 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/barrylk/Pixel-IMS-5G/releases/latest \
+            --output "$RUNNER_TEMP/pixel-ims-release.json"
+          jq --exit-status '
+            .tag_name as $tag
+            | select($tag | type == "string" and length > 0)
+            | [.assets[]? | select(.name | endswith(".apk"))] as $apks
+            | ($apks | map(select(.name == ("Pixel-IMS-5G-" + $tag + ".apk"))) | .[0]) as $official
+            | {version: $tag, apk: ($official.browser_download_url // (if ($apks | length) == 1 then $apks[0].browser_download_url else null end))}
+          ' "$RUNNER_TEMP/pixel-ims-release.json" > _site/data/app-release.json
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

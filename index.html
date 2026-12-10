@@ -17,8 +17,8 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210-app-icon">
-  <script defer src="script.js?v=20261210-appearance"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-app-showcase">
+  <script defer src="script.js?v=20261210-app-showcase"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -154,14 +154,26 @@
         <a class="route-card green" href="#fiveg"><h3 data-si="5G නැත්තේ ඇයි කියලා බලන්න">Diagnose missing 5G</h3><p data-si="IMS settings සකස් කරලා NR සම්බන්ධතාවය ක්‍රියාත්මකද බලන්න.">Configure IMS and check for an active NR connection.</p></a>
       </div>
     </section>
-    <section class="app-section" id="app">
+    <section class="app-section" id="app" aria-labelledby="app-title">
       <div class="shell app-grid"><div>
-        <div class="section-heading"><p class="eyebrow" data-si="App එක">The app</p><h2 data-si="Pixel IMS 5G">Pixel IMS 5G</h2><p class="section-lede" data-si="Android-side settings සඳහා Shizuku භාවිත කරන්න. Vendor modem database patches සහ වැඩිපුර diagnostics සඳහා Root අවශ්‍යයි.">Use Shizuku for supported Android-side settings. Root also enables vendor modem database patches and additional diagnostics.</p></div>
+        <div class="section-heading">
+          <div class="app-release">
+            <div class="app-release-identity">
+              <img class="showcase-icon" src="assets/pixel-ims-5g-icon.png" width="60" height="60" alt="">
+              <div>
+                <h2 id="app-title">Pixel IMS 5G</h2>
+                <p id="app-version" class="app-version" hidden><span data-si="අලුත්ම version එක">Latest version</span> <strong id="app-version-value"></strong></p>
+              </div>
+            </div>
+            <a id="app-apk-download" href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="button button-primary" data-si="APK එක ගන්න">Download APK</a>
+          </div>
+          <p class="section-lede" data-si="Android-side settings සඳහා Shizuku භාවිත කරන්න. Vendor modem database patches සහ වැඩිපුර diagnostics සඳහා Root අවශ්‍යයි.">Use Shizuku for supported Android-side settings. Root also enables vendor modem database patches and additional diagnostics.</p>
+        </div>
         <div class="feature-list">
           <article><h3 data-si="දැනට තියෙන සම්බන්ධතාවය බලන්න">See the live connection</h3><p data-si="LTE carrier aggregation, available NR, active NSA සහ active SA වෙන් කරලා බලන්න.">Distinguish LTE carrier aggregation, available NR, active NSA, and active SA.</p></article>
           <article><h3 data-si="වෙනස්කම් ආපසු හරවන්න">Undo changes</h3><p data-si="Radio settings ආපසු හරවන්න, staged modules ඉවත් කරන්න, firmware update එකකට පස්සේ ආයෙත් පරීක්ෂා කරන්න.">Undo radio settings, remove staged modules, and revalidate after a firmware update.</p></article>
         </div>
-        <div class="inline-actions"><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="button button-ghost" data-si="අලුත්ම APK එක ගන්න">Download latest APK</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.3" class="button button-primary" data-si="v2.3 release notes බලන්න">Read v2.3 release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a></div>
+        <div class="inline-actions"><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a></div>
       </div><figure class="field-card">
         <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G v2.3 field test showing n78 and 535 Mbps" data-si-alt="Pixel IMS 5G v2.3 field test එකේ n78 සහ 535 Mbps පෙන්වයි">
         <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>

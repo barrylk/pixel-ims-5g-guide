@@ -245,6 +245,12 @@ main { background: radial-gradient(ellipse 48rem 35rem at 90% 0%, var(--blue-qui
 .app-section, .integrity-section, .troubleshooting { background: var(--surface-secondary); border-block: 1px solid var(--line); }
 .app-grid, .integrity-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 45px); align-items: start; }
 .app-grid > *, .integrity-layout > * { min-width: 0; }
+.app-release { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-bottom: .95rem; }
+.app-release-identity { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.showcase-icon { flex: none; width: clamp(48px, 8vw, 60px); height: auto; }
+.app-release h2 { font-size: clamp(1.5rem, 3.1vw, 2.45rem); }
+.app-version { margin: .18rem 0 0; font-size: .88rem; color: var(--muted); }
+.app-version strong { color: var(--accent-dark); }
 .feature-list article + article { margin-top: 1rem; }
 .feature-list p { margin-top: .4rem; }
 .inline-actions { margin-top: 1.15rem; }

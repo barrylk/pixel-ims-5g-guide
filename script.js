@@ -463,3 +463,19 @@ async function loadFirmware() {
   renderFirmware();
 }
 loadFirmware();
+
+async function loadAppRelease() {
+  try {
+    const response = await fetch('data/app-release.json', {cache: 'no-cache'});
+    if (!response.ok) return;
+    const release = await response.json();
+    if (typeof release.version !== 'string' || !release.version.trim()) return;
+    byId('app-version-value').textContent = release.version;
+    byId('app-version').hidden = false;
+    const apk = /^https:\/\/github\.com\/barrylk\/Pixel-IMS-5G\/releases\/download\/[^/?#]+\/[^/?#]+\.apk$/i;
+    if (apk.test(release.apk)) byId('app-apk-download').href = release.apk;
+  } catch {
+    // The button still leads to the official releases page if metadata is unavailable.
+  }
+}
+loadAppRelease();
