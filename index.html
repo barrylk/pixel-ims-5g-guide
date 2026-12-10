@@ -4,28 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A guide to Pixel IMS 5G, rooting Tensor Pixels, Play Integrity, and troubleshooting 5G.">
-  <meta name="theme-color" content="#f2f5ff">
+  <meta name="theme-color" id="site-theme-color" content="#f5f6f8">
   <meta property="og:title" content="Pixel IMS 5G — Root, configure, connect">
   <meta property="og:image" content="assets/v2.3-poster.jpg">
   <title>Pixel IMS 5G — Root, configure, connect</title>
-  <link rel="stylesheet" href="styles.css?v=20261210-release-details">
-  <script defer src="script.js?v=20261210-release-details"></script>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('pixel-ims-theme'); } catch {}
+      document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+        ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261210-appearance">
+  <script defer src="script.js?v=20261210-appearance"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation" data-si-aria-label="ප්‍රධාන මෙනුව">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Pixel IMS <strong>5G</strong></span></a>
+      <div class="nav-identity">
+        <a href="#top" class="brand-home" aria-label="Pixel IMS 5G home" data-si-aria-label="Pixel IMS 5G මුල් පිටුව">
+          <span class="author-mark" aria-hidden="true"></span>
+        </a>
+        <div class="brand-lockup">
+          <a class="brand" href="#top">Pixel IMS <strong>5G</strong></a>
+          <details class="creator-menu" id="creator-menu">
+            <summary><span data-si="Nadeeja Nirmala විසින් නිර්මාණය කළා">Built by Nadeeja Nirmala</span></summary>
+            <div class="creator-links">
+              <a href="https://nirmala.is-a.dev/" data-si="වෙබ් අඩවිය">Website</a>
+              <a href="https://www.facebook.com/nirmalafromslk/">Facebook</a>
+              <a href="https://github.com/barrylk">GitHub</a>
+              <a href="https://linkedin.com/in/nadeejanirmala">LinkedIn</a>
+            </div>
+          </details>
+        </div>
+      </div>
       <div class="nav-links">
         <a href="#factory-image" data-si="Firmware">Firmware</a>
         <a href="#root" data-si="Root කිරීම">Rooting</a>
         <a href="#integrity" data-si="Play Integrity">Play Integrity</a>
         <a href="#fiveg" data-si="5G මාර්ගෝපදේශය">5G guide</a>
       </div>
-      <label class="language-picker"><span class="sr-only">English / සිංහල</span>
-        <select id="site-language"><option value="en" lang="en">English</option><option value="si" lang="si">සිංහල</option></select>
-      </label>
-      <a href="https://github.com/barrylk/Pixel-IMS-5G" class="button button-small button-ghost" data-si="GitHub බලන්න">View GitHub</a>
+      <div class="nav-controls">
+        <label class="language-picker"><span class="sr-only">English / සිංහල</span>
+          <select id="site-language"><option value="en" lang="en">English</option><option value="si" lang="si">සිංහල</option></select>
+        </label>
+        <button id="site-theme" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span class="theme-symbol" aria-hidden="true"></span>
+        </button>
+        <a href="https://github.com/barrylk/Pixel-IMS-5G" class="nav-repo button button-small button-ghost" data-si="Project GitHub">Project GitHub</a>
+      </div>
     </nav>
   </header>
   <main id="main">
@@ -322,10 +351,26 @@
 <a href="https://developer.android.com/google/play/integrity/verdicts" data-si="Play Integrity verdict පිළිබඳ විස්තර">Play Integrity verdicts</a></div>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-legal">
-    <span data-si="Pixel IMS 5G ප්‍රජා මාර්ගෝපදේශය · Nadeeja Nirmala (@barrylk)">Pixel IMS 5G community guide · Nadeeja Nirmala (@barrylk)</span>
-    <span data-si="Pixel යනු Google වෙළඳ ලකුණකි. මෙම project එක Google සහ mobile carriers වලින් ස්වාධීනයි.">Pixel is a Google trademark. This project is independent of Google and mobile carriers.</span>
-  </div></footer>
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-main">
+        <a class="footer-author" href="https://nirmala.is-a.dev/">
+          <span class="author-mark" aria-hidden="true"></span>
+          <span><span class="footer-label" data-si="නිර්මාණය කළේ">Built by</span> <strong>Nadeeja Nirmala</strong></span>
+        </a>
+        <nav class="footer-links" aria-label="Creator profiles" data-si-aria-label="නිර්මාණකරුගේ profiles">
+          <a href="https://nirmala.is-a.dev/" data-si="වෙබ් අඩවිය">Website</a>
+          <a href="https://www.facebook.com/nirmalafromslk/">Facebook</a>
+          <a href="https://github.com/barrylk">GitHub</a>
+          <a href="https://linkedin.com/in/nadeejanirmala">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <span data-si="Pixel IMS 5G ප්‍රජා මාර්ගෝපදේශය">Pixel IMS 5G community guide</span>
+        <span data-si="Pixel යනු Google වෙළඳ ලකුණකි. මෙම project එක Google සහ mobile carriers වලින් ස්වාධීනයි.">Pixel is a Google trademark. This project is independent of Google and mobile carriers.</span>
+      </div>
+    </div>
+  </footer>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

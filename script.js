@@ -9,6 +9,41 @@ const method = byId('ksu-install-method');
 const target = byId('ksu-target');
 const confirmed = byId('ksu-confirmed');
 const translate = (en, si) => languagePicker.value === 'si' ? si : en;
+const themeToggle = byId('site-theme');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let themePreference;
+try { themePreference = localStorage.getItem('pixel-ims-theme'); } catch {}
+
+function updateTheme() {
+  const theme = themePreference === 'dark' || themePreference === 'light'
+    ? themePreference : (systemTheme.matches ? 'dark' : 'light');
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeToggle.setAttribute('aria-label', translate('Dark mode', 'අඳුරු තේමාව'));
+  themeToggle.title = dark
+    ? translate('Switch to light mode', 'Light mode එකට මාරු වෙන්න')
+    : translate('Switch to dark mode', 'Dark mode එකට මාරු වෙන්න');
+  byId('site-theme-color').content = dark ? '#111217' : '#f5f6f8';
+}
+
+themeToggle.addEventListener('click', () => {
+  themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('pixel-ims-theme', themePreference); } catch {}
+  updateTheme();
+});
+systemTheme.addEventListener('change', updateTheme);
+
+const creatorMenu = byId('creator-menu');
+document.addEventListener('click', (event) => {
+  if (creatorMenu.open && !creatorMenu.contains(event.target)) creatorMenu.open = false;
+});
+creatorMenu.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !creatorMenu.open) return;
+  creatorMenu.open = false;
+  creatorMenu.querySelector('summary').focus();
+});
+
 const selectedModel = () => model.value ? model.selectedOptions[0].textContent : '';
 const validBuild = () => /^[a-z0-9]+\.\d{6}\.\d{3}(?:\.[a-z0-9]+)*$/i.test(build.value.trim());
 const hasSeparateRamdisk = (codename) => !['oriole', 'raven', 'bluejay'].includes(codename);
@@ -30,6 +65,7 @@ function applyLanguage(lang) {
     if (element.dataset.siAriaLabel) element.setAttribute('aria-label', translate(ariaLabel, element.dataset.siAriaLabel));
     if (element.dataset.siAlt) element.setAttribute('alt', translate(alt, element.dataset.siAlt));
   }
+  updateTheme();
   try { localStorage.setItem('pixel-ims-language', languagePicker.value); } catch {}
 }
 
