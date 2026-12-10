@@ -397,6 +397,7 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
 .fiveg-flow article { counter-increment: setup; }
 .fiveg-flow h3::before { content: counter(setup) ". "; font-family: var(--mono); color: var(--accent-dark); }
 .fiveg-flow article:last-child { grid-column: 1 / -1; }
+.fiveg-flow .root-note { margin-top: .75rem; padding: .7rem .85rem; border-left: 3px solid var(--accent-dark); border-radius: 8px; background: color-mix(in srgb, var(--accent-dark) 8%, transparent); }
 .module-table-wrap { min-width: 0; padding: .85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .module-table { table-layout: fixed; font-size: .9rem; }
 .module-table th:first-child { width: 36%; }
