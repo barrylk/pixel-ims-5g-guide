@@ -356,6 +356,19 @@ section[id], details[id] { scroll-margin-top: 110px; }
 .promo { margin-top: 1rem; padding: .74rem 1rem; border-radius: 18px; }
 .promo summary > .ui-icon { width: 17px; height: 17px; margin-inline: .25rem .45rem; vertical-align: -.14em; }
 .promo video { margin: .7rem auto 0; max-height: 440px; border-radius: 12px; }
+.walkthrough { padding: clamp(.9rem, 2.6vw, 1.75rem); }
+.walkthrough h3 { max-width: 900px; margin-inline: auto; }
+.walkthrough video {
+  width: min(100%, 900px);
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto 16 / 9;
+  object-fit: contain;
+  background: #0b1014;
+}
+@media (max-width: 600px) {
+  .walkthrough video { width: min(100%, 360px); aspect-ratio: auto 9 / 16; }
+}
 .warning { display: flex; align-items: start; gap: .7rem; padding: .95rem 1rem; margin-block: .85rem; border-radius: 10px; background: var(--gold); color: var(--gold-ink); }
 .warning.danger { background: var(--rose); color: var(--rose-ink); }
 .warning > span { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; font-weight: 700; }
@@ -489,7 +502,7 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
   .footer-links { display: grid; grid-template-columns: repeat(2, max-content); }
 }
 @media (max-width: 360px) {
-  .builtin { scroll-margin-top: 10.75rem; }
+  .builtin, section.walkthrough { scroll-margin-top: 10.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

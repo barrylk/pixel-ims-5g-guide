@@ -470,6 +470,17 @@ async function loadAppRelease() {
 }
 loadAppRelease();
 
+const walkthrough = byId('walkthrough-player');
+if (walkthrough) {
+  const portraitVideo = matchMedia(walkthrough.querySelector('source[media]').media);
+  const landscapePoster = walkthrough.poster;
+  const updateWalkthroughPoster = () => {
+    walkthrough.poster = portraitVideo.matches ? walkthrough.dataset.portraitPoster : landscapePoster;
+  };
+  updateWalkthroughPoster();
+  portraitVideo.addEventListener('change', updateWalkthroughPoster);
+}
+
 function setupScrollReveals() {
   if (!('IntersectionObserver' in window) || !('animate' in Element.prototype)) return;
 

@@ -17,8 +17,8 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-builtin-anchor">
-  <script defer src="script.js?v=20261210-motion"></script>
+  <link rel="stylesheet" href="styles.css?v=20261211-walkthrough">
+  <script defer src="script.js?v=20261211-walkthrough"></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-si="Guide එකට යන්න">Skip to guide</a>
@@ -181,13 +181,22 @@
           <article><h3 data-si="දැනට තියෙන සම්බන්ධතාවය බලන්න">See the live connection</h3><p data-si="LTE carrier aggregation, available NR, active NSA සහ active SA වෙන් කරලා බලන්න.">Distinguish LTE carrier aggregation, available NR, active NSA, and active SA.</p></article>
           <article><h3 data-si="වෙනස්කම් ආපසු හරවන්න">Undo changes</h3><p data-si="Radio settings ආපසු හරවන්න, staged modules ඉවත් කරන්න, firmware update එකකට පස්සේ ආයෙත් පරීක්ෂා කරන්න.">Undo radio settings, remove staged modules, and revalidate after a firmware update.</p></article>
         </div>
-        <div class="inline-actions"><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a></div>
+        <div class="inline-actions"><a href="#walkthrough" class="text-link" data-si="අලුත් වීඩියෝව බලන්න">Watch the walkthrough</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a></div>
       </div><figure class="field-card">
         <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G v2.3 field test showing n78 and 535 Mbps" data-si-alt="Pixel IMS 5G v2.3 field test එකේ n78 සහ 535 Mbps පෙන්වයි">
         <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>
       </figure></div>
+      <section class="promo walkthrough shell" id="walkthrough" aria-labelledby="walkthrough-title" data-reveal>
+        <h3 id="walkthrough-title" data-si="ඔයාගේ Pixel එකට 5G සහ VoLTE">5G and VoLTE for your Pixel</h3>
+        <video id="walkthrough-player" controls playsinline preload="none" width="1280" height="720"
+          poster="assets/pixel-ims-walkthrough-landscape.webp" data-portrait-poster="assets/pixel-ims-walkthrough-portrait.webp"
+          aria-labelledby="walkthrough-title">
+          <source src="assets/pixel-ims-walkthrough-portrait.mp4" type="video/mp4" media="(max-width: 600px)">
+          <source src="assets/pixel-ims-walkthrough-landscape.mp4" type="video/mp4">
+        </video>
+      </section>
       <details class="promo shell" data-reveal>
-        <summary><span class="ui-icon icon-app" aria-hidden="true"></span><span data-si="Pixel IMS 5G වීඩියෝව බලන්න">Watch the Pixel IMS 5G demo</span></summary>
+        <summary><span class="ui-icon icon-app" aria-hidden="true"></span><span data-si="Pixel IMS 5G v2.3 field test වීඩියෝව බලන්න">Watch the Pixel IMS 5G v2.3 field demo</span></summary>
         <video controls playsinline preload="none" poster="assets/ui-4.jpg" aria-label="Pixel IMS 5G v2.3 promotional video" data-si-aria-label="Pixel IMS 5G v2.3 හඳුන්වාදීමේ වීඩියෝව"><source src="assets/pixel-ims-v2.3-promo.mp4" type="video/mp4"></video>
       </details>
     </section>
