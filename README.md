@@ -20,7 +20,7 @@ python -m unittest discover -s tools -p 'test_sync_firmware.py'
 
 ## Firmware and deployment
 
-The [Google Developers regional factory-image listing](https://developers.google.cn/android/images?hl=en) exposes the download table and published SHA-256 values without an interactive prompt. The catalog preserves Google’s variant label and original URL. It validates the build against the row and factory filename, and checks the checksum prefix from the filename. It indexes published checksums without downloading the ZIPs. Compare a downloaded ZIP’s SHA-256 before using it.
+The [Google Developers regional factory-image listing](https://developers.google.cn/android/images?hl=en) exposes the download table and published SHA-256 values without an interactive prompt. The catalog preserves Google’s variant label and uses `dl.google.com` for stable factory-image downloads. It validates the build against the row and factory filename, and checks the checksum prefix from the filename. It indexes published checksums without downloading the ZIPs. Compare a downloaded ZIP’s SHA-256 before using it.
 
 The catalog discovers beta and quarterly factory-image pages from Google’s [Android Releases index](https://developer.android.com/about/versions), with known Android 17 and 18 pages as fallbacks. Every newly indexed beta ZIP must match its Google listing, device codename, complete build and published SHA-256, and respond at Google’s ZIP endpoint. When Google replaces a listing, older verified beta entries stay available while the official ZIP responds. A newly listed Pixel can appear in the finder before the rooting guide has model-specific instructions for it.
 

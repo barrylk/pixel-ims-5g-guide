@@ -479,6 +479,7 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
   :lang(si) .nav-links { column-gap: 0; }
   :lang(si) .nav-links a { padding-inline: .27rem; }
   section[id], details[id], .footer { scroll-margin-top: 144px; }
+  .builtin { scroll-margin-top: 9rem; }
   .product-icon { width: 29px; height: 29px; }
   .brand { font-size: 1.02rem; }
   .creator-credit { font-size: .68rem; }
@@ -486,6 +487,9 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
   .footer { padding-top: 2.1rem; }
   .footer-main { display: grid; gap: .85rem; padding-bottom: 1.2rem; }
   .footer-links { display: grid; grid-template-columns: repeat(2, max-content); }
+}
+@media (max-width: 360px) {
+  .builtin { scroll-margin-top: 10.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
