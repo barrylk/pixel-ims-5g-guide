@@ -1,5 +1,10 @@
 {
   "version": 1,
-  "include": ["/data/firmware.json", "/data/app-release.json"],
+  "include": [
+    "/data/firmware.json",
+    "/data/app-release.json",
+    "/assets/pixel-ims-walkthrough-landscape.mp4",
+    "/assets/pixel-ims-walkthrough-portrait.mp4"
+  ],
   "exclude": []
 }
