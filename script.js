@@ -470,16 +470,15 @@ async function loadAppRelease() {
 }
 loadAppRelease();
 
-const walkthrough = byId('walkthrough-player');
-if (walkthrough) {
-  const portraitVideo = matchMedia(walkthrough.querySelector('source[media]').media);
-  const landscapePoster = walkthrough.poster;
-  const updateWalkthroughPoster = () => {
-    walkthrough.poster = portraitVideo.matches ? walkthrough.dataset.portraitPoster : landscapePoster;
+document.querySelectorAll('video[data-portrait-poster]').forEach(video => {
+  const portraitVideo = matchMedia(video.querySelector('source[media]').media);
+  const landscapePoster = video.poster;
+  const updatePoster = () => {
+    video.poster = portraitVideo.matches ? video.dataset.portraitPoster : landscapePoster;
   };
-  updateWalkthroughPoster();
-  portraitVideo.addEventListener('change', updateWalkthroughPoster);
-}
+  updatePoster();
+  portraitVideo.addEventListener('change', updatePoster);
+});
 
 function setupScrollReveals() {
   if (!('IntersectionObserver' in window) || !('animate' in Element.prototype)) return;

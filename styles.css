@@ -358,6 +358,7 @@ section[id], details[id] { scroll-margin-top: 110px; }
 .promo video { margin: .7rem auto 0; max-height: 440px; border-radius: 12px; }
 .walkthrough { padding: clamp(.9rem, 2.6vw, 1.75rem); }
 .walkthrough h3 { max-width: 900px; margin-inline: auto; }
+.walkthrough p { max-width: 900px; margin: .4rem auto 0; color: var(--muted); }
 .walkthrough video {
   width: min(100%, 900px);
   height: auto;
