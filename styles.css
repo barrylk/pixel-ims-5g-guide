@@ -451,6 +451,7 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
 .profile-github { --profile-icon: url("assets/profile-icons/github.png"); }
 .profile-linkedin { --profile-icon: url("assets/profile-icons/linkedin.png"); }
 .profile-facebook { --profile-icon: url("assets/profile-icons/facebook.png"); }
+.profile-whatsapp { --profile-icon: url("assets/profile-icons/whatsapp.png"); }
 .footer-legal { display: flex; gap: .55rem 2rem; justify-content: space-between; flex-wrap: wrap; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 .toast { position: fixed; z-index: 6; right: 14px; bottom: 15px; max-width: calc(100% - 28px); padding: .6rem .85rem; background: var(--ink); color: var(--canvas); border-radius: 9px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
 .toast.show { opacity: 1; }
@@ -504,6 +505,7 @@ caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
 }
 @media (max-width: 360px) {
   .builtin, section.walkthrough { scroll-margin-top: 10.75rem; }
+  .footer-links { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
