@@ -1,6 +1,6 @@
 const mirror = 'https://barrylk.github.io/pixel-ims-5g-guide';
 // Pin range reads to the same video bytes as the bundled MP4s.
-const videoMirror = 'https://raw.githubusercontent.com/barrylk/pixel-ims-5g-guide/77ed69c71bf636308283a29704b5584545123afa';
+const videoMirror = 'https://raw.githubusercontent.com/barrylk/pixel-ims-5g-guide/e81c5a4ecd7bb0d5f75dfcc9f47c4e3b30ae92c3';
 const dataPaths = new Set(['/data/firmware.json', '/data/app-release.json']);
 const videoPaths = new Set([
   '/assets/pixel-ims-walkthrough-landscape.mp4',
@@ -9,6 +9,8 @@ const videoPaths = new Set([
   '/assets/pixel-why-no-5g-landscape.mp4',
   '/assets/pixel-ims-full-setup-v2-portrait.mp4',
   '/assets/pixel-why-no-5g-portrait.mp4',
+  '/assets/pixel-why-apps-break-landscape.mp4',
+  '/assets/pixel-why-apps-break-portrait.mp4',
 ]);
 
 async function serveVideoRange(request, env, pathname, range) {
