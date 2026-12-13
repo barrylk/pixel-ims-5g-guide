@@ -17,7 +17,7 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261213-whatsapp">
+  <link rel="stylesheet" href="styles.css?v=20261214-why">
   <script defer src="script.js?v=20261213-full-setup"></script>
 </head>
 <body>
@@ -181,7 +181,7 @@
           <article><h3 data-si="දැනට තියෙන සම්බන්ධතාවය බලන්න">See the live connection</h3><p data-si="LTE carrier aggregation, available NR, active NSA සහ active SA වෙන් කරලා බලන්න.">Distinguish LTE carrier aggregation, available NR, active NSA, and active SA.</p></article>
           <article><h3 data-si="වෙනස්කම් ආපසු හරවන්න">Undo changes</h3><p data-si="Radio settings ආපසු හරවන්න, staged modules ඉවත් කරන්න, firmware update එකකට පස්සේ ආයෙත් පරීක්ෂා කරන්න.">Undo radio settings, remove staged modules, and revalidate after a firmware update.</p></article>
         </div>
-        <div class="inline-actions"><a href="#walkthrough" class="text-link" data-si="App එක හඳුන්වන වීඩියෝව බලන්න">Watch the walkthrough</a> <a href="#full-setup" class="text-link" data-si="සම්පූර්ණ setup වීඩියෝව බලන්න">Watch the full setup video</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a> <a href="https://chat.whatsapp.com/FvrXJHcpq56E5OEbl836O4" class="text-link" data-si="WhatsApp group එකට එකතු වෙන්න">Join the WhatsApp group</a> <a href="https://whatsapp.com/channel/0029VbES34PHgZWYzGgBZE46" class="text-link" data-si="WhatsApp channel එක follow කරන්න">Follow the WhatsApp channel</a></div>
+        <div class="inline-actions"><a href="#walkthrough" class="text-link" data-si="App එක හඳුන්වන වීඩියෝව බලන්න">Watch the walkthrough</a> <a href="#full-setup" class="text-link" data-si="සම්පූර්ණ setup වීඩියෝව බලන්න">Watch the full setup video</a> <a href="#why-no-5g" class="text-link" data-si="5G නැත්තේ ඇයි කියලා බලන්න">Why there’s no 5G in Sri Lanka</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a> <a href="https://chat.whatsapp.com/FvrXJHcpq56E5OEbl836O4" class="text-link" data-si="WhatsApp group එකට එකතු වෙන්න">Join the WhatsApp group</a> <a href="https://whatsapp.com/channel/0029VbES34PHgZWYzGgBZE46" class="text-link" data-si="WhatsApp channel එක follow කරන්න">Follow the WhatsApp channel</a></div>
       </div><figure class="field-card">
         <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G v2.3 field test showing n78 and 535 Mbps" data-si-alt="Pixel IMS 5G v2.3 field test එකේ n78 සහ 535 Mbps පෙන්වයි">
         <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>
@@ -201,9 +201,36 @@
         <video id="full-setup-player" controls playsinline preload="none" width="1280" height="720"
           poster="assets/pixel-ims-full-setup-landscape.webp" data-portrait-poster="assets/pixel-ims-full-setup-portrait.webp"
           aria-labelledby="full-setup-title">
-          <source src="assets/pixel-ims-full-setup-portrait.mp4" type="video/mp4" media="(max-width: 600px)">
-          <source src="assets/pixel-ims-full-setup-landscape.mp4" type="video/mp4">
+          <source src="assets/pixel-ims-full-setup-v2-portrait.mp4" type="video/mp4" media="(max-width: 600px)">
+          <source src="assets/pixel-ims-full-setup-v2-landscape.mp4" type="video/mp4">
         </video>
+      </section>
+      <section class="promo walkthrough shell" id="why-no-5g" aria-labelledby="why-title" aria-describedby="why-note" data-reveal>
+        <h3 id="why-title" data-si="ලංකාවේදී Pixel එකට 5G, VoLTE, LTE+ නැත්තේ ඇයි?">Why does a Pixel have no 5G, VoLTE or LTE+ in Sri Lanka?</h3>
+        <p id="why-note" data-si="විනාඩි 4ක් විතර. Hardware එකට පුළුවන්, ඒත් phone එකේ software එක අපේ networks දන්නේ නැහැ. IMS register නොවෙන්නේ ඇයි, 5G වලට හැම Pixel එකකටම root ඕනේ ඇයි, Pixel 9 සහ 10 වලට patches දෙකක් ඕනේ ඇයි කියලා මෙතන තියෙනවා.">About 4 minutes. The hardware can do it, but the software doesn’t know our networks. Explains why IMS isn’t registered, why every Pixel needs root for 5G here, and why the Pixel 9 and 10 need two patches.</p>
+        <video id="why-player" controls playsinline preload="none" width="1280" height="720"
+          poster="assets/pixel-why-no-5g-landscape.webp" data-portrait-poster="assets/pixel-why-no-5g-portrait.webp"
+          aria-labelledby="why-title">
+          <source src="assets/pixel-why-no-5g-portrait.mp4" type="video/mp4" media="(max-width: 600px)">
+          <source src="assets/pixel-why-no-5g-landscape.mp4" type="video/mp4">
+        </video>
+        <details class="video-sources">
+          <summary data-si="මේ වීඩියෝවේ මූලාශ්‍ර">Sources for this video</summary>
+          <ul>
+            <li><a href="https://dialog.lk/news/dialog-launches-sri-lankas-largest-5g-network-connecting-over-1.5-million-subscribers">Dialog: 5G launch, December 2025</a></li>
+            <li><a href="https://dialog.lk/node/1940?language=en">Dialog: 5G FAQ</a></li>
+            <li><a href="https://support.google.com/pixelphone/answer/7158570?hl=en">Google: Pixel tech specs</a></li>
+            <li><a href="https://support.google.com/pixelphone/answer/10082009?hl=en">Google: 5G compatibility by model and country</a></li>
+            <li><a href="https://support.google.com/store/answer/2462844?hl=en">Google Store: where Pixels are sold</a></li>
+            <li><a href="https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/telephony/java/android/telephony/CarrierConfigManager.java">Android source: carrier setting defaults</a></li>
+            <li><a href="https://android.googlesource.com/platform/frameworks/opt/net/ims/+/refs/heads/main/src/java/com/android/ims/ImsManager.java">Android source: when IMS is turned off</a></li>
+            <li><a href="https://github.com/Displax/modem-fix">Pixel 6 and 7 modem databases, 2023 (Displax/modem-fix)</a></li>
+            <li><a href="https://github.com/nezorflame/pixel-5g-enabler">Independent cfg.db research (pixel-5g-enabler)</a></li>
+            <li><a href="https://github.com/kholmukhamedovme/pixel9-5g-enabler-uzbekistan">Same problem on a Pixel 9 in Uzbekistan</a></li>
+            <li><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.3">Pixel 10 Pro XL test results (Pixel IMS 5G 2.3)</a></li>
+          </ul>
+          <p class="micro" data-si="413 නැත්තේ ඇයි කියලා Google කියලා නැහැ. ලංකාවේ Pixels විකුණන්නේ නැති එක හේතුව වෙන්න පුළුවන්, ඒත් ඒක තහවුරු කරලා නැහැ. Modem databases 2023 අගෝස්තු firmware වලින්. Pixel 9 එකක් ලංකාවේ තවම modem logs එක්ක test කරලා නැහැ.">Google has not said why 413 is missing. Pixels not being sold here is the likely reason, not a confirmed one. The modem databases are from August 2023 firmware. A Pixel 9 has not been logged in Sri Lanka yet.</p>
+        </details>
       </section>
       <details class="promo shell" data-reveal>
         <summary><span class="ui-icon icon-app" aria-hidden="true"></span><span data-si="Pixel IMS 5G v2.3 field test වීඩියෝව බලන්න">Watch the Pixel IMS 5G v2.3 field demo</span></summary>
@@ -358,7 +385,7 @@
       <div class="section-heading" data-reveal><p class="eyebrow" data-si="5G නිල වශයෙන් සහාය නැති රටවල">5G outside supported markets</p><h2 data-si="5G සකස් කර active NR තහවුරු කරන්න">Configure 5G and verify active NR</h2><p class="section-lede" data-si="Pixel IMS 5G app එකට phone එකේ support කරන settings වෙනස් කරන්න පුළුවන්. සම්බන්ධතාවය සඳහා ගැළපෙන bands, carrier provisioning, coverage සහ network එකේ සහායත් අවශ්‍යයි.">Pixel IMS 5G can change supported settings on the device. A working connection also requires compatible bands, carrier provisioning, coverage and network acceptance.</p></div>
       <div class="fiveg-flow">
         <article><h3 data-si="Public APK එක install කරන්න">Install the public APK</h3><p data-si="අලුත්ම නිල release එක ගන්න. වෙන key එකකින් sign කරපු test build එකක් public release එකෙන් කෙළින්ම update කරන්න බැහැ.">Get the latest official release. A test build signed with a different key cannot be updated in place by the public release.</p><a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release එක">Latest release</a></article>
-        <article><h3 data-si="App එකට access දෙන විදිහ තෝරන්න">Choose how the app gets access</h3><p data-si="App එක අහද්දී Use built-in access තෝරන්න. පස්සේ වෙනස් කරන්න ඕනේ නම් About › Change access mode යන්න. මේකට root වත් වෙන app එකක් වත් ඕනේ නැහැ. Phone එක root කරලා නම් Use root තෝරලා root manager එකෙන් Pixel IMS 5G app එකට Superuser access දෙන්න. දැනටමත් Shizuku app එක භාවිත කරනවා නම් ඒකම දිගටම භාවිත කරන්න පුළුවන්.">Choose built-in access when the app asks, or later in About › Change access mode. It needs no root and no other app. If you are rooted, choose root and grant Pixel IMS 5G Superuser access in your root manager. If you already use the Shizuku app, you can keep using it.</p><p class="root-note"><strong data-si="Root නැතිව:">Without root:</strong> <span data-si="App එකට VoLTE සහ LTE+ fix කරන්නත්, 5G settings on කරන්නත් පුළුවන්. 5G modem patches (cfg.db patch එක සහ 5G band patch එක) apply කරන්න root ඕනේ. උදාහරණයක් විදිහට ලංකාවේ Pixel 10 එකකට 5G ගන්න root අවශ්‍යයි. Phone එකට ඕනේ මොකක්ද කියලා app එකේ Fix 5G card එකේ පෙන්වනවා.">The app can fix VoLTE and LTE+ and turn on the 5G settings. The 5G modem patches (the cfg.db patch and the 5G band patch) need root, so a phone that depends on them, such as a Pixel 10 in Sri Lanka, needs root for 5G. The app's Fix 5G card shows which your phone needs.</span></p><a href="#built-in" class="text-link" data-si="Built-in access හදන හැටි">Set up built-in access</a> <a href="#root" class="text-link" data-si="Root කරන හැටි">How to root</a></article>
+        <article><h3 data-si="App එකට access දෙන විදිහ තෝරන්න">Choose how the app gets access</h3><p data-si="App එක අහද්දී Use built-in access තෝරන්න. පස්සේ වෙනස් කරන්න ඕනේ නම් About › Change access mode යන්න. මේකට root වත් වෙන app එකක් වත් ඕනේ නැහැ. Phone එක root කරලා නම් Use root තෝරලා root manager එකෙන් Pixel IMS 5G app එකට Superuser access දෙන්න. දැනටමත් Shizuku app එක භාවිත කරනවා නම් ඒකම දිගටම භාවිත කරන්න පුළුවන්.">Choose built-in access when the app asks, or later in About › Change access mode. It needs no root and no other app. If you are rooted, choose root and grant Pixel IMS 5G Superuser access in your root manager. If you already use the Shizuku app, you can keep using it.</p><p class="root-note"><strong data-si="Root නැතිව:">Without root:</strong> <span data-si="App එකට VoLTE සහ LTE+ fix කරන්නත්, 5G settings on කරන්නත් පුළුවන්. 5G modem patches (cfg.db patch එක සහ 5G band patch එක) apply කරන්න root ඕනේ. ඒ නිසා ලංකාවේ 5G ගන්න හැම Pixel එකකටම root ඕනේ: Pixel 6, 7, 8 වලට එක patch එකයි, Pixel 9, 10 වලට patches දෙකම.">The app can fix VoLTE and LTE+ and turn on the 5G settings. The 5G modem patches (the cfg.db patch and the 5G band patch) need root, so in Sri Lanka every Pixel needs root for 5G: one patch on a Pixel 6, 7 or 8, and both on a Pixel 9 or 10.</span></p><a href="#built-in" class="text-link" data-si="Built-in access හදන හැටි">Set up built-in access</a> <a href="#root" class="text-link" data-si="Root කරන හැටි">How to root</a></article>
         <article><h3 data-si="මුලින් සාමාන්‍ය Settings දාන්න">Set a baseline</h3><p data-si="නිවැරදි SIM එක, Automatic bands සහ LTE + NR preference එක තෝරන්න. NR-only දැම්මොත් calls, SMS හෝ data නැති වෙන්න පුළුවන්.">Select the correct SIM, Automatic bands, and an LTE + NR preference. NR-only can interrupt calls, SMS or data.</p></article>
         <article><h3 data-si="“Fix 5G on this device” run කරන්න">Run “Fix 5G on this device”</h3><p data-si="App එක යෝජනා කරන වෙනස්කම් බලන්න. App එක හඳුනාගත් patch එක විතරක් apply කරන්න. ඉල්ලුවොත් reboot කරලා patch එක active ද බලන්න.">Review the proposed changes. Apply only the patch the app identifies. Reboot if prompted and check that the patch is active.</p></article>
         <article><h3 data-si="සම්බන්ධතාවය තහවුරු කරන්න">Verify the connection</h3><p data-si="Mobile data භාවිත කරද්දී Network හෝ Field Test අරින්න. තෝරාගත් SIM එකේ connected NR හෝ serving NR carrier එකක් බලන්න. 5G icon එකක්, available NR හෝ active patch එකක් විතරක් තිබුණාට actual 5G connection එක තහවුරු වෙන්නේ නැහැ. පස්සේ calls, SMS සහ data test කරන්න.">Open Network or Field Test during mobile data use. Look for connected NR or a serving NR carrier for the selected SIM. An icon, available NR, or an active patch alone cannot confirm a 5G connection. Test calls, SMS and data afterwards.</p></article>

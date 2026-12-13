@@ -359,6 +359,8 @@ section[id], details[id] { scroll-margin-top: 110px; }
 .walkthrough { padding: clamp(.9rem, 2.6vw, 1.75rem); }
 .walkthrough h3 { max-width: 900px; margin-inline: auto; }
 .walkthrough p { max-width: 900px; margin: .4rem auto 0; color: var(--muted); }
+.video-sources { max-width: 900px; margin: .8rem auto 0; }
+.video-sources ul { margin: .2rem 0 .5rem; padding-left: 1.15rem; display: grid; gap: .35rem; overflow-wrap: anywhere; }
 .walkthrough video {
   width: min(100%, 900px);
   height: auto;
