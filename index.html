@@ -17,7 +17,7 @@
         ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261214-why">
+  <link rel="stylesheet" href="styles.css?v=20261214-apps">
   <script defer src="script.js?v=20261213-full-setup"></script>
 </head>
 <body>
@@ -181,7 +181,7 @@
           <article><h3 data-si="දැනට තියෙන සම්බන්ධතාවය බලන්න">See the live connection</h3><p data-si="LTE carrier aggregation, available NR, active NSA සහ active SA වෙන් කරලා බලන්න.">Distinguish LTE carrier aggregation, available NR, active NSA, and active SA.</p></article>
           <article><h3 data-si="වෙනස්කම් ආපසු හරවන්න">Undo changes</h3><p data-si="Radio settings ආපසු හරවන්න, staged modules ඉවත් කරන්න, firmware update එකකට පස්සේ ආයෙත් පරීක්ෂා කරන්න.">Undo radio settings, remove staged modules, and revalidate after a firmware update.</p></article>
         </div>
-        <div class="inline-actions"><a href="#walkthrough" class="text-link" data-si="App එක හඳුන්වන වීඩියෝව බලන්න">Watch the walkthrough</a> <a href="#full-setup" class="text-link" data-si="සම්පූර්ණ setup වීඩියෝව බලන්න">Watch the full setup video</a> <a href="#why-no-5g" class="text-link" data-si="5G නැත්තේ ඇයි කියලා බලන්න">Why there’s no 5G in Sri Lanka</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a> <a href="https://chat.whatsapp.com/FvrXJHcpq56E5OEbl836O4" class="text-link" data-si="WhatsApp group එකට එකතු වෙන්න">Join the WhatsApp group</a> <a href="https://whatsapp.com/channel/0029VbES34PHgZWYzGgBZE46" class="text-link" data-si="WhatsApp channel එක follow කරන්න">Follow the WhatsApp channel</a></div>
+        <div class="inline-actions"><a href="#walkthrough" class="text-link" data-si="App එක හඳුන්වන වීඩියෝව බලන්න">Watch the walkthrough</a> <a href="#full-setup" class="text-link" data-si="සම්පූර්ණ setup වීඩියෝව බලන්න">Watch the full setup video</a> <a href="#why-no-5g" class="text-link" data-si="5G නැත්තේ ඇයි කියලා බලන්න">Why there’s no 5G in Sri Lanka</a> <a href="#why-apps-break" class="text-link" data-si="Root කළාම apps නැවතෙන්නේ ඇයි">Why apps break after root</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/releases/latest" class="text-link" data-si="අලුත්ම release notes බලන්න">Latest release notes</a> <a href="https://github.com/barrylk/Pixel-IMS-5G/issues" class="text-link" data-si="ගැටලුවක් දන්වන්න">Report an issue</a> <a href="https://chat.whatsapp.com/FvrXJHcpq56E5OEbl836O4" class="text-link" data-si="WhatsApp group එකට එකතු වෙන්න">Join the WhatsApp group</a> <a href="https://whatsapp.com/channel/0029VbES34PHgZWYzGgBZE46" class="text-link" data-si="WhatsApp channel එක follow කරන්න">Follow the WhatsApp channel</a></div>
       </div><figure class="field-card">
         <img src="assets/v2.3-poster.jpg" alt="Pixel IMS 5G v2.3 field test showing n78 and 535 Mbps" data-si-alt="Pixel IMS 5G v2.3 field test එකේ n78 සහ 535 Mbps පෙන්වයි">
         <figcaption data-si="Dialog Sri Lanka SIM එකක් සහ Pixel 10 Pro XL එකක් සමඟ කළ field test එකක්. වේගය සහ carrier සහාය වෙනස් වෙන්න පුළුවන්.">A recorded field test on a Pixel 10 Pro XL with Dialog Sri Lanka. Performance and carrier support vary.</figcaption>
@@ -359,6 +359,23 @@
         <article><h3 data-si="Device">Device</h3><p data-si="Android 13 ඉඳන් Google කියන්නේ locked Bootloader එකක් සහ certified OS එකක් සඳහා hardware-backed proof අවශ්‍ය බවයි.">On Android 13 and later, Google documents hardware-backed proof of a locked bootloader and certified OS.</p></article>
         <article><h3 data-si="Strong">Strong</h3><p data-si="Android 13 ඉඳන් Strong සඳහා මෑත security updates ද අවශ්‍යයි.">On Android 13 and later, Strong also requires recent security updates.</p></article>
       </div>
+      <section class="promo walkthrough" id="why-apps-break" aria-labelledby="apps-title" aria-describedby="apps-note" data-reveal>
+        <h3 id="apps-title" data-si="Root කළාට පස්සේ banking apps සහ Google Wallet වැඩ නොකරන්නේ ඇයි?">Why banking apps and Google Wallet stop working after root</h3>
+        <p id="apps-note" data-si="විනාඩි 3ක් විතර. Banks සහ Wallet, phone එක වෙනස් කරලා නැද්ද කියලා Play Integrity හරහා අහනවා. Android 13 ඉඳන් ඒකට hardware-backed proof ඕනේ, root කරපු phone එකකට ඒක දෙන්න බැහැ. Google support කරන එකම fix එක original software එක ආයෙත් දාන එකයි.">About 3 minutes. Banks and Wallet ask Play Integrity whether the phone is unmodified. On Android 13 and later that needs hardware-backed proof, which a rooted phone can’t give. The only fix Google supports is putting the original software back.</p>
+        <video id="apps-player" controls playsinline preload="none" width="1280" height="720"
+          poster="assets/pixel-why-apps-break-landscape.webp" data-portrait-poster="assets/pixel-why-apps-break-portrait.webp"
+          aria-labelledby="apps-title">
+          <source src="assets/pixel-why-apps-break-portrait.mp4" type="video/mp4" media="(max-width: 600px)">
+          <source src="assets/pixel-why-apps-break-landscape.mp4" type="video/mp4">
+        </video>
+        <details class="video-sources">
+          <summary data-si="මේ වීඩියෝවේ මූලාශ්‍ර">Sources for this video</summary>
+          <ul>
+            <li><a href="https://developer.android.com/google/play/integrity/verdicts">Google: Play Integrity verdicts</a></li>
+            <li><a href="https://support.google.com/wallet/answer/12200245?hl=en">Google Wallet: fix problems with tap to pay</a></li>
+          </ul>
+        </details>
+      </section>
       <div class="integrity-layout" data-reveal>
         <article class="check-card"><h3 data-si="නිල check එක කරන්න">Run the official check</h3>
           <ol class="plain-steps"><li data-si="Play Store → profile → Settings → About අරින්න.">Open Play Store → profile → Settings → About.</li>
