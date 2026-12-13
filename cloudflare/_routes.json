@@ -4,7 +4,9 @@
     "/data/firmware.json",
     "/data/app-release.json",
     "/assets/pixel-ims-walkthrough-landscape.mp4",
-    "/assets/pixel-ims-walkthrough-portrait.mp4"
+    "/assets/pixel-ims-walkthrough-portrait.mp4",
+    "/assets/pixel-ims-full-setup-landscape.mp4",
+    "/assets/pixel-ims-full-setup-portrait.mp4"
   ],
   "exclude": []
 }
